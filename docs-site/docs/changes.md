@@ -291,8 +291,8 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
 - A spectator stays a spectator through map changes, reconnects and server restarts
 - A box above the spectator bar shows the watched player's health, armor, weapon, legs and score. Turn it on and off
   with `spec_drawinfo` in the console or **Options > Settings > Target Info**
-- Spectators can turn off the bars at the top and bottom of the screen with the new **Top Bar** and **Bottom Bar**
-  entries in **Options > Settings**, or with `spec_drawtopbar` and `spec_drawbottombar` in the console. The top bar
+- Spectators can turn off the bars at the top and bottom of the screen with the new Top Bar and Bottom Bar
+  entries in Options > Settings, or with `spec_drawtopbar` and `spec_drawbottombar` in the console. The top bar
   holds the map name and the timer and can cover the kill feed. The bottom bar holds the spectator menu's buttons, so
   it still shows while the menu is open
 - In first person, you see the watched player's crosshair and scope

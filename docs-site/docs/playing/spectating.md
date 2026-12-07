@@ -142,8 +142,8 @@ See [Overviews](../mapping/basics/overviews.md) for more details.
   picture-in-picture weren't available
 - A box above the spectator bar shows the watched player's health, armor, weapon, legs and score. Turn it on and off
   with `spec_drawinfo` in the console or **Options > Settings > Target Info**
-- Spectators can turn off the bars at the top and bottom of the screen with the new **Top Bar** and **Bottom Bar**
-  entries in **Options > Settings**, or with `spec_drawtopbar` and `spec_drawbottombar` in the console. The top bar
+- Spectators can turn off the bars at the top and bottom of the screen with the new Top Bar and Bottom Bar
+  entries in Options > Settings, or with `spec_drawtopbar` and `spec_drawbottombar` in the console. The top bar
   holds the map name and the timer and can cover the kill feed. The bottom bar holds the spectator menu's buttons, so
   it still shows while the menu is open
 - Map overview pictures can have up to eight layers now
