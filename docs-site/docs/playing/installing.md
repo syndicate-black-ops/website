@@ -20,7 +20,8 @@ them:
 |---|---|
 | `sbo-sdk-v<version>.zip` | The SDK for mappers: the FGD, the example maps with their readmes, prefabs, an example sequence and an example video. See [Editor setup](../mapping/getting-started/editor-setup.md) for more details |
 | `SHA256SUMS` | The SHA-256 checksums of the zips, so you can check that each file downloaded correctly |
-| `manifest.json` and `manifest.json.sig` | The signed list of files that the game's updater reads. The game installs an update only if the SBO release key signed this list, so nobody else can send you an update. It also checks each file it downloads against the list, and it doesn't install a file that is damaged or changed |
+| `manifest.json` and `manifest.json.slhdsa` | The signed list of files that the game's updater reads, and its signature. The game installs an update only if the SBO release key signed this list, so nobody else can send you an update. It also checks each file it downloads against the list, and it doesn't install a file that is damaged or changed. The signature is SLH-DSA, a kind that stays safe against quantum computers |
+| `manifest.json.sig` | The older kind of signature, which SBO 2.2.1 and older check. Only releases that still update those versions have it |
 
 ## Windows
 
