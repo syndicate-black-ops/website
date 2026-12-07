@@ -3,7 +3,8 @@
 # Every git author email of the docs' history must be listed here, or the build stops: no git name or email ever
 # reaches the site. An author with a GitHub username shows as that username with its GitHub avatar
 # (https://github.com/<username>.png). An author with "hidden: true" shows no name and no chip; their commits still
-# show in the page history, by date and title. An address that must not be published here (the website repository is
+# show in the page history, by date and title. An author with "exclude: true" never shows: their commits are left out
+# of every page history and the Contributors row (bots such as dependency updates). An address that must not be published here (the website repository is
 # public) is written as "sha256:" + the sha256 of the address in lower case:
 #   python3 -c "import hashlib,sys; print('sha256:' + hashlib.sha256(sys.argv[1].lower().encode()).hexdigest())" <email>
 authors:
@@ -11,3 +12,9 @@ authors:
     github: MisterCalvin
   48286342+MisterCalvin@users.noreply.github.com:
     github: MisterCalvin
+  # Renovate (GitLab dependency updates): its address on develop, and the bot's public GitHub address its commits
+  # carry on the website repository
+  "sha256:bd3ec596d8385534adae66b4dc164c5894fb891a05428e7f9d6016a560e66a1f":
+    exclude: true
+  29139614+renovate[bot]@users.noreply.github.com:
+    exclude: true

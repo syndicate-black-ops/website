@@ -6,8 +6,9 @@
 // history_source (docs-site/entity-text/<class>.md).
 //
 // Names: git author names and emails never reach the site. authors.yml maps each git author email to the public
-// GitHub username the page shows (with its GitHub avatar; the offline manual shows no avatars) or hides it; an
-// author missing there stops the build.
+// GitHub username the page shows (with its GitHub avatar; the offline manual shows no avatars), hides the name, or
+// excludes the author's commits from every page history (bots such as dependency updates); an author missing there
+// stops the build.
 //
 // One git log over docs-site/ gives every page's history. CI needs the full history (GIT_DEPTH 0); in a shallow
 // clone the pages show the commits the clone has.
@@ -29,21 +30,27 @@ function emailKey(email) {
   return 'sha256:' + crypto.createHash('sha256').update(email.toLowerCase()).digest('hex');
 }
 
-// email -> {login, avatar}, or null for a hidden author; get() / has() take a plain email
+// email -> {login, avatar}, or null for a hidden author; get() / has() / excluded() take a plain email
 function readAuthors(file) {
   const data = yaml.load(fs.readFileSync(file, 'utf8')) || {};
   const map = new Map();
+  const excludedKeys = new Set();
   for (const [email, entry] of Object.entries(data.authors || {})) {
+    if (entry && entry.exclude === true) {
+      excludedKeys.add(email.toLowerCase());
+      map.set(email.toLowerCase(), null);
+      continue;
+    }
     const login = entry && typeof entry.github === 'string' && entry.github.trim();
     if (!login && !(entry && entry.hidden === true)) {
-      throw new Error(`authors.yml: ${email} needs a github username or hidden: true`);
+      throw new Error(`authors.yml: ${email} needs a github username, hidden: true or exclude: true`);
     }
     // the offline manual makes no request to any other site: names without avatars
     const avatar = process.env.SBO_DOCS_MANUAL ? undefined : `https://github.com/${login}.png`;
     map.set(email.toLowerCase(), login ? {login, ...(avatar ? {avatar} : {})} : null);
   }
   const key = e => (map.has(e.toLowerCase()) ? e.toLowerCase() : emailKey(e));
-  return {get: e => map.get(key(e)), has: e => map.has(key(e))};
+  return {get: e => map.get(key(e)), has: e => map.has(key(e)), excluded: e => excludedKeys.has(key(e))};
 }
 
 // repo-relative path -> [{hash, date, message, email}], renames followed back to the oldest name
@@ -105,7 +112,7 @@ export default async function pageHistoryDocs(context, options) {
       // every author of the history must be in authors.yml (mapped or hidden), so no git name can reach the site
       const unmapped = [...git.emails].filter(e => !authors.has(e.toLowerCase()));
       if (unmapped.length) {
-        throw new Error(`[page-history] git authors missing in authors.yml (add a github username or hidden: true): ${unmapped.join(', ')}`);
+        throw new Error(`[page-history] git authors missing in authors.yml (add a github username, hidden: true or exclude: true): ${unmapped.join(', ')}`);
       }
       for (const version of content.loadedVersions) {
         for (const doc of version.docs) {
@@ -113,7 +120,7 @@ export default async function pageHistoryDocs(context, options) {
           const source = fm.history_source
             ? String(fm.history_source)
             : path.relative(repo, path.join(siteDir, doc.source.replace(/^@site\//, '')));
-          fm.edit_history = git.lookup(source).slice(0, LIMIT).map(({hash, date, message, email}) => {
+          fm.edit_history = git.lookup(source).filter(c => !authors.excluded(c.email || '')).slice(0, LIMIT).map(({hash, date, message, email}) => {
             const author = authors.get((email || '').toLowerCase()) || null;
             return author ? {hash, date, message, author} : {hash, date, message};
           });
