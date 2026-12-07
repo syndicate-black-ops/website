@@ -237,6 +237,12 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
 - Discord shows your game status
 - The **Advanced** window has a **Version** tab with the game version, **Check for updates** and a link to the credits
 - You can now update the mod in-game using the updater
+- Following recent advisories on quantum-safe cryptography ([background](https://words.filippo.io/nsa-advisory/)),
+  updates are now signed with a post-quantum key (SLH-DSA). The previous signing key was not compromised or cracked,
+  this change is a precaution. All previous releases (2.0.0 to 2.2.1) update to 2.3.0 through the in-game updater as
+  usual. 2.3.0 is the last update signed with the previous key: the update after it accepts only the post-quantum key,
+  so a game that has not updated to 2.3.0 by then can no longer use the in-game updater and has to be updated by hand
+  from the download page. That update is planned within a few weeks to a month, which leaves time to update
 - The server browser, Options, Create server and the joining screen are new, and Half-Life's default menu style is
   still available in Advanced options
 - The loadout, map briefing and message of the day windows are new
