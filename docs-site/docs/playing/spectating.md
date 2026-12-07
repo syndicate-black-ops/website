@@ -117,6 +117,8 @@ When the player you watch levels up, you see their **LEVEL UP** message too.
 | `spec_drawnames` | 1 | Shows the player names on the map overview, the same setting as **Options > Settings > Player Names** |
 | `spec_drawcone` | 1 | Shows the view cone on the map overview, the same setting as **Options > Settings > View Cone** |
 | `spec_drawstatus` | 1 | Shows the map's name and the time, the same setting as **Options > Settings > Show Status** |
+| `spec_drawtopbar` | 1 | Shows the bar at the top of the screen, which holds the map's name and the time, the same setting as **Options > Settings > Top Bar** |
+| `spec_drawbottombar` | 1 | Shows the bar at the bottom of the screen, which holds the spectator menu's buttons and the watched player's name, the same setting as **Options > Settings > Bottom Bar**. The bar still shows while the menu is open |
 | `spec_pip` | 1 | Sets the inset: 0 for off, 1 for chase locked, 2 for chase free, 3 for first person, 4 for free map and 5 for chase map. **Options > Picture-In-Picture** turns it on and off |
 
 ## Overviews [[ported:xdm]]
@@ -140,6 +142,10 @@ See [Overviews](../mapping/basics/overviews.md) for more details.
   picture-in-picture weren't available
 - A box above the spectator bar shows the watched player's health, armor, weapon, legs and score. Turn it on and off
   with `spec_drawinfo` in the console or **Options > Settings > Target Info**
+- Spectators can turn off the bars at the top and bottom of the screen with the new **Top Bar** and **Bottom Bar**
+  entries in **Options > Settings**, or with `spec_drawtopbar` and `spec_drawbottombar` in the console. The top bar
+  holds the map name and the timer and can cover the kill feed. The bottom bar holds the spectator menu's buttons, so
+  it still shows while the menu is open
 - Map overview pictures can have up to eight layers now
 - With nobody to watch, joining players and new spectators start at the map's intermission points. In SBO 1.38 they
   started at a spawn point
