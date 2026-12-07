@@ -4,6 +4,12 @@ All notable changes to Syndicate Black Ops for players, mappers and server opera
 newest release is first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.3.0]
+
+### New
+
+- Spectators can turn off the bars at the top and bottom of the screen with the new Top Bar and Bottom Bar entries in Options > Settings, or with `spec_drawtopbar` and `spec_drawbottombar` in the console. The top bar holds the map name and the timer and can cover the kill feed. The bottom bar holds the spectator menu's buttons, so it still shows while the menu is open
+
 ## [2.2.1]
 
 ### Changed
