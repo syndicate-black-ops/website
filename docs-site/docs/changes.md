@@ -301,6 +301,8 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
   entries in **Options > Settings**, or with `spec_drawtopbar` and `spec_drawbottombar` in the console. The top bar
   holds the map name and the timer and can cover the kill feed. The bottom bar holds the spectator menu's buttons, so
   it still shows while the menu is open
+- While spectating, the bar at the bottom of the screen shows the watched player's name in their name color, defaulting
+  to green if none is set
 - In first person, you see the watched player's crosshair and scope
 - You can pick the free map overview with nobody to watch, to look over the map
 - Map overview pictures can have up to eight layers now

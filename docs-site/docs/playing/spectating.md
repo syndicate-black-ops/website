@@ -146,6 +146,8 @@ See [Overviews](../mapping/basics/overviews.md) for more details.
   entries in **Options > Settings**, or with `spec_drawtopbar` and `spec_drawbottombar` in the console. The top bar
   holds the map name and the timer and can cover the kill feed. The bottom bar holds the spectator menu's buttons, so
   it still shows while the menu is open
+- While spectating, the bar at the bottom of the screen shows the watched player's name in their name color, defaulting
+  to green if none is set
 - Map overview pictures can have up to eight layers now
 - With nobody to watch, joining players and new spectators start at the map's intermission points. In SBO 1.38 they
   started at a spawn point

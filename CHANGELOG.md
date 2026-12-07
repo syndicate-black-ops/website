@@ -11,6 +11,10 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Following recent advisories on quantum-safe cryptography ([background](https://words.filippo.io/nsa-advisory/)), updates are now signed with a post-quantum key (SLH-DSA). The previous signing key was not compromised or cracked, this change is a precaution. All previous releases (2.0.0 to 2.2.1) update to 2.3.0 through the in-game updater as usual. 2.3.0 is the last update signed with the previous key: the update after it accepts only the post-quantum key, so a game that has not updated to 2.3.0 by then can no longer use the in-game updater and has to be updated by hand from the download page. That update is planned within a few weeks to a month, which leaves time to update
 - Spectators can turn off the bars at the top and bottom of the screen with the new Top Bar and Bottom Bar entries in Options > Settings, or with `spec_drawtopbar` and `spec_drawbottombar` in the console. The top bar holds the map name and the timer and can cover the kill feed. The bottom bar holds the spectator menu's buttons, so it still shows while the menu is open
 
+### Changed
+
+- While spectating, the bar at the bottom of the screen shows the watched player's name in their name color, defaulting to green if none is set
+
 ## [2.2.1]
 
 ### Changed
