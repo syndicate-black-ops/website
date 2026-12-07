@@ -35,8 +35,8 @@ it drops your message, prints "** Stop flooding the server! **" in your console 
 ### Name color and chat color
 
 You can choose separate colors for your player name and your messages, which every player sees, unless they have
-colors turned off. Your name shows in your name color in the chat, the scoreboard, the kill feed, the voice labels
-and the status bar. The chat color only changes the text of your own messages, as you and every other player see them,
+colors turned off. Your name shows in your name color in the chat, the scoreboard, the kill feed, the voice labels,
+the status bar and the spectator bar. The chat color only changes the text of your own messages, as you and every other player see them,
 not the chat as a whole.
 
 The color button to the left of the chat input opens a color picker, where you switch between **Chat** and **Name**.
