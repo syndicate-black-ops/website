@@ -2760,6 +2760,21 @@
 	closetarget(target_destination) : "Target when closed"
 ]
 
+// A key hint at the right of the screen: the key bound to a command and what it does ("E  Use item"), in the colors
+// of the game timer. Trigger on to show, off to hide. Only players in play see it.
+@PointClass base(Targetname, Master) iconsprite("sprites/editor/env_hudhint.spr") = env_hudhint : "HUD Key Hint"
+[
+	spawnflags(flags) =
+	[
+		1 : "All Players" : 0
+		2 : "Once per player" : 0
+		4 : "Show on player spawn" : 0
+	]
+	command(string) : "Command (+use, +reload, ...)" : : "The command whose key is shown, e.g. +use. Without a message, the text is the command's description from the Keyboard options."
+	message(string) : "Message" : : "The text next to the key, at most 127 bytes. %n becomes the player's name, %+command% the key bound to that command, and a #Token gives localized text. Set a command, a message or both."
+	holdtime(string) : "Hold Time (0 = until triggered off)" : "5"
+]
+
 // A text box in the middle of the screen for the activator, or every alive player. The player closes it with
 // Close, Enter or primary attack.
 @PointClass base(Targetname) iconsprite("sprites/editor/game_messagebox.spr") = game_messagebox : "Message Box"
