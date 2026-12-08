@@ -10,7 +10,6 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 - Following recent advisories on quantum-safe cryptography ([background](https://words.filippo.io/nsa-advisory/)), updates are now signed with a post-quantum key (SLH-DSA). The previous signing key was not compromised or cracked, this change is a precaution. All previous releases (2.0.0 to 2.2.1) update to 2.3.0 through the in-game updater as usual. 2.3.0 is the last update signed with the previous key: the update after it accepts only the post-quantum key, so a game that has not updated to 2.3.0 by then can no longer use the in-game updater and has to be updated by hand from the download page. That update is planned within a few weeks to a month, which leaves time to update
 - Spectators can turn off the bars at the top and bottom of the screen with the new Top Bar and Bottom Bar entries in Options > Settings, or with `spec_drawtopbar` and `spec_drawbottombar` in the console. The top bar holds the map name and the timer and can cover the kill feed. The bottom bar holds the spectator menu's buttons, so it still shows while the menu is open
-- Friends can join your game from your Discord profile or an invite. If SBO is not running, Discord starts it and connects them to your server
 
 ### Changed
 
@@ -19,6 +18,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Fixed friends not being able to join your game from your Discord profile or an invite. If SBO is not running, Discord now starts it and connects them to your server
 - Fixed mouse look staying off after a map change if you switched to another window and came back while the map was loading. Only another alt-tab brought it back. This was a bug in SBO 1.38
 
 ## [2.2.1]

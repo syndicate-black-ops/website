@@ -18,7 +18,7 @@ maps show **Bounty Killer**.
 
 ## Joining a friend
 
-While you are on a server, your friends see a **Join** button on your Discord profile, and you can send them an
+While you are on a server that you are not hosting yourself, your friends see a **Join** button on your Discord profile, and you can send them an
 invite from Discord. When they click it, Discord starts SBO if it is not running and connects them to your server.
 
 ## Settings {#turning-it-off}
@@ -30,7 +30,6 @@ invite from Discord. When they click it, Discord starts SBO if it is not running
 ## Changes since 1.38
 
 - Discord shows your game status
-- Friends can join your game from your Discord profile or an invite
 
 ## See also
 

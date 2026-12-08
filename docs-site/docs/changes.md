@@ -237,7 +237,6 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
 - Animated sprays are new in 2.0.0
 - Servers can show a web page as their message of the day
 - Discord shows your game status
-- Friends can join your game from your Discord profile or an invite
 - The **Advanced** window has a **Version** tab with the game version, **Check for updates** and a link to the credits
 - You can now update the mod in-game using the updater
 - Following recent advisories on quantum-safe cryptography ([background](https://words.filippo.io/nsa-advisory/)),
