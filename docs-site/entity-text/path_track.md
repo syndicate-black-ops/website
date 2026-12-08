@@ -35,5 +35,5 @@ A `path_track` marks a stop on the path of a [`func_tracktrain`](func_tracktrain
 
 ## Changes since 1.38
 
-- Fixed the server freezing when `path_track` entities that follow each other stand at the same place and point back
-  at each other. In SBO 1.38, the train looked for the next stop forever
+- Fixed the server freezing when neighboring `path_track` entities stand at the same spot and point back at each
+  other, while the map loads or when a `func_tracktrain` or `func_vehicle` runs on them. This was a bug in SBO 1.38

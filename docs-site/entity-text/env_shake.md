@@ -49,4 +49,4 @@ An `env_shake` shakes the view of players when you trigger it.
 ## Changes since 1.38
 
 - You can set where the shake is with the new key **Position**
-- You can shake players in the air too with the new flag **Affect in air**
+- `env_shake` has a new **Affect in air** flag, which also shakes players who are jumping or falling

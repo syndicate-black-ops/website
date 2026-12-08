@@ -17,6 +17,7 @@ inputs.
 - An input with a **Delay before trigger** flips its own input when the delay is over
 - An entity that triggers it without targeting it flips the input of the last entity that targets it, as in
   Half-Life
+- The warning about an entity that is not one of its members shows only with `developer 1` set in the console
 
 ## See also
 
@@ -28,3 +29,4 @@ inputs.
 
 - Fixed a `multisource` with a Delay before trigger flipping the wrong input. The delayed trigger was not one of its
   inputs, so it flipped the last one. This was a bug in SBO 1.38
+- `multisource` prints a warning in the developer console when an entity that is not one of its members triggers it

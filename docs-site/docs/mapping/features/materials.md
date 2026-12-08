@@ -235,8 +235,7 @@ player's gun.
 - Wood (W) has its own footsteps. In SBO 1.38, wood sounded like concrete. Wood uses the wood footsteps of
   Counter-Strike: Condition Zero Deleted Scenes on every map
 - The materials A, E, R, N, L, Z, I, X and K, the map's materials file, bullet impact effects and grass are new
-- Half-Life textures now have materials, so footsteps, bullet sounds and impact effects match the surface, such as
-  metal, wood, gravel, mud, ice, tin roofs, cardboard and cloth. Most of them used to count as concrete
+- Updated all default Half-Life textures to use the new materials system
 
 ## See also
 
