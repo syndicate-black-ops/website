@@ -22,8 +22,18 @@ A `path_track` marks a stop on the path of a [`func_tracktrain`](func_tracktrain
   forward
 - **Disable train controls** (8) - Once a train passes this point, players can't drive it
 
+## Notes
+
+- If `path_track` entities that follow each other stand at the same place and point back at each other, a train
+  stops there, and with `developer 1` set in the console, the console shows "looped sequence with zero-distance"
+
 ## See also
 
 - [`path_corner`](path_corner.md) - the path of a `func_train`
 - [`func_trackchange`](func_trackchange.md) - moves a train between two tracks
 - [path_track on TWHL](https://twhl.info/wiki/page/path_track) - the Half-Life entity
+
+## Changes since 1.38
+
+- Fixed the server freezing when `path_track` entities that follow each other stand at the same place and point back
+  at each other. In SBO 1.38, the train looked for the next stop forever

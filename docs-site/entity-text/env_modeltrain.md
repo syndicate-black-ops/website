@@ -46,6 +46,8 @@ It uses the speed and the wait of each `path_corner`, fires their targets and ob
 
 - The train is solid, and it deals 2 crush damage to anything that blocks it, at most twice a second
 - Every animation loops
+- The model stays visible while any part of its animation's box, at its **Model Scale**, is in view, even when its
+  center is out of view
 
 ## See also
 

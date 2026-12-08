@@ -39,6 +39,8 @@ A `motion_manager` keeps moving or turning an entity in every frame until you tu
 - It stops moving a player who dies or becomes a spectator
 - When it moves a brush that players stand on, those players jerk, because nothing predicts the movement
 - It doesn't move the entities that move along with the target
+- With **Set position** at a moving brush, such as a [`func_train`](func_train.md), the target stays on the brush
+  and doesn't lag a frame behind it
 - Each moving target costs the server a little work in every frame, but only while it runs
 - If the entity it moves has **Move with**, a new position or new angles are where it goes now, and it keeps that
   place on its parent from then on, while a velocity is its own movement on top of its parent's. On a solid child,

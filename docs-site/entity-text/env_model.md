@@ -70,6 +70,8 @@ the animation of its new state.
 ## Notes
 
 - Bullets leave no decal on the model
+- A model that isn't solid stays visible while any part of its animation's box is in view, even when its center is
+  out of view
 - If the model has no animation with a name you set, the console reports it when `developer 1` is set in the console
 
 ## See also
