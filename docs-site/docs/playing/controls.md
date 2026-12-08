@@ -93,6 +93,8 @@ Every other setting comes from your Half-Life settings.
   screenshot key for Steam)
 - <kbd>H</kbd> opens the mission objectives panel for maps which place a
   [`trigger_objective`](../mapping/entities/trigger_objective.md) entity, new in 2.1.0
+- Fixed mouse look staying off after a map change if you switched to another window and came back while the map was
+  loading. Only another alt-tab brought it back. This was a bug in SBO 1.38
 
 ## See also
 

@@ -230,6 +230,8 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
   text in their respective colors
 - `hud_scale 1` makes the HUD larger on big screens
 - `m_rawinput 1` turns on raw mouse input
+- Fixed mouse look staying off after a map change if you switched to another window and came back while the map was
+  loading. Only another alt-tab brought it back. This was a bug in SBO 1.38
 - You can play with a gamepad
 - Advanced options has three new settings: field of view, weapon tilt, and view roll
 - Animated sprays are new in 2.0.0

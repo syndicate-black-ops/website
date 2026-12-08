@@ -15,6 +15,10 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 - While spectating, the bar at the bottom of the screen shows the watched player's name in their name color, defaulting to green if none is set
 
+### Fixed
+
+- Fixed mouse look staying off after a map change if you switched to another window and came back while the map was loading. Only another alt-tab brought it back. This was a bug in SBO 1.38
+
 ## [2.2.1]
 
 ### Changed
