@@ -16,6 +16,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 - While spectating, the bar at the bottom of the screen shows the watched player's name in their name color, defaulting to green if none is set
 - Discord shows the game's version while you are in the main menu
+- Increased NPC view distance for spotting a cloaked Assassin when they attack an ally (394 > 2048 units, 197 > 1024 in the dark)
 
 ### Fixed
 
