@@ -31,6 +31,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ### For mappers
 
+- New entity `env_hudhint`: shows a key hint at the right of the screen, the key a player has bound to a command and what it does, such as "E  Use item"
 - Fixed the server freezing when neighboring `path_track` entities stand at the same spot and point back at each other, while the map loads or when a `func_tracktrain` or `func_vehicle` runs on them. This was a bug in SBO 1.38
 - Fixed a server crash when a `func_tanklaser` fires after its `env_laser` was removed. The gun now fires without a beam. This was a bug in SBO 1.38
 - Fixed large non-solid `env_model` models and `env_modeltrain` models disappearing as soon as their origin left the view, while part of the model was still in view
