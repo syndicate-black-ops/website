@@ -16,6 +16,11 @@ Rich Presence. The game only talks to the Discord app on your own computer and s
 The game mode is taken from the map name: `co_` maps show **Co-op**, `br_` maps show **Battle Royale** and `bk_`
 maps show **Bounty Killer**.
 
+## Joining a friend
+
+While you are on a server, your friends see a **Join** button on your Discord profile, and you can send them an
+invite from Discord. When they click it, Discord starts SBO if it is not running and connects them to your server.
+
 ## Settings {#turning-it-off}
 
 | Cvar | Default | Effect |
@@ -25,6 +30,7 @@ maps show **Bounty Killer**.
 ## Changes since 1.38
 
 - Discord shows your game status
+- Friends can join your game from your Discord profile or an invite
 
 ## See also
 
