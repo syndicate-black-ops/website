@@ -129,6 +129,7 @@ you are. Monsters see a cloaked player within these ranges:
 | Getting hit, for half a second | 1017 units |
 | Firing a normal gun | 1214 units, fading back over about 3 seconds |
 | Firing a loud gun, such as the .444k Bear killer | 2048 units, fading back over about 4.5 seconds |
+| Hitting someone with a blade or your fists | 2048 units for 1 second, only by monsters facing you with nothing in between |
 
 Darkness lowers these ranges by up to half, unless your flashlight is on. Once a monster has spotted you, it keeps
 seeing you at any range for as long as you stay in its line of sight, so freezing in plain view won't shake it off,
