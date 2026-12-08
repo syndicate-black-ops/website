@@ -11,7 +11,7 @@ found in the 1.38 game code, and every new or changed feature was checked agains
 - Footsteps and bullet impacts have their own sounds and effects for each surface, such as wood, grass, snow, carpet and
   gravel
 - Half-Life textures now have materials, so footsteps, bullet sounds and impact effects match the surface, such as
-  metal, wood, gravel, grass, tin roofs, cardboard and cloth. Most of them used to count as concrete
+  metal, wood, gravel, mud, ice, tin roofs, cardboard and cloth. Most of them used to count as concrete
 - Bullet hits on walls throw chips, dust and sparks in the color of the surface. You can turn them off with **Options >
   Multiplayer > Bullet impact and gun effects**
 - Bullets that hit water make a splash with a ripple and a splash sound, including shots from monsters, turrets and
