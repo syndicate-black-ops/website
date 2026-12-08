@@ -17,7 +17,7 @@ Several hints stack down from the middle of the screen.
       options, such as "Use item (buttons, scientists, ...)" for `+use`
     - If you leave this key empty, the hint shows only the message
 - **Message** (`message`) - Sets the text next to the key. `%n` is the player's name, `%+command%` is the key the
-  player has bound to a command, such as `%+reload%`, and `#Token` is a text from the game's language files. The
+  player has bound to a command, such as `%+reload%`, and `#Token` is text from the game's language files. The
   hint is one line, and the text can be at most 127 bytes long
     - If you leave both **Command** and **Message** empty, the entity shows nothing
 - **Hold Time** (`holdtime`) - Sets how many seconds the hint stays, and 0 keeps it until you trigger the entity off.
@@ -46,7 +46,7 @@ Several hints stack down from the middle of the screen.
   entity this one follows
 - [`env_tutor`](env_tutor.md) - a small message window with an icon and a sound, which can show keys in its text too
 - [`game_timer`](game_timer.md) - the HUD countdown whose colors the hint shares
-- [`game_text`](game_text.md) - a text on the HUD
+- [`game_text`](game_text.md) - text on the HUD
 
 ## Changes since 1.38
 

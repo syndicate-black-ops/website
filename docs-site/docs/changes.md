@@ -233,6 +233,9 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
 - `m_rawinput 1` turns on raw mouse input
 - Fixed mouse look staying off after a map change if you switched to another window and came back while the map was
   loading. Only another alt-tab brought it back. This was a bug in SBO 1.38
+- Fixed the walk key (Default: <kbd>Shift</kbd>) doing nothing. Holding it now walks at Half-Life's walk speed, with
+  no footstep sounds. SBO 1.38 set the movement keys to ask for more speed than any player can reach, so holding the
+  walk key still moved you at full speed
 - You can play with a gamepad
 - Advanced options has three new settings: field of view, weapon tilt, and view roll
 - Animated sprays are new in 2.0.0

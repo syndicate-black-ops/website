@@ -79,7 +79,7 @@ A few rules decide what you see:
 ## Spectator panel
 
 The bars at the top and bottom of the screen show the map's name, the time left on the map (on Co-op maps, the time
-played) and the name of the player you watch, in that player's name color. The duck key (Default: <kbd>Ctrl</kbd>) opens the spectator controls
+played) and the name of the player you watch, in their name color, defaulting to green if none is set. The duck key (Default: <kbd>Ctrl</kbd>) opens the spectator controls
 menu: **Options**, the camera mode button, and **&lt;** and **&gt;** for the previous and the next player. The **Options**
 menu has the different settings, the picture-in-picture inset and the **Map Briefing** (which can also be opened using
 the Map Briefing key (Default: <kbd>B</kbd>)).
