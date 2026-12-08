@@ -45,7 +45,7 @@ Server setting (in `server.cfg` or the server console): [`mp_map_compat`](../../
 Two changes apply to old and new maps alike:
 
 - Footsteps, bullet hit sounds and impact effects follow the [materials](../features/materials.md) of the
-  textures, and this includes the SBO textures
+  textures, and this includes the SBO textures and every Half-Life texture
 - Models with a `scale` key show at that scale (see [Model scale](../features/model-scale.md))
 
 ## SBO 1.38 entities

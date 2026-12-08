@@ -46,9 +46,14 @@ The letters and effects come from four kinds of file:
 | File | What it holds | Where it applies |
 |---|---|---|
 | `sound/materials.txt` | Half-Life's textures and their letters | Every map |
-| `materials/textures.txt` | The letters of the SBO textures, which are the textures in the anzymut, roux and co_escape WADs, and of the Half-Life textures that SBO's maps use | Every map |
+| `materials/textures.txt` | The letters of the SBO textures, which are the textures in the anzymut, roux and co_escape WADs, and of every texture in the Half-Life WADs (halflife, xeno and liquids) | Every map |
 | `materials/types.txt` | The sounds and impact effects of each letter | Every map |
 | The materials file of the map | The textures, letters and effects of the map | That map |
+
+Every Half-Life texture has a material. A texture that Half-Life's own list names keeps its letter, unless an SBO
+letter fits it better, such as gravel, grass, mud or a tent. Most of the others take the material that Half-Life:
+Source gives the same texture, such as metal, glass, wood or paper. The rest were chosen by looking at the texture.
+Stone, brick and plaster stay concrete.
 
 The materials file of the map is the file that the [`worldspawn`](../entities/worldspawn.md) key **Materials file**
 (`materials_file`) names. If that key is empty, it is `materials/maps/<map>.txt`, if that file exists.
@@ -214,7 +219,7 @@ player's gun.
 
 | Limit | Value |
 |---|---|
-| Texture lines in all files | 2048 |
+| Texture lines in all files | 4096 |
 | `#include` depth | 2 |
 | Files that the file of a map reads, itself included | 8 |
 | File size | 256 KiB |
@@ -230,7 +235,7 @@ player's gun.
   Counter-Strike: Condition Zero Deleted Scenes on every map
 - The materials A, E, R, N, L, Z, I, X and K, the map's materials file, bullet impact effects and grass are new
 - Half-Life textures now have materials, so footsteps, bullet sounds and impact effects match the surface, such as
-  metal, wood, gravel, grass, tin roofs, cardboard and cloth. Most of them used to count as concrete
+  metal, wood, gravel, mud, ice, tin roofs, cardboard and cloth. Most of them used to count as concrete
 
 ## See also
 
