@@ -95,6 +95,8 @@ Every other setting comes from your Half-Life settings.
   [`trigger_objective`](../mapping/entities/trigger_objective.md) entity, new in 2.1.0
 - Fixed mouse look staying off after a map change if you switched to another window and came back while the map was
   loading. Only another alt-tab brought it back. This was a bug in SBO 1.38
+- Fixed the Walk key (<kbd>Shift</kbd>) doing nothing. Holding it now walks at Half-Life's walk speed, with no
+  footsteps. In SBO 1.38, the game's high movement speed settings kept you at full speed
 
 ## See also
 
