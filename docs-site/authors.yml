@@ -12,7 +12,7 @@ authors:
     github: MisterCalvin
   48286342+MisterCalvin@users.noreply.github.com:
     github: MisterCalvin
-  # Renovate (GitLab dependency updates): its address on develop, and the bot's public GitHub address its commits
+  # Renovate (dependency updates): its address on develop, and the bot's public GitHub address its commits
   # carry on the website repository
   "sha256:bd3ec596d8385534adae66b4dc164c5894fb891a05428e7f9d6016a560e66a1f":
     exclude: true
