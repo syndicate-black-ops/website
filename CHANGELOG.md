@@ -23,6 +23,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed the spectator bar at the top of the screen and the picture-in-picture border being drawn over the radio's Now playing bar. The Now playing bar is now drawn on top
 - Fixed friends not being able to join your game from your Discord profile or an invite. If SBO is not running, Discord now starts it and connects them to your server
 - Fixed mouse look staying off after a map change if you switched to another window and came back while the map was loading. Only another alt-tab brought it back. This was a bug in SBO 1.38
+- Fixed `Fumee_particules` and `Flamme_particules` changing with the frame rate. Above 90 fps the smoke from `Fumee_particules` sank under the map or drifted across it, and the flames from `Flamme_particules` burned out short. Both entities are still deprecated and left out of the FGD, and this fix only keeps 1.38 maps that use them looking as they did
 
 ## [2.2.1]
 
