@@ -2327,6 +2327,7 @@
 	spawnflags(flags) =
 	[
 		1 : "GlobalShake" : 0
+		4 : "Affect in air" : 0
 	]
 	amplitude(string) : "Amplitude 0-16" : "4" : "How strong the shake is, from 0 for none up to 16. If left empty, nothing shakes."
 	radius(string) : "Effect radius" : "500" : "How far from its position players shake. If left empty, every player shakes, as with GlobalShake."

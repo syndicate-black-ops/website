@@ -452,6 +452,8 @@ flags:
     128: featureful
   env_fade:
     8: featureful
+  env_shake:
+    4: featureful
   func_button:
     16384: featureful
   ItemPickupFlags:

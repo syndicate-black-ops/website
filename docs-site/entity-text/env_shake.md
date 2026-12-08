@@ -28,10 +28,12 @@ An `env_shake` shakes the view of players when you trigger it.
 ## Flags
 
 - **GlobalShake** (1) - Every player shakes, and the entity ignores **Effect radius**
+- **Affect in air** (4) [[ported:featureful]] - Players who are jumping or falling also shake
 
 ## Notes
 
-- Only players standing on the ground shake, so a player who is jumping or falling at that moment feels nothing
+- Without **Affect in air**, only players standing on the ground shake, so a player who is jumping or falling at
+  that moment feels nothing
 - Every player inside the **Effect radius** feels the same shake, so a player near the edge feels it as strongly
   as a player at the center
 - Every trigger starts a shake, even a trigger with the [use type](../guide/trigger-modes.md) Off, and you can't
@@ -47,3 +49,4 @@ An `env_shake` shakes the view of players when you trigger it.
 ## Changes since 1.38
 
 - You can set where the shake is with the new key **Position**
+- You can shake players in the air too with the new flag **Affect in air**
