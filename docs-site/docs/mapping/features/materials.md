@@ -51,8 +51,9 @@ The letters and effects come from four kinds of file:
 | The materials file of the map | The textures, letters and effects of the map | That map |
 
 Every Half-Life texture has a material. A texture that Half-Life's own list names keeps its letter, unless an SBO
-letter fits it better, such as gravel, grass, mud or a tent. Most of the others take the material that Half-Life:
-Source gives the same texture, such as metal, glass, wood or paper. The rest were chosen by looking at the texture.
+letter fits it better, such as gravel, grass, mud or a tent. Most of the others take the material that Sven Co-op or
+Half-Life: Source gives the same texture, such as metal, glass, wood or paper. The rest were chosen by looking at the
+texture.
 Stone, brick and plaster stay concrete.
 
 The materials file of the map is the file that the [`worldspawn`](../entities/worldspawn.md) key **Materials file**
