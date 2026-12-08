@@ -36,5 +36,5 @@ itself, or a player controls it from a [`func_tankcontrols`](func_tankcontrols.m
 - The beam goes off when the player leaves the controls. In SBO 1.38, it stayed on
 - The beam goes off when something blocks the gun. In SBO 1.38, it stayed on while the gun was blocked
 - The beam goes off when a trigger removes the gun right after a shot. In SBO 1.38, the beam could stay on for good
-- Fixed a server crash when a trigger removes the `env_laser` of a `func_tanklaser` and the gun fires again. In SBO
-  1.38, the gun kept using the removed laser
+- Fixed a server crash when a `func_tanklaser` fires after its `env_laser` was removed. The gun now fires without a
+  beam. This was a bug in SBO 1.38

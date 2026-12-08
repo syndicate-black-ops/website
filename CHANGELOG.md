@@ -25,6 +25,18 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed mouse look staying off after a map change if you switched to another window and came back while the map was loading. Only another alt-tab brought it back. This was a bug in SBO 1.38
 - Fixed `Fumee_particules` and `Flamme_particules` changing with the frame rate. Above 90 fps the smoke from `Fumee_particules` sank under the map or drifted across it, and the flames from `Flamme_particules` burned out short. Both entities are still deprecated and left out of the FGD, and this fix only keeps 1.38 maps that use them looking as they did
 - Fixed melee weapon animations not playing in spectator PIP
+- Fixed the walk key (Default: Shift) doing nothing. Holding it now walks at Half-Life's walk speed, with no footstep sounds. SBO 1.38 set the movement keys to ask for more speed than any player can reach, so holding the walk key still moved you at full speed
+- Fixed rain and snow not showing while a map switches your view to a camera
+- Fixed rain, snow, flames and smoke turning toward your player instead of the camera while a map switches your view to a camera
+
+### For mappers
+
+- Fixed the server freezing when neighboring `path_track` entities stand at the same spot and point back at each other, while the map loads or when a `func_tracktrain` or `func_vehicle` runs on them. This was a bug in SBO 1.38
+- Fixed a server crash when a `func_tanklaser` fires after its `env_laser` was removed. The gun now fires without a beam. This was a bug in SBO 1.38
+- Fixed large non-solid `env_model` models and `env_modeltrain` models disappearing as soon as their origin left the view, while part of the model was still in view
+- Fixed `motion_manager` placing its target one frame behind when it follows a moving entity, such as a `func_train`
+- `env_shake` has a new Affect in air flag, which also shakes players who are jumping or falling
+- `multisource` prints a warning in the developer console when an entity that is not one of its members triggers it
 
 ## [2.2.1]
 
