@@ -38,7 +38,7 @@ The text can have a few placeholders, which the game of each player fills in:
 |---|---|
 | `\n` | A new line |
 | `%n` | The name of the player |
-| `%+reload%` | The key bound to a command, so "Press %+reload% to reload" shows "Press R to reload" |
+| `%+reload%` | The key bound to a command, so "Press %+reload% to reload" shows "Press R to reload", and "UNBOUND" if the player has no key for it |
 | `#Token` | An entry from the translation files of the game |
 
 The text can have up to 1023 bytes.

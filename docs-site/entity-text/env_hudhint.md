@@ -12,7 +12,7 @@ Several hints stack down from the middle of the screen.
   triggering the entity does nothing. **Show on player spawn** doesn't check the master
 - **Command** (`command`) - Sets the command whose key the hint shows, such as `+use`, `+reload` or `impulse 100`.
   The key is the one the player bound to it in the Keyboard options, and a command with no key shows as
-  `<unbound: +use>`
+  "UNBOUND"
     - If you leave **Message** empty, the text next to the key is the command's description from the Keyboard
       options, such as "Use item (buttons, scientists, ...)" for `+use`
     - If you leave this key empty, the hint shows only the message

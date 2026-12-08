@@ -2697,7 +2697,7 @@
 		4 : "Show on player spawn" : 0
 		8 : "Repeatable (see Max shows)" : 0
 	]
-	message(string) : "Text (\n = new line)" : : "The text, at most 1023 bytes. %n becomes the player's name, %+command% the key bound to that command, and a #Token gives localized text."
+	message(string) : "Text (\n = new line)" : : "The text, at most 1023 bytes. %n becomes the player's name, %+command% the key bound to that command (UNBOUND if none), and a #Token gives localized text."
 	type(choices) : "Type (color, default icon/sound)" : 1 =
 	[
 		1 : "Default (green)"
@@ -2770,8 +2770,8 @@
 		2 : "Once per player" : 0
 		4 : "Show on player spawn" : 0
 	]
-	command(string) : "Command (+use, +reload, ...)" : : "The command whose key is shown, e.g. +use. Without a message, the text is the command's description from the Keyboard options."
-	message(string) : "Message" : : "The text next to the key, at most 127 bytes. %n becomes the player's name, %+command% the key bound to that command, and a #Token gives localized text. Set a command, a message or both."
+	command(string) : "Command (+use, +reload, ...)" : : "The command whose key is shown, e.g. +use; UNBOUND if the player has no key for it. Without a message, the text is the command's description from the Keyboard options."
+	message(string) : "Message" : : "The text next to the key, at most 127 bytes. %n becomes the player's name, %+command% the key bound to that command (UNBOUND if none), and a #Token gives localized text. Set a command, a message or both."
 	holdtime(string) : "Hold Time (0 = until triggered off)" : "5"
 ]
 

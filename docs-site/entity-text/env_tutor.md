@@ -13,8 +13,8 @@ players who see it and takes it out of their queues. Only alive players get the 
 - **Master** (`master`) - Names a [master](../guide/masters-and-states.md#masters), and while the master is off,
   triggering the entity does nothing. **Show on player spawn** doesn't check the master
 - **Text** (`message`) - Sets the text. `\n` starts a new line, `%n` is the player's name, `%+command%` is the key
-  the player has bound to a command, such as `%+reload%`, and `#Token` is a text from the game's language files. The
-  text can be at most 1023 bytes long
+  the player has bound to a command, such as `%+reload%` (a command with no key shows as "UNBOUND"), and `#Token` is a text from the game's
+  language files. The text can be at most 1023 bytes long
 - **Type** (`type`) - Picks the type of the message, which sets the color of the text, and the icon and the sound
   when **Icon** and **Sound** are left on "Type's"
     - Default (1) - Green
