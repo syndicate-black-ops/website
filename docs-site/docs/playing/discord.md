@@ -8,10 +8,10 @@ Rich Presence. The game only talks to the Discord app on your own computer and s
 | Field | In the main menu | In a game |
 |---|---|---|
 | First line | "In the main menu" | The server's name, or "Playing online" for a server without a name |
-| Second line | Nothing | The game mode and the map, for example `Co-op \| co_aemos`. While you spectate, `\| Spectating` is added |
+| Second line | The game's version, for example "Version 2.3.0" | The game mode and the map, for example `Co-op \| co_aemos`. While you spectate, `\| Spectating` is added |
 | Party | Nothing | The number of players on the server and its number of slots |
 | Time | Nothing | How long you have been on the current map |
-| Image | The SBO logo, with the tooltip "Syndicate Black Ops" | The SBO logo, with the map's name as its tooltip |
+| Image | The SBO logo, with the game's name and version as its tooltip, for example "Syndicate Black Ops 2.3.0" | The same |
 
 The game mode is taken from the map name: `co_` maps show **Co-op**, `br_` maps show **Battle Royale** and `bk_`
 maps show **Bounty Killer**.
