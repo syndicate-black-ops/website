@@ -42,6 +42,8 @@ Several hints stack down from the middle of the screen.
 
 ## See also
 
+- [env_hudhint on the Valve Developer Wiki](https://developer.valvesoftware.com/wiki/Env_hudhint) - the Source
+  entity this one follows
 - [`env_tutor`](env_tutor.md) - a small message window with an icon and a sound, which can show keys in its text too
 - [`game_timer`](game_timer.md) - the HUD countdown whose colors the hint shares
 - [`game_text`](game_text.md) - a text on the HUD
