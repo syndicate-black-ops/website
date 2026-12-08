@@ -90,6 +90,9 @@ The inset shows a second view at the top left of the screen, and pressing the us
 through its modes. When the main view is a camera view, the inset shows the free map, the chase map or nothing, and when
 the main view is a map overview, the inset shows the watched player in chase locked, in first person or nothing.
 
+In first person, as the main view or in the inset, you see the watched player's weapon move as they see it: melee
+swings, shots, throws, reloads and weapon switches.
+
 ### Target info
 
 A box above the bottom bar shows the state of the player you watch:
