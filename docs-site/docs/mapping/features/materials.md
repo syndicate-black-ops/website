@@ -5,7 +5,8 @@ description: "Every texture has a material, which sets its footstep sounds, bull
 # Materials
 
 Every texture has a material, which sets its footstep sounds, its bullet hit sounds and its bullet impact effects,
-such as decals, debris chips, dust puffs and sparks. The SBO textures already have materials. A small text file gives
+such as decals, debris chips, dust puffs and sparks. The SBO textures and the Half-Life textures already have
+materials. A small text file gives
 materials to the textures of your map, so players hear gravel under their feet and see wood chips where a bullet
 hits wood.
 
@@ -45,7 +46,7 @@ The letters and effects come from four kinds of file:
 | File | What it holds | Where it applies |
 |---|---|---|
 | `sound/materials.txt` | Half-Life's textures and their letters | Every map |
-| `materials/textures.txt` | The letters of the SBO textures, which are the textures in the anzymut, roux and co_escape WADs | Every map |
+| `materials/textures.txt` | The letters of the SBO textures, which are the textures in the anzymut, roux and co_escape WADs, and of the Half-Life textures that SBO's maps use | Every map |
 | `materials/types.txt` | The sounds and impact effects of each letter | Every map |
 | The materials file of the map | The textures, letters and effects of the map | That map |
 
@@ -213,7 +214,7 @@ player's gun.
 
 | Limit | Value |
 |---|---|
-| Texture lines in all files | 1024 |
+| Texture lines in all files | 2048 |
 | `#include` depth | 2 |
 | Files that the file of a map reads, itself included | 8 |
 | File size | 256 KiB |
@@ -228,6 +229,8 @@ player's gun.
 - Wood (W) has its own footsteps. In SBO 1.38, wood sounded like concrete. Wood uses the wood footsteps of
   Counter-Strike: Condition Zero Deleted Scenes on every map
 - The materials A, E, R, N, L, Z, I, X and K, the map's materials file, bullet impact effects and grass are new
+- Half-Life textures now have materials, so footsteps, bullet sounds and impact effects match the surface, such as
+  metal, wood, gravel, grass, tin roofs, cardboard and cloth. Most of them used to count as concrete
 
 ## See also
 

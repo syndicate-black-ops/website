@@ -17,6 +17,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - While spectating, the bar at the bottom of the screen shows the watched player's name in their name color, defaulting to green if none is set
 - Discord shows the game's version while you are in the main menu
 - Increased NPC view distance for spotting a cloaked Assassin when they attack an ally (394 > 2048 units, 197 > 1024 in the dark)
+- Half-Life textures now have materials, so footsteps, bullet sounds and impact effects match the surface, such as metal, wood, gravel, grass, tin roofs, cardboard and cloth. Most of them used to count as concrete
 
 ### Fixed
 
