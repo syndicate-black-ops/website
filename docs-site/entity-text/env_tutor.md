@@ -100,6 +100,7 @@ players who see it and takes it out of their queues. Only alive players get the 
 ## See also
 
 - [Tutor messages](../features/tutor.md) - how the tutor window looks and works
+- [`env_hudhint`](env_hudhint.md) - a one-line key hint at the right of the screen
 - [`game_text`](game_text.md) - a text on the HUD
 - [`game_messagebox`](game_messagebox.md) - a box with a longer text in the middle of the screen
 

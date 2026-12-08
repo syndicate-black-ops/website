@@ -100,6 +100,7 @@ A custom icon and a custom sound go on the download list automatically.
 ## See also
 
 - [`env_tutor`](../entities/env_tutor.md) - the entity page
+- [`env_hudhint`](../entities/env_hudhint.md) - a one-line key hint at the right of the screen, such as "E  Use item"
 - [`game_text`](../entities/game_text.md) - text on the HUD
 - [Message boxes](message-boxes.md) - a box in the middle of the screen with a Close button
 - [Masters and states](../guide/masters-and-states.md) - the **Master** key

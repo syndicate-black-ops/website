@@ -100,6 +100,7 @@ entities:
   env_mirror: spirit
   env_sky: spirit
   game_messagebox: featureful
+  env_hudhint: featureful
   trigger_changevalue: [sevenkewp, svencoop]
   trigger_copyvalue: [sevenkewp, svencoop]
   trigger_condition: [sevenkewp, svencoop]
