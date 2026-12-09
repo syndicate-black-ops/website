@@ -13,6 +13,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 ### For mappers
 
 - Walls, doors, trains, platforms and buttons have a new Material key which allows you to change the material type for this surface. Default is whatever the texture has set in the material files
+- Added game_round_won round end hook for Battle Royale, with the winner as the activator
 
 ## [2.3.0]
 

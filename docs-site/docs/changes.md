@@ -458,6 +458,7 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
   - The game triggers entities named `game_round_start` and `game_round_end` at each round start and end,
     `game_round_<N>` when round N starts, `game_round_failed` when a round is lost, and `game_mission_success` or
     `game_mission_failed` when the mission ends
+  - Added game_round_won round end hook for Battle Royale, with the winner as the activator
   - `multi_manager` can now fire up to 64 targets instead of 16 as in the original
   - `trigger_relay` has a Master
 - **Triggers, movement and vehicles**
