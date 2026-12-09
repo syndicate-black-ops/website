@@ -409,6 +409,8 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
   - `ambient_generic` plays MP3 files and has play modes
   - Buttons, doors and `momentary_door` can use custom sounds or sentences now
   - A map can have its own surface sounds and grass, with `materials_file` and the grass keys on `worldspawn`
+  - Walls, doors, trains, platforms and buttons have a new Material key which allows you to change the material type
+    for this surface. Default is whatever the texture has set in the material files
 - **Text, HUD and screens**
   - [`trigger_objective`](mapping/entities/trigger_objective.md): shows mission objectives in a panel on the player's
     screen, which players can switch between short, full and hidden with H. On maps that use it, the scoreboard also

@@ -262,6 +262,8 @@ player's gun.
   Counter-Strike: Condition Zero Deleted Scenes on every map
 - The materials A, E, R, N, L, Z, I, X and K, the map's materials file, bullet impact effects and grass are new
 - Updated all default Half-Life textures to use the new materials system
+- Walls, doors, trains, platforms and buttons have a new Material key which allows you to change the material type for
+  this surface. Default is whatever the texture has set in the material files
 
 ## See also
 
