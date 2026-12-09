@@ -6,6 +6,10 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [2.3.1]
 
+### Fixed
+
+- Fixed long lines in the update window's release notes being cut off
+
 ### For mappers
 
 - Walls, doors, trains, platforms and buttons have a new Material key which allows you to change the material type for this surface. Default is whatever the texture has set in the material files
