@@ -9,6 +9,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - Fixed long lines in the update window's release notes being cut off
+- Fixed monster_apache engine whine playing until the map ended after an Apache was shot down or removed. Only its rotor sound stopped when it died. This was a bug in SBO 1.38
+- Fixed monster_osprey rotor sound playing until the map ended after a killtarget removed an Osprey in flight. This was a bug in SBO 1.38
 
 ### For mappers
 
