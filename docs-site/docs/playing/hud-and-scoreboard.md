@@ -190,7 +190,7 @@ Server setting: [`mp_killfeed_npc`](../server/settings.md#kill-feed)
 - In Co-op, the scoreboard shows the level and XP of each player, and the round with the number of rounds
 - The kill feed shows a headshot icon for kills by a headshot
 - In Co-op, when a player kills another player, the kill feed shows the weapon icon in green
-- The kill feed shows the weapon icon in off-white on your rows, where you are the killer or the victim
+- The kill feed shows the weapon icon in off-white where you are the killer or the victim
 - Maps can show mission objectives and an inventory row
 - The kill feed names the monster that killed a player and shows the monsters that players kill, while SBO 1.38
   showed no killer for a monster kill and didn't show monster deaths

@@ -226,7 +226,7 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
 - The kill feed shows a headshot icon for kills by a headshot
 - The kill feed shows kills by monsters and kills of monsters, with the monster's name
 - In Co-op, when a player kills another player, the kill feed shows the weapon icon in green
-- The kill feed shows the weapon icon in off-white on your rows, where you are the killer or the victim
+- The kill feed shows the weapon icon in off-white where you are the killer or the victim
 - Players talking on voice show their Steam avatars
 - The console keeps a copy of every chat line with its time, such as `[12:34:56]`, and also shows kill lines and server
   text in their respective colors
