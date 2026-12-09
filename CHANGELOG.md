@@ -8,6 +8,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- This is a hotfix, so it is still signed with the previous signing key as well as the new post-quantum key, and every game from 2.0.0 onward can still update to it through the in-game updater. The switch to the post-quantum key alone moves to the next regular update
 - Fixed long lines in the update window's release notes being cut off
 - Fixed monster_apache engine whine playing until the map ended after an Apache was shot down or removed. Only its rotor sound stopped when it died. This was a bug in SBO 1.38
 - Fixed monster_osprey rotor sound playing until the map ended after a killtarget removed an Osprey in flight. This was a bug in SBO 1.38
