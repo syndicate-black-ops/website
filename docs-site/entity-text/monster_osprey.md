@@ -49,3 +49,5 @@ the players.
   without end. This was a bug in SBO 1.38
 - Fixed a hit Osprey smoking from its other engine. A hit on one engine made the other one smoke. This was a bug in
   SBO 1.38
+- Fixed the Osprey's rotor sound playing on forever after a killtarget removed the Osprey while it was flying. This
+  was a bug in SBO 1.38
