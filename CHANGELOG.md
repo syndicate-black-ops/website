@@ -4,6 +4,12 @@ All notable changes to Syndicate Black Ops for players, mappers and server opera
 newest release is first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.3.1]
+
+### For mappers
+
+- Walls, doors, trains, platforms and buttons have a new Material key which allows you to change the material type for this surface. Default is whatever the texture has set in the material files
+
 ## [2.3.0]
 
 ### New

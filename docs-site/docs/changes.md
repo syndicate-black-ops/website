@@ -1,6 +1,6 @@
 # Changes since 1.38
 
-This page lists what Syndicate Black Ops 2.0.0, 2.1.0, 2.2.0 and 2.3.0 change compared with version 1.38. Every fixed bug was
+This page lists what Syndicate Black Ops 2.0.0, 2.1.0, 2.2.0, 2.3.0 and 2.3.1 change compared with version 1.38. Every fixed bug was
 found in the 1.38 game code, and every new or changed feature was checked against it.
 
 ## Gameplay
