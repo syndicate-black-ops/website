@@ -49,3 +49,5 @@ and "50% Health Remaining", and players earn XP for the damage they deal to it. 
   was a bug in SBO 1.38
 - Fixed turrets, Sentry Guns, the Apache and the Osprey never firing their Trigger Condition. In SBO 1.38, their own AI
   code never checked it
+- Fixed the Apache's engine whine playing on forever after the Apache was shot down or removed. In SBO 1.38 only its
+  rotor sound stopped when it died, and neither sound stopped when a killtarget removed it
