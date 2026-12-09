@@ -1,15 +1,16 @@
 ---
-description: "Round hooks let your map react to its rounds: the game triggers entities with these names by itself at round starts and ends, lost rounds and the mission's end."
+description: "Round hooks let your map react to its rounds: the game triggers entities with these names by itself at round starts and ends, won and lost rounds and the mission's end."
 ---
 
 # Round hooks
 
 Round hooks let your map react to its rounds: the game triggers entities with these names by itself at round starts
-and ends, lost rounds and the mission's end. A new round respawns the players but not the map, so a door that was
+and ends, won and lost rounds and the mission's end. A new round respawns the players but not the map, so a door that was
 opened in one round is still open in the next unless your map resets it. The hooks fire at these moments:
 
 - the start and the end of each round
 - the start of a given round number
+- a won round
 - a lost round
 - the end of the mission
 
@@ -39,18 +40,22 @@ When a round starts and ends depends on the game mode:
 | Battle Royale | When the round's players spawn | When the round has a winner or nobody is left |
 | Bounty Killer | When a player with a loadout spawns and the game picks the Hunted | When the Hunted leaves or becomes a spectator, but not when a player kills the Hunted, because the killer then becomes the Hunted and the round goes on |
 
-## Round numbers, lost rounds and the mission's result
+## Round numbers, won and lost rounds and the mission's result
 
-The game fires four more names the same way, with the use type Toggle and the world as the activator:
+The game fires five more names the same way, with the use type Toggle. The activator is the world, except for
+`game_round_won`, where it is the round's winner:
 
 | Name | When the game triggers it | Game modes |
 |---|---|---|
 | `game_round_<N>`, such as `game_round_1` or `game_round_2` | Right after the `game_round_start` of round N | Co-op, where N is the round on the scoreboard, and Battle Royale, but not Bounty Killer, which counts no rounds |
+| `game_round_won` | When a round ends with one player left alive, before its `game_round_end`. The activator is that player | Battle Royale, but not when the round ends with nobody alive or because its players left |
 | `game_round_failed` | When a round is lost and the screen shows **FAILED ROUND**, after its `game_round_end` and before the pause and the next round | Co-op, where losing the last round fires `game_mission_failed` instead |
 | `game_mission_success` | When the mission succeeds through a [`game_end`](../entities/game_end.md) or a [`change_touch`](../entities/change_touch.md), after the round's `game_round_end` | Co-op, once per map |
 | `game_mission_failed` | When the mission fails through a [`mission_failed`](../entities/mission_failed.md) or because the team lost its last round, after the round's `game_round_end` | Co-op, once per map |
 
-Battle Royale and Bounty Killer have no lost rounds and no mission, so the last three names never fire there. The
+Bounty Killer never fires `game_round_won`: its round ends only when the Hunted leaves, so it has no winner. In
+Co-op, the team wins the mission, which fires `game_mission_success`. Battle Royale and Bounty Killer have no lost
+rounds and no mission, so the last three names never fire there. The
 mission's result is already fixed when its hook fires, so if the hook triggers a `game_end` or a `mission_failed`,
 nothing changes.
 
@@ -107,8 +112,8 @@ of [`env_tutor`](../entities/env_tutor.md) and [`game_messagebox`](../entities/g
 ## Changes since 1.38
 
 - `game_round_start`, `game_round_end` and the **Reset at round start** key are new
-- The game now triggers entities named `game_round_<N>` when round N starts, `game_round_failed` when a round is
-  lost, and `game_mission_success` or `game_mission_failed` when the mission ends
+- The game now triggers entities named `game_round_<N>` when round N starts, `game_round_won` when a Battle Royale
+  round has a winner, `game_round_failed` when a round is lost, and `game_mission_success` or `game_mission_failed` when the mission ends
 
 ## See also
 

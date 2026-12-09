@@ -81,7 +81,8 @@ See [Weapons and items](../playing/weapons-and-items.md) for more details on eac
 | [`game_player_equip`](../mapping/entities/game_player_equip.md) | Players get its items at every spawn on top of their fists and their random item, unless its **Use Only** flag is set |
 
 The game triggers the entities named `game_round_start` at the start of every round, `game_round_<N>` right after it
-(for example `game_round_2`), and `game_round_end` at its end. See [Round hooks](../mapping/guide/round-hooks.md) for
+(for example `game_round_2`), `game_round_won` when one player is left alive, with that player as the activator, and
+`game_round_end` at its end. See [Round hooks](../mapping/guide/round-hooks.md) for
 more details.
 
 ## Settings
