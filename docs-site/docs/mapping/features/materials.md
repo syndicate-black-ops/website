@@ -39,6 +39,30 @@ A material is a letter from A to Z, and a texture without a material counts as c
 
 *The decal, debris and footsteps of each material*
 
+## Brush entities
+
+A wall, door, train, platform or button can have a material of its own, whatever its textures. Set its key
+**Material** (`material`) and pick a material from the list. Footsteps on it and bullet hits on it then use that
+material. If the key is empty, its textures decide.
+
+Use it on an invisible collision brush, made of NULL or CLIP faces, that covers a model or a detailed set piece: set
+it to Metal on a truck, and players hear metal under their feet and see sparks where bullets hit.
+
+The key is on [`func_wall`](../entities/func_wall.md), [`func_wall_toggle`](../entities/func_wall_toggle.md),
+[`func_door`](../entities/func_door.md), [`func_door_rotating`](../entities/func_door_rotating.md),
+[`func_plat`](../entities/func_plat.md), [`func_platrot`](../entities/func_platrot.md),
+[`func_train`](../entities/func_train.md), [`func_tracktrain`](../entities/func_tracktrain.md),
+[`func_trackchange`](../entities/func_trackchange.md), [`func_trackautochange`](../entities/func_trackautochange.md),
+[`func_rotating`](../entities/func_rotating.md), [`func_conveyor`](../entities/func_conveyor.md),
+[`func_button`](../entities/func_button.md), [`func_rot_button`](../entities/func_rot_button.md),
+[`momentary_rot_button`](../entities/momentary_rot_button.md), [`momentary_door`](../entities/momentary_door.md),
+[`func_pendulum`](../entities/func_pendulum.md), [`func_guntarget`](../entities/func_guntarget.md),
+[`func_vehicle`](../entities/func_vehicle.md) and [`button_target`](../entities/button_target.md).
+[`func_breakable`](../entities/func_breakable.md) and [`func_pushable`](../entities/func_pushable.md) have their own
+**Material type** list.
+
+Players need SBO 2.x for this: the game's client reads the material from the entity.
+
 ## The files
 
 The letters and effects come from four kinds of file:
