@@ -148,7 +148,7 @@ also writes a line in the console.
 
 ### Weapon icon colors
 
-- Orange: kills by other players
+- Orange: every other row, such as other players' kills, monster kills and deaths by the world
 - Off-white: your rows, where you are the killer or the victim
 - Green: teamkills in Co-op
 
