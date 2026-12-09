@@ -45,8 +45,10 @@ A wall, door, train, platform or button can have a material of its own, whatever
 **Material** (`material`) and pick a material from the list. Footsteps on it and bullet hits on it then use that
 material. If the key is empty, its textures decide.
 
-Use it on an invisible collision brush, made of NULL or CLIP faces, that covers a model or a detailed set piece: set
-it to Metal on a truck, and players hear metal under their feet and see sparks where bullets hit.
+Use it on an invisible collision brush, made of NULL faces, that covers a model or a detailed set piece: set it to
+Metal on a truck, and players hear metal under their feet and see sparks where bullets hit. Use NULL, not CLIP: the
+compiler leaves CLIP brushes out of the hull bullets hit, so on a CLIP brush the key changes footsteps but bullets
+pass through it.
 
 The key is on [`func_wall`](../entities/func_wall.md), [`func_wall_toggle`](../entities/func_wall_toggle.md),
 [`func_door`](../entities/func_door.md), [`func_door_rotating`](../entities/func_door_rotating.md),
