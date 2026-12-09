@@ -1203,8 +1203,8 @@
 	barrel(string) : "Barrel Length" : "0"
 	barrely(string) : "Barrel Horizontal" : "0"
 	barrelz(string) : "Barrel Vertical" : "0"
-	spritesmoke(string) : "Smoke Sprite" : "" : "A sprite made at the barrel at each shot. Can't be changed while the map runs."
-	spriteflash(string) : "Flash Sprite" : "" : "A sprite made at the barrel at each shot. Can't be changed while the map runs."
+	spritesmoke(sprite) : "Smoke Sprite" : "" : "A sprite made at the barrel at each shot. Can't be changed while the map runs."
+	spriteflash(sprite) : "Flash Sprite" : "" : "A sprite made at the barrel at each shot. Can't be changed while the map runs."
 	spritescale(string) : "Sprite scale" : "1" : "Size of the smoke and flash sprites. If left empty or set to 0, they are their normal size."
 	rotatesound(sound) : "Rotate Sound" : ""
 	firerate(string) : "Rate of Fire" : "1"
@@ -1369,7 +1369,7 @@
 
 @PointClass size(-16 -16 0, 16 16 72) studio("models/gman.mdl") = change_touch : "Mission Complete: a player who touches it wins the mission"
 [
-	model(string) : "Model" : "models/gman.mdl" : "The model shown in the game. If left empty, or set to an editor model or a file that's missing, the entity is removed."
+	model(studio) : "Model" : "models/gman.mdl" : "The model shown in the game. If left empty, or set to an editor model or a file that's missing, the entity is removed."
 ]
 
 @PointClass base(Targetname) iconsprite("sprites/editor/game_end.spr") = game_end : "Mission Complete: players win the mission when this is triggered. Co-op maps only."
