@@ -59,7 +59,7 @@ BaseTank:
     minrange:
       desc: "Sets the distance, in units, below which the gun ignores targets"
     maxrange:
-      desc: "Sets the distance, in units, beyond which the gun ignores targets. With 0, there is no limit when the gun attacks only players, and with another **Behavior/Classification**, 0 means 512"
+      desc: "Sets the distance, in units, beyond which the gun ignores targets. With 0, there is no limit when the gun attacks only players, and with another **Behavior/Classification**, 0 means 2048"
     bulletcount:
       desc: "Sets how many shots the gun has, and 0 or less means no limit. When the gun is empty, it clicks instead of firing"
     m_iclass:

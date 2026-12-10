@@ -1212,7 +1212,7 @@
 	minRange(string) : "Minimum target range" : "0"
 	maxRange(string) : "Maximum target range" : "0"
 	bulletCount(integer) : "Bullet count" : 0 : "How many shots it has, where 0 or less means no limit. When it runs out, it clicks instead of firing."
-	m_iClass(choices) : "Behavior/Classification" : 0 : "Who an Active tank shoots at, and the class monsters see it as. With Attack only players, it shoots the nearest player in view, and a Maximum target range of 0 means no limit. With a class, it shoots the players and monsters that class hates, and a range of 0 means 512." =
+	m_iClass(choices) : "Behavior/Classification" : 0 : "Who an Active tank shoots at, and the class monsters see it as. With Attack only players, it shoots the nearest player in view, and a Maximum target range of 0 means no limit. With a class, it shoots the players and monsters that class hates, and a range of 0 means 2048." =
 	[
 		0 : "Attack only players"
 		4 : "Human Military"
