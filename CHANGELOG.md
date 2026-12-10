@@ -4,6 +4,15 @@ All notable changes to Syndicate Black Ops for players, mappers and server opera
 newest release is first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.3.2]
+
+### For mappers
+
+- Fixed the Object Hint Template mark on turning brush entities, such as an open `func_door_rotating`, showing at the hinge instead of on the door
+- Fixed players not being able to open a `func_door` or `func_door_rotating` that has the Use Only flag and Obey Trigger Mode set. Pressing use now opens or closes it
+- `func_tank`, `func_tanklaser`, `func_tankmortar` and `func_tankrocket` with a Behavior/Classification set now look for enemies up to 2048 units away when Maximum target range is 0, instead of 512
+- `func_tank`, `func_tanklaser`, `func_tankmortar` and `func_tankrocket` with a Behavior/Classification set now prefer an enemy they can see over one behind a wall
+
 ## [2.3.1]
 
 ### Fixed
