@@ -204,7 +204,7 @@ Door:
       desc: "Sets how the door reacts to the [use type](../guide/trigger-modes.md) of a trigger"
       choices:
         "0": "Every trigger opens or closes the door while it stands still, as in Half-Life"
-        "1": "On opens it, Off closes it and Toggle opens or closes it, and a trigger while the door moves does nothing"
+        "1": "On opens it, Off closes it, and Toggle or a player who uses the door opens or closes it. A trigger while the door moves does nothing"
         "2": "Like \"Yes\", and also while it moves: On turns a closing door back, Off closes an opening door and Toggle does either. An opening door only closes with the flag **Toggle**, and without it, the door keeps opening"
     fireonstart:
       desc: "The door fires this each time it starts to move, either way"
