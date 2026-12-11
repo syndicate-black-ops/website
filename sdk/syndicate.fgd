@@ -2148,6 +2148,7 @@
 		0 : "No"
 		1 : "Yes"
 	]
+	zones(string) : "Draw only in zones (func_prop_zone names)" : : "Names of func_prop_zone brushes, split by spaces. The model is sent only to players whose view is inside one of them. If left empty, it is sent as usual."
 ]
 
 // A model that moves along path_corners like a func_train, facing each next corner.
@@ -2446,8 +2447,8 @@
 	spawnflags(flags) =
 	[
 		1 : "Start off" : 0
-	]
 		2 : "Activator only (the player who triggers it)" : 0
+	]
 	frags(integer) : "Parallax scale (0 = none)" : 0 : "For a sky room built at 1/N scale, set N from 1 to 255, and the sky camera moves 1/N of the player's movement. If left empty or set to 0, the sky stays put like a skybox."
 	rendercolor(color255) : "Sky fog color (R G B)" : "128 128 128" : "The color of the sky fog. Only used when Sky fog density is above 0."
 	density(string) : "Sky fog density (0 = none; up to 0.01)" : "0" : "Fog in the sky room, like env_fog's density but over sky room distances, so a sky room built at 1/16 scale needs about 16 times the map's density. If left empty, set to 0 or above 0.01, the sky room has no fog."
@@ -2578,6 +2579,12 @@
 		2 : "Start invisible" : 0
 		4 : "In the 3D sky (in the env_sky sky room)" : 0
 	]
+	zones(string) : "Draw only in zones (func_prop_zone names)" : : "Names of func_prop_zone brushes, split by spaces. The prop is drawn only while the player's view is inside one of them. If left empty, it is drawn everywhere."
+]
+
+// An area for env_static and env_model "Draw only in zones". Not solid and never drawn.
+@SolidClass base(Targetname) = func_prop_zone : "Prop zone (area for env_static / env_model)"
+[
 ]
 
 // The Xen teleport effect (sprites, beams, sound, shake and light), or a monstermaker's Warpball.
