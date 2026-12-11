@@ -2447,6 +2447,7 @@
 	[
 		1 : "Start off" : 0
 	]
+		2 : "Activator only (the player who triggers it)" : 0
 	frags(integer) : "Parallax scale (0 = none)" : 0 : "For a sky room built at 1/N scale, set N from 1 to 255, and the sky camera moves 1/N of the player's movement. If left empty or set to 0, the sky stays put like a skybox."
 	rendercolor(color255) : "Sky fog color (R G B)" : "128 128 128" : "The color of the sky fog. Only used when Sky fog density is above 0."
 	density(string) : "Sky fog density (0 = none; up to 0.01)" : "0" : "Fog in the sky room, like env_fog's density but over sky room distances, so a sky room built at 1/16 scale needs about 16 times the map's density. If left empty, set to 0 or above 0.01, the sky room has no fog."
