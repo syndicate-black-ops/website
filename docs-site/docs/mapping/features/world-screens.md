@@ -53,6 +53,7 @@ a screen.
 | **Surface**<br />`surface` | The name of a brush entity with `{screen` faces | |
 | **Width**, **Height**<br />`width`, `height` | The size of the screen in units | `32`, `32` |
 | **Input Distance**<br />`inputdistance` | How far from the surface of the screen a player can be and still use it, up to 4096 units | `128` |
+| **Update distance**<br />`updatedist` | How far away players see the screen change, in units. If you leave it empty or set 0, each player's `worldscreen_update_dist` is used (1024 by default). With -1, there is no limit. Beyond it, the screen keeps its last picture | |
 | **Show Cursor**<br />`showcursor` | With "Default (yes)" (-1) or "Yes" (1), a cursor shows while a player aims at the screen. With "No" (0), there is no cursor | Default (yes) (-1) |
 | **Target**<br />`target` | The screen triggers it when a player clicks any button | |
 | `~<command>` | The screen triggers it when a player clicks the button with this `command`, for example the key `~hello` with the value `my_relay`. Add these keys with SmartEdit off, up to 16 for each screen | |
