@@ -35,6 +35,7 @@ prop in its current state. With the flag **In the 3D sky** (4), the prop shows i
 | **Animation sequence**<br />`sequence` | The animation the model plays | `0` |
 | **Animation speed**<br />`framerate` | How fast the animation plays, where 0 keeps the model still | `1.0` |
 | **Scale**<br />`scale` | The size of the model, where 0 or 1 is the normal size | `1.0` |
+| **Draw distance**<br />`fademaxdist` | How far from the player the model is drawn, in units, measured to the nearest part of the model. Farther away, the model isn't drawn. Zooming in keeps it longer. 0 draws it at any distance | `0` |
 
 A map can have up to 1024 props and 256 different prop models, and the game leaves out the others. With
 `developer 1` set in the console, the console reports this.

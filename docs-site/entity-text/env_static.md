@@ -20,6 +20,11 @@ sequence groups. An `env_static` without a name also takes no entity slot.
 - **Animation speed** (`framerate`) - Sets how fast the animation plays: 1 is its own speed, 2 is twice as fast and
   0 holds it still
 - **Scale** (`scale`) - Sets the size of the model, so 0.5 is half and 2 is double, and 0 or 1 is the normal size
+- **Draw distance** (`fademaxdist`) - Sets how far from the player's view the model is drawn, in units, measured to
+  the nearest part of the model. Farther away, the model isn't drawn, which saves frame rate in big maps. Zooming in
+  keeps it longer. 0, the default, draws it at any distance. The key has the name of Source's, but the model
+  disappears at once, without a fade
+    - In the 3D sky, the distance is measured in the sky room, from the sky camera
 
 ## Flags
 
@@ -48,3 +53,4 @@ sequence groups. An `env_static` without a name also takes no entity slot.
 - `env_static` has a new In the 3D sky flag, which shows the model in the sky room of an `env_sky` without any network
   cost
 - A Kill target on an `env_static` now hides its model. Before, the model stayed on screen
+- `env_static` has a new Draw distance key

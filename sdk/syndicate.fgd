@@ -2582,6 +2582,7 @@
 		4 : "In the 3D sky (in the env_sky sky room)" : 0
 	]
 	zones(string) : "Draw only in zones (func_prop_zone names)" : : "Names of func_prop_zone brushes, split by spaces. The prop is drawn only while the player's view is inside one of them. If left empty, it is drawn everywhere."
+	fademaxdist(integer) : "Draw distance (0 = any distance)" : 0 : "The prop is drawn only while the player's view is at most this many units from the prop's box. Zooming in keeps it longer. For a prop In the 3D sky, the distance is measured in the sky room, from the sky camera. Same key as Source's prop_static, without the fade: the prop disappears at once."
 ]
 
 // An area for env_static and env_model "Draw only in zones". Not solid and never drawn.
