@@ -3015,7 +3015,7 @@
 	width(string) : "Width (world units)" : "32"
 	height(string) : "Height (world units)" : "32"
 	inputdistance(string) : "Input Distance (units, at most 4096)" : "128"
-	updatedist(integer) : "Update distance" : : "How far away players see the screen change. If left empty or set to 0, each player's worldscreen_update_dist is used (1024 by default). -1: no limit. Beyond it the screen keeps its last picture."
+	updatedist(integer) : "Update distance" : : "How far away players see the screen change. If left empty or set to 0, each player's worldscreen_update_dist is used (1024 by default). -1: no limit. Beyond it the screen keeps its last picture; a movie screen stays black until the player has been that close to it once."
 	showcursor(choices) : "Show Cursor" : -1 =
 	[
 		-1 : "Default (yes)"

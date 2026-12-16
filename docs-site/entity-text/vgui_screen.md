@@ -28,7 +28,7 @@ screens](../features/world-screens.md) for layouts, surfaces and animations.
 - **Input Distance** (`inputdistance`) - Sets how far from the screen's surface a player can click it, in units, up to
   4096
 - **Update distance** (`updatedist`) - Sets how far away players see the screen change, in units. Beyond it, the
-  screen keeps its last picture. Use it for a screen seen from far away, such as a movie on a flying blimp
+  screen keeps its last picture. A movie screen stays black until the player has been that close to it once. Use it for a screen seen from far away, such as a movie on a flying blimp
     - If you leave this key empty or set 0, each player's `worldscreen_update_dist` is used, 1024 by default
     - With -1, there is no limit
 - **Show Cursor** (`showcursor`) - Sets whether players see a mouse cursor on the screen while they aim at it
