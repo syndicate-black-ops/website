@@ -101,7 +101,7 @@ changes nothing. If a **KillTarget** removes the active `env_sky`, the map also 
   trains, a [`func_wall`](../entities/func_wall.md) and models such as an [`env_model`](../entities/env_model.md) or
   monsters all show in the 3D sky, and never at their real position
 - An [`env_static`](../entities/env_static.md) with the **In the 3D sky** flag shows in the 3D sky too, and adds no
-  network traffic
+  network traffic. With several sky rooms, each sky shows only the `env_static` models of its own room
 - A monster that a monster maker puts into the sky room later shows in the sky within a second
 - The sky doesn't show beams, lasers, [`point_worldtext`](../entities/point_worldtext.md) or particle effects that
   are in the sky room

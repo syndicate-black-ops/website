@@ -39,7 +39,8 @@ sequence groups. An `env_static` without a name also takes no entity slot.
 - Players who join later see every model as it is at that moment
 - A map shows at most 1024 `env_static` models, and the game leaves out the others
 - In the 3D sky, an `env_static` costs no network traffic, unlike an [`env_model`](env_model.md) there. Keep it
-  to about a hundred models, because every one is drawn each frame while the 3D sky is on
+  to about a hundred models per sky room, because every model of the room the 3D sky shows is drawn each frame
+- With several sky rooms, each sky shows only the models of its own room, the room its `env_sky` sees
 
 ## See also
 
@@ -54,3 +55,5 @@ sequence groups. An `env_static` without a name also takes no entity slot.
   cost
 - A Kill target on an `env_static` now hides its model. Before, the model stayed on screen
 - `env_static` has a new Draw distance key
+- With several sky rooms, an `env_static` In the 3D sky now shows only in the sky of its own room. Before, it showed
+  in every 3D sky
