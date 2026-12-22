@@ -269,7 +269,7 @@ GROUPS = [
     ("effects-and-models", "Effects and models",
      "Visual effects, particles, beams, decoration models, sprites and models that run along a path, and render "
      "changes",
-     ["env_particle", "env_static", "env_model", "env_render", "env_mirror", "env_entity_glow", "env_spritetrain", "env_modeltrain",
+     ["env_particle", "env_static", "env_model", "func_prop_zone", "env_render", "env_mirror", "env_entity_glow", "env_spritetrain", "env_modeltrain",
       "nuclear_explosion", "gibshooter", "env_beam", "env_beamtrail", "locus_beam", "env_beverage", "env_blood",
       "env_bubbles", "env_decal", "env_explosion", "env_funnel", "env_glow", "env_laser", "env_quakefx",
       "env_shake", "env_shockwave", "env_shooter", "env_smoker", "env_spark", "env_sprite", "color_correction", "color_correction_volume", "env_warpball"]),

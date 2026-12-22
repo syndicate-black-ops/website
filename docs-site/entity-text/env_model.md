@@ -54,6 +54,10 @@ the animation of its new state.
   new round of Co-op, Battle Royale and Bounty Killer, before the players spawn
     - No (0) - The entity keeps its state
     - Yes (1) - The entity goes back to its state of the map start
+- **Draw only in zones** (`zones`) - Sets the areas where the model shows, as the names of one or more
+  [`func_prop_zone`](func_prop_zone.md), split by spaces. The server sends the model only to players whose view is
+  inside one of them, so it takes no network traffic for the others
+    - If you leave this key empty, the model shows in the whole map
 
 ## Flags
 
@@ -77,6 +81,7 @@ the animation of its new state.
 ## See also
 
 - [`env_static`](env_static.md) - a model that each player's game draws by itself
+- [`func_prop_zone`](func_prop_zone.md) - names an area for **Draw only in zones**
 - [`env_render`](env_render.md) - changes the look of a model or fades it
 - [Props, models and fades](../features/props-and-fades.md) - models in a map
 

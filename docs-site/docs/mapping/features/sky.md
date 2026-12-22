@@ -80,22 +80,46 @@ like `env_fog`.
 
 ## Switching skies
 
-The `env_sky` has one flag:
+The `env_sky` has two flags:
 
 - **Start off** (1) - This `env_sky` isn't the sky when the map starts
+- **Activator only** (2) - Triggering this `env_sky` changes the sky only for the player who triggered it (see
+  [A sky for each area](#a-sky-for-each-area))
 
-A map can have several sky rooms, each with its own `env_sky`. Only one `env_sky` is the sky at a time, and every
-player sees the same sky. When the map starts, the sky is the first `env_sky` without **Start off** in the entity list
-of the map. If you trigger an `env_sky` with On or Toggle, it becomes the sky, and the `env_sky` that was on goes off.
-If you trigger the `env_sky` that is already on, nothing changes. Players who join later, and spectators, see the
-current sky.
+A map can have several sky rooms, each with its own `env_sky`. Only one `env_sky` is the sky of the whole map at a time.
+When the map starts, this is the first `env_sky` in the entity list of the map that has neither of the two flags nor
+zones (see [A sky for each area](#a-sky-for-each-area)). If you trigger an `env_sky` with On or Toggle, it becomes the
+sky, and the `env_sky` that was on goes off. If you trigger the `env_sky` that is already on, nothing changes. Players
+who join later, and spectators, see the current sky.
 
 If you trigger the `env_sky` that is on with Off, it goes off and the map has no 3D sky. An Off to another `env_sky`
 changes nothing. If a **KillTarget** removes the active `env_sky`, the map also has no 3D sky. Without a 3D sky, the
 `env_sky` faces show the 2D skybox of the map, as `sky` faces do.
 
+## A sky for each area
+
+Players in different areas of a map can see different 3D skies at the same time. Each area has its own sky room with
+its own `env_sky`:
+
+1. Cover each area with one or more [`func_prop_zone`](../entities/func_prop_zone.md) brushes, and give all zones of the
+   area the same **Name**
+2. Set this name in **Sky of these zones** (`zones`) of the area's `env_sky`. You can set several names, split by spaces
+3. Cover all other places of the map with zones too, with any other name. In a place without any zone, players keep the
+   sky of the zone they were last in, so without this step they also keep the sky of an area after they leave it
+
+Every player whose view is inside one of the zones sees that sky, and you don't have to trigger anything. In a zone that
+no `env_sky` has, players see the sky of the whole map. Triggering an `env_sky` with zones turns it on or off for its
+zones.
+
+An `env_sky` with the **Activator only** flag gives a sky to one player instead: On or Toggle gives this sky to the
+player who triggered it, and Off gives them the 2D skybox. The player keeps it until they trigger another one or spawn
+again. See [`env_sky`](../entities/env_sky.md) for more details.
+
 ## Notes
 
+- The 3D sky needs OpenGL. In the software renderer, the `env_sky` areas are black
+- While a player records a demo or plays one, the `env_sky` areas show the 2D skybox
+- The map needs a full compile with VIS. Without it, the entities of the sky room show in the playable map too
 - The sky room shows its world brushes, its entities and the 2D skybox, so moving clouds made with a
   [`func_conveyor`](../entities/func_conveyor.md), sprites, a [`func_rotating`](../entities/func_rotating.md),
   trains, a [`func_wall`](../entities/func_wall.md) and models such as an [`env_model`](../entities/env_model.md) or
@@ -121,6 +145,7 @@ changes nothing. If a **KillTarget** removes the active `env_sky`, the map also 
 ## See also
 
 - [`env_sky`](../entities/env_sky.md) - the entity page
+- [`func_prop_zone`](../entities/func_prop_zone.md) - names an area that can have its own sky
 - [Weather and fog](weather.md) - rain and snow under the `env_sky` texture
 - [Compiler notes](../basics/compiler-notes.md) - which compile tools know the `env_sky` texture
 - [Editor setup](../getting-started/editor-setup.md) - the WADs to load, with the `env_sky` texture

@@ -20,6 +20,10 @@ sequence groups. An `env_static` without a name also takes no entity slot.
 - **Animation speed** (`framerate`) - Sets how fast the animation plays: 1 is its own speed, 2 is twice as fast and
   0 holds it still
 - **Scale** (`scale`) - Sets the size of the model, so 0.5 is half and 2 is double, and 0 or 1 is the normal size
+- **Draw only in zones** (`zones`) - Sets the areas where the model shows, as the names of one or more
+  [`func_prop_zone`](func_prop_zone.md), split by spaces. The model is drawn only while the player's view is inside one
+  of them. This saves frame rate, and a model no longer shows through the sky of the area next to it
+    - If you leave this key empty, the model is drawn everywhere
 - **Draw distance** (`fademaxdist`) - Sets how far from the player's view the model is drawn, in units, measured to
   the nearest part of the model. Farther away, the model isn't drawn, which saves frame rate in big maps. Zooming in
   keeps it longer. 0, the default, draws it at any distance. The key has the name of Source's, but the model
@@ -46,6 +50,7 @@ sequence groups. An `env_static` without a name also takes no entity slot.
 ## See also
 
 - [`env_model`](env_model.md) - an animated model with an on and an off state, which can be solid
+- [`func_prop_zone`](func_prop_zone.md) - names an area for **Draw only in zones**
 - [`env_sprite`](env_sprite.md) - a sprite or a model that you can switch on and off
 - [Props, models and fades](../features/props-and-fades.md) - models in a map
 

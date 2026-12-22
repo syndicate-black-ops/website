@@ -10,6 +10,10 @@ looks.
 - **Name** (`targetname`) - Triggering the entity makes it the 3D sky of the map, and a trigger with the
   [use type](../guide/trigger-modes.md) Off turns the 3D sky off. See [How it works](#how-it-works) and
   [Common keys](common-keys.md#targetname) for more details
+- **Sky of these zones** (`zones`) - Makes the entity the 3D sky of an area instead of the whole map. Set the names of
+  one or more [`func_prop_zone`](func_prop_zone.md), split by spaces, and every player whose view is inside one of them
+  sees this sky. See [A sky for each area](#a-sky-for-each-area) for more details
+    - If you leave this key empty, the entity is the 3D sky of the whole map while it is on
 - **Parallax scale** (`frags`) - Sets how the sky moves when the player moves. With a number N from 1 up to 255, the
   point the sky is seen from moves 1/N of the distance between the player and the point `0 0 0` of the map, so the
   sky room is a model of the map around that point at a scale of 1 to N. With 0, the sky stays in place, like a 2D
@@ -29,7 +33,9 @@ looks.
 
 ## Flags
 
-- **Start off** (1) - The entity isn't the 3D sky of the map when the map starts
+- **Start off** (1) - The entity isn't the 3D sky of the map, or of its zones, when the map starts
+- **Activator only** (2) - Triggering the entity changes the 3D sky only for the player who triggered it. See
+  [A sky for one player](#a-sky-for-one-player) for more details
 
 ## How it works
 
@@ -45,9 +51,10 @@ sky within a second. An [`env_static`](env_static.md) with the **In the 3D sky**
 network traffic. Beams and lasers, [`point_worldtext`](point_worldtext.md), [`env_particle`](env_particle.md)
 effects, weather and players in the sky room are not drawn.
 
-Only one `env_sky` is on at a time, and when the map starts, it is the first one without **Start off**. Triggering
-another `env_sky` makes it the 3D sky of the map and turns off the one that was on, while triggering the one that is
-on with the use type Off, or removing it, turns the 3D sky off. Players who join later get the 3D sky that is on.
+Only one `env_sky` at a time is the 3D sky of the whole map, and when the map starts, it is the first one without
+**Start off**, **Activator only** and **Sky of these zones**. Triggering another `env_sky` makes it the 3D sky of the
+map and turns off the one that was on, while triggering the one that is on with the use type Off, or removing it, turns
+the 3D sky off. Players who join later get the 3D sky that is on.
 
 The fog of the map, from [`env_fog`](env_fog.md) or an [`env_fogzone`](env_fogzone.md), never reaches the sky room,
 because its distances would wash out a sky room built at a small scale. Instead, each `env_sky` can have a sky fog of
@@ -60,17 +67,50 @@ has its own sky fog, switching to another `env_sky` also switches to its fog.
 
 *The walls slide past while the 3D skyline barely moves*
 
+## A sky for each area
+
+With **Sky of these zones**, players in different areas of the map see different 3D skies at the same time. Each area is
+covered by [`func_prop_zone`](func_prop_zone.md) brushes, and its `env_sky` has their names. Nothing has to be
+triggered, so a player who walks, teleports or spawns into the area sees its sky at once. The view that counts is the
+player's own, or the one of a [`trigger_camera`](trigger_camera.md) while they look through it. For a spectator, it is
+the view of the player they watch, or their own camera.
+
+In a zone that isn't one of these, a player sees the 3D sky of that zone, or of the map. In a place without any zone,
+they keep the sky of the zone they were last in, so the sky doesn't change in a gap between two zones. This also means
+that a map where only one area has its own sky needs zones in all other places too, with any other name. Without them,
+players keep the sky of the area after they leave it.
+
+Such an `env_sky` is never the 3D sky of the whole map. Triggering it turns it on or off for its zones, and **Activator
+only** has no effect. Where the zones of two `env_sky` overlap, players see the one that comes first in the entity list
+of the map.
+
+## A sky for one player
+
+With the **Activator only** flag, triggering the `env_sky` with the use type On or Toggle gives this sky to the player
+who triggered it, and Off gives them the 2D skybox. Nothing changes for the other players. A trigger from something
+that isn't a player, such as a timer, does nothing, and such an `env_sky` is never the 3D sky of the whole map.
+
+A player keeps this sky until they trigger another one or spawn again, because every spawn starts with the 3D sky of
+the map. Spectators see the sky of the player they watch. While a player is in a zone with its own sky, they see the sky
+of the zone.
+
 ## Notes
 
 - Every entity in the sky room is sent to every player in each update, as if it were in their view
 - A map without an `env_sky`, or with none that is on, sends the same as a map without a 3D sky
+- The 3D sky needs OpenGL. In the software renderer, the `env_sky` areas are black
+- While a player records a demo or plays one, the `env_sky` areas show the 2D skybox
+- The map needs a full compile with VIS, because without it the game can't tell the entities of the sky room from the
+  entities of the playable map
 - If [`trigger_changevalue`](trigger_changevalue.md) or [`trigger_copyvalue`](trigger_copyvalue.md) changes the
   parallax scale, the sky fog or the position of the entity while it is the sky, every player sees the change at
   once. See [Changing keys](../guide/changing-keys.md)
+- **Sky of these zones** is read when the map starts, so changing it later does nothing
 
 ## See also
 
 - [3D sky](../features/sky.md) - how to build the sky room
+- [`func_prop_zone`](func_prop_zone.md) - names an area for **Sky of these zones**
 - [`env_fog`](env_fog.md) - fog over the whole map
 
 ## Changes since 1.38
