@@ -53,6 +53,7 @@ screens](../features/world-screens.md) for layouts, surfaces and animations.
 - A click only counts from a living player who isn't spectating, who is in front of the screen and within **Input
   Distance**. Each player's clicks count up to 10 a second
 - On makes the screen active, Off hides it so nobody can use it, and Toggle switches between the two
+- If a **KillTarget** removes the entity, the screen disappears for every player, and a video stops with its sound
 - A video plays from the start of the map, or from its beginning each time the screen turns on, and it stops when the
   screen turns off. Players who join later see it at the same point as the others
 - With **Move with**, a screen without a **Surface** rides along and turns with its parent, and each player's game
