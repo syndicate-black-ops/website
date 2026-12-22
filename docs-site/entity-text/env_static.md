@@ -37,7 +37,8 @@ sequence groups. An `env_static` without a name also takes no entity slot.
 - The model is fixed when the map starts. Only its name (show, hide) and a **KillTarget** change it, so
   [`trigger_changevalue`](trigger_changevalue.md) and a parent do nothing
 - Players who join later see every model as it is at that moment
-- A map shows at most 1024 `env_static` models, and the game leaves out the others
+- A map shows at most 1024 `env_static` models. The game leaves out the others, and the server console names the first
+  one
 - In the 3D sky, an `env_static` costs no network traffic, unlike an [`env_model`](env_model.md) there. Keep it
   to about a hundred models per sky room, because every model of the room the 3D sky shows is drawn each frame
 - With several sky rooms, each sky shows only the models of its own room, the room its `env_sky` sees
