@@ -27,9 +27,11 @@ screens](../features/world-screens.md) for layouts, surfaces and animations.
 - **Height** (`height`) - Without a **Surface**, sets the height of the screen in units, above the origin
 - **Input Distance** (`inputdistance`) - Sets how far from the screen's surface a player can click it, in units, up to
   4096
-- **Update distance** (`updatedist`) - Sets how far away players see the screen change, in units. Beyond it, the
-  screen keeps its last picture. A movie screen stays black until the player has been that close to it once. Use it for a screen seen from far away, such as a movie on a flying blimp
-    - If you leave this key empty or set 0, each player's `worldscreen_update_dist` is used, 1024 by default
+- **Update distance** (`updatedist`) - Sets how far away players can see the screen update, in units, measured to the
+  center of the screen. Farther away, the screen keeps its last picture. A movie screen stays black until the player has
+  been this close to it once
+    - If you leave this key empty or set 0, each player's `worldscreen_update_dist` setting is used, which is 1024 units
+      by default. See [World screens](../features/world-screens.md#update-distance) for more details
     - With -1, there is no limit
 - **Show Cursor** (`showcursor`) - Sets whether players see a mouse cursor on the screen while they aim at it
 
@@ -71,3 +73,10 @@ screens](../features/world-screens.md) for layouts, surfaces and animations.
 ## Changes since 1.38
 
 - `vgui_screen` is new
+- `vgui_screen` has a new Update distance key, which allows you to set how far away players can see the screen update.
+  Default is each player's `worldscreen_update_dist` setting (1024 units by default)
+- Improved `vgui_screen` performance
+- All movie screens (`vgui_screen`) in view now play at the same time. Previously, only the two nearest screens played,
+  and the others froze on their last frame, due to performance issues
+- Fixed `vgui_screen` screens showing in spectator overview mode, both full screen and in the picture-in-picture
+- Fixed a `vgui_screen` not being removed by a Kill target
