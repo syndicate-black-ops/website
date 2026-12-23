@@ -1,7 +1,7 @@
 # Changes since 1.38
 
-This page lists what Syndicate Black Ops 2.0.0, 2.1.0, 2.2.0, 2.3.0, 2.3.1 and 2.3.2 change compared with version 1.38. Every fixed bug was
-found in the 1.38 game code, and every new or changed feature was checked against it.
+This page lists what Syndicate Black Ops 2.0.0, 2.1.0, 2.2.0, 2.3.0, 2.3.1 and 2.4.0 change compared with version 1.38.
+Every fixed bug was found in the 1.38 game code, and every new or changed feature was checked against it.
 
 ## Gameplay
 
@@ -23,6 +23,8 @@ found in the 1.38 game code, and every new or changed feature was checked agains
   box
 - Bullet hits on monsters sound like flesh
 - Weapons move with screen shake and recoil
+- Large brush entities are no longer drawn while they are out of sight, improving frame rate on big maps. Previously,
+  the game drew one as soon as any part of the map around it was in view
 - Fixed VERY BAD SHOT almost never happening. PERFECT SHOT, CRITICAL SHOT, FAIL SHOT and VERY BAD SHOT now each come one
   hit in 100. This was a bug in SBO 1.38
 - Fixed the Cyber Minotaur shooting from a point far away from its gun, often behind it or inside a wall. The game
@@ -246,10 +248,9 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
 - You can now update the mod in-game using the updater
 - Following recent advisories on quantum-safe cryptography ([background](https://words.filippo.io/nsa-advisory/)),
   updates are now signed with a post-quantum key (SLH-DSA). The previous signing key was not compromised or cracked,
-  this change is a precaution. All previous releases (2.0.0 to 2.2.1) update to 2.3.0 through the in-game updater as
-  usual. The 2.3.1 hotfix is also signed with the previous key, so those releases update to 2.3.1 in the game too. The
-  next regular update accepts only the post-quantum key, so a game that has not updated to 2.3.0 or later by then can
-  no longer use the in-game updater and has to be updated by hand from the download page
+  this change is a precaution
+- Updates are now signed with the post-quantum key only. Versions 2.3.0 and 2.3.1 can still update through the in-game
+  updater, while versions 2.0.0 to 2.2.1 have to be updated by hand from the download page
 - The server browser, Options, Create server and the joining screen are new, and Half-Life's default menu style is
   still available in Advanced options
 - The loadout, map briefing and message of the day windows are new
@@ -384,6 +385,8 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
     (color grading), for the whole map or inside an area, with simple keys or `.raw` lookup files
   - [`env_overlay`](mapping/entities/env_overlay.md): show a static image, animated sprite, or a color tint over the
     player's screen
+  - New entity [`func_prop_zone`](mapping/entities/func_prop_zone.md): a special brush entity used with `env_static`,
+    `env_model` and `env_sky` to show only to players inside the area
   - [`env_elight`](mapping/entities/env_elight.md): a dynamic light that lights models only
   - [`info_light_origin`](mapping/entities/info_light_origin.md): a model takes its lighting from this marker instead of
     beneath its origin
@@ -609,6 +612,8 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
   - Fixed the Sentry Gun ignoring its Custom Turning Rate. It never read the key. This was a bug in SBO 1.38
   - Fixed Wait until provoked doing nothing on Sectum, Demon Slaves, Demon Slave Hunters, Werewolves and Werewolf
     Hunters. They attacked as soon as they saw a player. This was a bug in SBO 1.38
+  - Fixed monsters on a `path_corner` route stopping or walking to a random place after walking around something, such
+    as a crate or player. This was a bug in SBO 1.38
   - Fixed a Werewolf with a Target walking its path only after it calmed down. It started alert instead of idle. This
     was a bug in SBO 1.38
   - Fixed a triggered `monster_grunt_hunter_repel` crashing the server. It tried to create a monster type that does not
