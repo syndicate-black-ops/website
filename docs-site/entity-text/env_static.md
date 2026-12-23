@@ -43,8 +43,14 @@ sequence groups. An `env_static` without a name also takes no entity slot.
 - Players who join later see every model as it is at that moment
 - A map shows at most 1024 `env_static` models. The game leaves out the others, and the server console names the first
   one
-- In the 3D sky, an `env_static` costs no network traffic, unlike an [`env_model`](env_model.md) there. Keep it
-  to about a hundred models per sky room, because every model of the room the 3D sky shows is drawn each frame
+- A model that stands still costs players much less frame rate than one that moves. It stands still with an
+  **Animation speed** of 0 or an animation of one frame, and it needs the render mode Normal and no render FX. One
+  moving part makes the whole model count as moving, so give that part an `env_static` of its own
+- An [`env_elight`](env_elight.md) that is on makes every still model it reaches cost as much as a moving one, and it
+  reaches models up to 15 times its radius away. An [`env_dlight`](env_dlight.md) doesn't do that
+- In the 3D sky, an `env_static` costs no network traffic, unlike an [`env_model`](env_model.md) there. Keep models
+  with a render mode other than Normal to about a hundred per sky room, because each of them counts toward the 512
+  entities the engine draws in a frame
 - With several sky rooms, each sky shows only the models of its own room, the room its `env_sky` sees
 
 ## See also

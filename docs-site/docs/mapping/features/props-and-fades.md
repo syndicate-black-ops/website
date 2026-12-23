@@ -40,6 +40,10 @@ prop in its current state. With the flag **In the 3D sky** (4), the prop shows i
 A map can have up to 1024 props and 256 different prop models, and the game leaves out the others. With
 `developer 1` set in the console, the console reports this.
 
+A prop that stands still costs players much less frame rate than one that moves. A prop stands still when its
+**Animation speed** is 0 or its animation has one frame, and it needs the render mode Normal and no render FX. One moving
+part makes the whole prop count as moving, so make that part a prop of its own.
+
 ## `env_model`
 
 An `env_model` is a model with two states. A trigger with On, Off or Toggle switches the model between its on state
