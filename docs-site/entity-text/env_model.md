@@ -56,8 +56,9 @@ the animation of its new state.
     - Yes (1) - The entity goes back to its state of the map start
 - **Draw only in zones** (`zones`) - Sets the areas where the model shows, as the names of one or more
   [`func_prop_zone`](func_prop_zone.md), split by spaces. The server sends the model only to players whose view is
-  inside one of them, so it takes no network traffic for the others
-    - If you leave this key empty, the model shows in the whole map
+  inside one of them, so it takes no network traffic for the others. See [Prop zones](../../guides/prop-zones.md) for
+  more details
+    - If you leave this key empty, or none of the zones exists, the model shows in the whole map
 
 ## Flags
 
@@ -69,7 +70,7 @@ the animation of its new state.
 - **Client-side animation** (16) - Each player's game animates the model by itself, so the server sends no frame
   updates. The server still knows when an animation ends
 - **Always send to clients** (32) - The model is sent to every player, even when they can't see it, which uses more
-  of the network connection
+  of the network connection. With **Draw only in zones**, it is sent only to the players inside the zones
 
 ## Notes
 
@@ -83,8 +84,11 @@ the animation of its new state.
 - [`env_static`](env_static.md) - a model that each player's game draws by itself
 - [`func_prop_zone`](func_prop_zone.md) - names an area for **Draw only in zones**
 - [`env_render`](env_render.md) - changes the look of a model or fades it
+- [Prop zones](../../guides/prop-zones.md) - setups for props and skies, step by step
 - [Props, models and fades](../features/props-and-fades.md) - models in a map
 
 ## Changes since 1.38
 
 - `env_model` is new in SBO 2.0.0
+- `env_static` and `env_model` have a new Draw only in zones key, which shows the model only to players inside the
+  `func_prop_zone` areas you name. This improves the frame rate, and models no longer show through adjacent sky areas
