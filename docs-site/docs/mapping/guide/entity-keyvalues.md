@@ -87,6 +87,8 @@ Some keys that take an entity name also accept a special name, which stands for 
 
 - The `scale` key draws models at that scale. SBO 1.38 always drew them at their normal size
 - Object hints, custom keys and the special names are new
+- Fixed the Object Hint Template mark on turning brush entities, such as an open `func_door_rotating`, showing at the
+  hinge instead of on the door
 
 ## See also
 
