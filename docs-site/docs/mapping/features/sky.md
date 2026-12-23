@@ -121,7 +121,8 @@ the zone. See [`env_sky`](../entities/env_sky.md#a-sky-for-one-player) for more 
 
 ## Notes
 
-- 3D skies are only supported on the hardware renderer. With the software renderer, the `env_sky` areas are black
+- 3D skies are only supported on the hardware renderer. With the software renderer, the `env_sky` areas show the 2D
+  skybox
 - While a player records a demo or plays one, the `env_sky` areas show the 2D skybox
 - The map needs a full compile with VIS. Without it, the entities of the sky room show in the playable map too
 - The sky room shows its world brushes, its entities and the 2D skybox, so moving clouds made with a

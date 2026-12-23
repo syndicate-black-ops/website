@@ -101,7 +101,8 @@ zone with its own sky, they see the sky of the zone.
 
 - Every entity in the sky room is sent to every player in each update, as if it were in their view
 - A map without an `env_sky`, or with none that is on, sends the same as a map without a 3D sky
-- 3D skies are only supported on the hardware renderer. With the software renderer, the `env_sky` areas are black
+- 3D skies are only supported on the hardware renderer. With the software renderer, the `env_sky` areas show the 2D
+  skybox
 - While a player records a demo or plays one, the `env_sky` areas show the 2D skybox
 - The map needs a full compile with VIS, because without it the game can't tell the entities of the sky room from the
   entities of the playable map
