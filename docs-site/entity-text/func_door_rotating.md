@@ -35,3 +35,7 @@ touches it or uses it, or when you trigger it, and it closes again after its del
 - A satchel charge or an armed tripmine in the way goes off and the door moves on. In SBO 1.38, the door turned
   back from it every time, so one charge could keep the door from closing for good
 - A door with **Starts Open** opens and closes again and again. In SBO 1.38, it closed once and never opened again
+- Fixed players not being able to open a `func_door` or `func_door_rotating` that has the Use Only flag and Obey Trigger
+  Mode set. Pressing use now opens or closes it
+- Fixed the Object Hint Template mark on turning brush entities, such as an open `func_door_rotating`, showing at the
+  hinge instead of on the door
