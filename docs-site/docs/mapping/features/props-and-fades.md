@@ -106,12 +106,12 @@ models out of the sky of the area next to it, because the game draws a model eve
 `env_sky` faces.
 
 1. Cover the area with a brush and turn it into a [`func_prop_zone`](../entities/func_prop_zone.md)
-2. Set the **Name** of the zone, for example `street`
-3. Set **Draw only in zones** to `street` on each `env_static` and `env_model` of the area
+2. Set the **Name** of the zone, for example `canyon`
+3. Set **Draw only in zones** to `canyon` on each `env_static` and `env_model` of the area
 4. Cover the other areas of the map with zones that have other names
 
 A player who leaves a zone keeps seeing its props until they enter another zone, so without step 4, the props of the
-street never disappear. When a player crosses the border between two zones, the props change at once, without a fade.
+canyon never disappear. When a player crosses the border between two zones, the props change at once, without a fade.
 Where two zones overlap, the props of both show. See [Prop zones](../../guides/prop-zones.md) for more setups, the limits
 and the console messages.
 
