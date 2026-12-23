@@ -61,5 +61,5 @@ sequence groups. An `env_static` without a name also takes no entity slot.
   cost
 - A Kill target on an `env_static` now hides its model. Before, the model stayed on screen
 - `env_static` has a new Draw distance key
-- With several sky rooms, an `env_static` In the 3D sky now shows only in the sky of its own room. Before, it showed
-  in every 3D sky
+- With several sky rooms, an `env_static` with the In the 3D sky flag now shows only in the sky of its own room.
+  Before, it showed in every 3D sky
