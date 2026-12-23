@@ -25,8 +25,11 @@ a [`func_guntarget`](func_guntarget.md), a [`trigger_camera`](trigger_camera.md)
 
 - [`path_track`](path_track.md) - the path of a `func_tracktrain`
 - [`func_train`](func_train.md) - a brush train that follows these corners
+- [`trigger_startpatrol`](trigger_startpatrol.md) - sends a monster along these corners
 - [path_corner on TWHL](https://twhl.info/wiki/page/path_corner) - the Half-Life entity
 
 ## Changes since 1.38
 
 - Fixed the New Train rot. Speed key of `path_corner` being ignored. The game never read the key
+- Fixed monsters on a `path_corner` route stopping or walking to a random place after walking around something, such as
+  a crate or player. This was a bug in SBO 1.38
