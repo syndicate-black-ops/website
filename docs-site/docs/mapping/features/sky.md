@@ -1,5 +1,5 @@
 ---
-description: "A 3D sky gives your map a skyline with real depth instead of a flat picture."
+description: "A 3D sky gives your map scenery with real depth instead of a flat picture."
 ---
 
 # 3D sky [[ported:spirit]]
@@ -13,7 +13,7 @@ removed. ZHLT, VHLT and SDHLT are not affected. See
 
 :::
 
-A 3D sky gives your map a skyline with real depth instead of a flat picture, with towers, scenery models and moving
+A 3D sky gives your map scenery with real depth instead of a flat picture, with mountains, scenery models and moving
 clouds behind the sky of the playable area. You build this scenery in a closed room of the map that players never
 reach, called the sky room. An [`env_sky`](../entities/env_sky.md) in that room is the camera point that the game
 shows it from.
@@ -68,7 +68,7 @@ can give its sky room a fog of its own:
 | **Skybox fog**<br />`fogskybox` | How much the sky fog covers the 2D skybox behind the sky room: None (0) leaves it clear, Partial (1) tints it so its picture still shows, and Full (2) fogs it as if it were 2048 units away | Partial |
 
 The sky fog fogs the brushes, entities and props of the sky room by their distance from the `env_sky` point, in the
-units of the sky room, so a near building stays almost clear while a far one right next to it on screen can be
+units of the sky room, so a near hill stays almost clear while a far one right next to it on screen can be
 solid fog. With **Skybox fog** on Partial or Full, the 2D skybox behind the sky room gets the fog too, so far scenery
 fades into the sky instead of standing out as solid fog-colored shapes against a clear sky. A sky room built at 1/16
 scale needs about 16 times the density that the map's fog would use for the same look. In a sky room 2048 units wide, 0.0012 gives a light
@@ -148,7 +148,7 @@ the zone. See [`env_sky`](../entities/env_sky.md#a-sky-for-one-player) for more 
 - `env_sky` has a new Sky of these zones key, which gives each `func_prop_zone` area its own 3D sky. Players see the 3D
   sky of the area they are in, no trigger needed
 - `env_sky` has a new Activator only flag, which changes the 3D sky only for the player who triggered it, until they
-  trigger another `env_sky` or respawn
+  trigger another Activator only `env_sky` or respawn
 - On maps with several sky rooms, an `env_static` with the In the 3D sky flag now only shows in the sky of its own room.
   Previously, it showed in every 3D sky
 - Fixed explosions, sprites, and beams showing a second time in the 3D sky
