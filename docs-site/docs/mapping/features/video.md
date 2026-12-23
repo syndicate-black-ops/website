@@ -161,13 +161,15 @@ console. A bigger video, which at the bitrate of [Making a video file](#making-a
 ## Movie screens
 
 A `vgui_screen` with a movie file plays a video on a surface in the world for every player, and the sound comes from
-the screen. Every movie screen in view plays. Screens that show the same video and started together share the work,
-so a wall of screens with one video costs about as much as one screen. See [World screens](world-screens.md) for
-more details.
+the screen. All movie screens in view play at the same time, up to the 16 screens that each player's game shows. The
+picture only moves for players within the screen's **Update distance**, which is 1024 units by default. See
+[World screens](world-screens.md#update-distance) for more details.
 
 ## Changes since 1.38
 
 - `game_playvideo` and video files are new
+- All movie screens (`vgui_screen`) in view now play at the same time. Previously, only the two nearest screens played,
+  and the others froze on their last frame, due to performance issues
 
 ## See also
 
