@@ -32,3 +32,5 @@ Doors with the same **Name** open and close together, and when one of them is bl
   sentences
 - A satchel charge or an armed tripmine in the way goes off and the door moves on. In SBO 1.38, the door turned
   back from it every time, so one charge could keep the door from closing for good
+- Fixed players not being able to open a `func_door` or `func_door_rotating` that has the Use Only flag and Obey Trigger
+  Mode set. Pressing use now opens or closes it
