@@ -128,7 +128,7 @@ zone with its own sky, they see the sky of the zone.
 - `env_sky` has a new Sky of these zones key, which gives each `func_prop_zone` area its own 3D sky. Players see the 3D
   sky of the area they are in, no trigger needed
 - `env_sky` has a new Activator only flag, which changes the 3D sky only for the player who triggered it, until they
-  trigger another `env_sky` or respawn
+  trigger another Activator only `env_sky` or respawn
 - On maps with several sky rooms, an `env_static` with the In the 3D sky flag now only shows in the sky of its own room.
   Previously, it showed in every 3D sky
 - Fixed explosions, sprites, and beams showing a second time in the 3D sky
