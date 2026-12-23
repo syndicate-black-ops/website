@@ -38,6 +38,12 @@ These engine commands only work with `maxplayers 1`:
 | `gl_wireframe 2` | The same edges, also through walls |
 | `r_drawentities 2` to `5` | Models as their bones, hitboxes or hulls |
 
+The game doesn't draw a brush entity that is in a part of the map the player can't see, as the VIS step of the
+[compile](compiling.md#the-four-steps) worked it out. Only a large brush entity that moves or has turned, such as an open
+[`func_door_rotating`](../entities/func_door_rotating.md), is drawn as soon as any part of the map around it is in view.
+
+`epoly` doesn't count the [`env_static`](../entities/env_static.md) models that stand still.
+
 TWHL's guide [Total Map Optimisation](https://twhl.info/wiki/page/Tutorial:_Total_Map_Optimisation_Part_1_(wpoly,_epoly))
 explains `wpoly` and `epoly` in detail.
 
@@ -67,10 +73,20 @@ will see most often:
 | `Bad or missing [LR] value ...` | A [locus](../guide/locus.md) number can't be worked out |
 | `vgui_screen "...": the server has no ...` | A [world screen](../features/world-screens.md) layout file is missing |
 | `env_overlay: ...`, `point_worldtext: ...`, `env_static: ...`, `env_mirror: ...` | A picture, font or model of the map is missing or can't be used, or the map has more than the limit |
+| `...: no func_prop_zone named "..."` | A prop or an `env_sky` names a [zone](../../guides/prop-zones.md) that the map doesn't have |
 | `Aurora: ...` | A [particle script](../features/particles.md) is missing or has a mistake |
 | `Video: ...`, `worldscreen: ...` | A video, movie or world screen file is missing, refused or can't be read |
 | `color_correction: ...` | A [color correction](../features/color-correction.md) file can't be read |
 | `Error parsing overview file ...`, `Couldn't load overview image ...` | The map's [overview](../basics/overviews.md) file has a mistake, or a layer's image doesn't load |
+
+The server console shows these messages on every server, without `developer 1`:
+
+| Message | When you see it |
+|---|---|
+| `Map ...: more than 1024 env_static props: the one at (...), "...", and the props after it are left out` | The map has too many [`env_static`](../entities/env_static.md) models |
+| `Map ...: more than 256 different env_static models: "..." and the models after it are left out` | The `env_static` entities of the map use too many different model files |
+| `Map ...: more than 256 func_prop_zone boxes: "..." at (...) and the boxes after it are left out: ...` | The map has too many [`func_prop_zone`](../entities/func_prop_zone.md) entities |
+| `Map ...: ...: its zones "..." have more than 64 func_prop_zone boxes: ...` | A prop uses too many `func_prop_zone` entities, so it shows everywhere |
 
 If a [sequence file](../features/sequences.md) has errors, the console shows them when the map loads, with the file
 name and the line number. If your logic doesn't do what you expect, give an [`env_state`](../entities/env_state.md) or
@@ -82,6 +98,10 @@ the entity prints each trigger it gets and each result it works out.
 - Fixed a map started with `maxplayers 1` restarting when you pressed Go in the loadout menu. SBO 1.38 treated
   a one-player game as Half-Life single player, which reloads the map when you spawn. You can now test a map alone
   with commands that only work in single player, such as `gl_wireframe`. This was a bug in SBO 1.38
+- Large brush entities are no longer drawn while they are out of sight, improving frame rate on big maps. Previously,
+  the game drew one as soon as any part of the map around it was in view
+- The server console now names the first `env_static` left out when a map goes over the limit (1024 `env_static` models,
+  or 256 different model files). Previously, this message only showed with `developer 1` set in the console
 
 ## See also
 
