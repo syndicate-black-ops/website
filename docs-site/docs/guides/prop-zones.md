@@ -16,7 +16,7 @@ name:
 
 Zones save frame rate, because each player's game draws only the props of the area the player is in. They also keep the
 models of one area out of the sky of another one. The game draws a model even when it stands behind `sky` or `env_sky`
-faces, so without zones, a tall building can show through the sky of the area next to it.
+faces, so without zones, a tall tree can show through the sky of the area next to it.
 
 The game picks the zone for each player, so two players in different zones see different props and different skies at the
 same time. A zone isn't solid, players never see it, and nothing has to be triggered.
@@ -48,57 +48,57 @@ sees the 3D sky of the map.
 
 ## Setup 1: props that show only in one area
 
-The crates and lamps of a street show only to players in that street.
+The trees and crates of a canyon show only to players in that canyon.
 
-1. Make a brush that covers the whole street, from the floor up to the ceiling or the sky. It can have any texture, such
+1. Make a brush that covers the whole canyon, from the floor up to the sky. It can have any texture, such
    as `AAATRIGGER`, because the game never draws it
-2. Turn the brush into a `func_prop_zone` and set **Name** to `street`
-3. Set **Draw only in zones** to `street` on every `env_static` and `env_model` of the street
-4. Make a second `func_prop_zone` that covers the area next to the street, and set **Name** to `station`
+2. Turn the brush into a `func_prop_zone` and set **Name** to `canyon`
+3. Set **Draw only in zones** to `canyon` on every `env_static` and `env_model` of the canyon
+4. Make a second `func_prop_zone` that covers the area next to the canyon, and set **Name** to `glacier`
 
-Players in the street see its props. When they walk into the station, the props of the street disappear, because the
-players are now in another zone. Without the zone `station`, they would keep seeing the props of the street.
+Players in the canyon see its props. When they walk into the glacier, the props of the canyon disappear, because the
+players are now in another zone. Without the zone `glacier`, they would keep seeing the props of the canyon.
 
 The height of a zone counts too. The eyes of a jumping player reach about 110 units above the floor, so a zone that ends
 lower than that has a gap above it.
 
 ## Setup 2: a place where players see two areas
 
-From a doorway between the street and the station, players see the props of both.
+From a cave passage between the canyon and the glacier, players see the props of both.
 
-1. Make the zones `street` and `station` as in setup 1
-2. Make both brushes bigger, so that they overlap in the doorway
+1. Make the zones `canyon` and `glacier` as in setup 1
+2. Make both brushes bigger, so that they overlap in the passage
 
-A player in the doorway is in both zones, so they see the props of both. Once they have walked through the doorway, they
-are only in `station`, and the props of the street disappear.
+A player in the passage is in both zones, so they see the props of both. Once they have walked through the passage, they
+are only in `glacier`, and the props of the canyon disappear.
 
-A single prop can also belong to several zones. Set **Draw only in zones** to `street station` on a prop, with a space
+A single prop can also belong to several zones. Set **Draw only in zones** to `canyon glacier` on a prop, with a space
 between the names, and it shows to the players in either zone.
 
 ## Setup 3: an area that isn't a box
 
-A zone is always one box around all the brushes of the entity, so an L-shaped street needs two zones.
+A zone is always one box around all the brushes of the entity, so an L-shaped canyon needs two zones.
 
-1. Make a `func_prop_zone` that covers the first part of the street, and set **Name** to `street`
-2. Make another `func_prop_zone` that covers the second part, and set its **Name** to `street` too
+1. Make a `func_prop_zone` that covers the first part of the canyon, and set **Name** to `canyon`
+2. Make another `func_prop_zone` that covers the second part, and set its **Name** to `canyon` too
 
-Zones with the same name make one area, so the props with `street` in **Draw only in zones** show in both parts. If you
+Zones with the same name make one area, so the props with `canyon` in **Draw only in zones** show in both parts. If you
 turn both brushes into one entity instead, you get one big box that also covers the corner between them.
 
 ## Setup 4: a 3D sky for each area
 
-The street has a skyline of towers, the station has mountains, and the rest of the map has a third sky.
+The canyon has red mountains around it, the glacier has ice peaks, and the rest of the map has a third sky.
 
 1. Build three sky rooms, each with its own `env_sky`. See [3D sky](../mapping/features/sky.md) for how to build one
-2. Set **Sky of these zones** to `street` on the `env_sky` of the first room
-3. Set **Sky of these zones** to `station` on the `env_sky` of the second room
+2. Set **Sky of these zones** to `canyon` on the `env_sky` of the first room
+3. Set **Sky of these zones** to `glacier` on the `env_sky` of the second room
 4. Leave **Sky of these zones** empty on the `env_sky` of the third room, which makes it the 3D sky of the map
-5. Make the zones `street` and `station` as in setup 1
+5. Make the zones `canyon` and `glacier` as in setup 1
 6. Cover all other places of the map with zones named `rest`
 
 Players see the sky of the area they are in, however they get there: they can walk, teleport or spawn into it. No
 `env_sky` names the zone `rest`, so players in it see the 3D sky of the map. Without the zones named `rest`, players who
-leave the street would keep its sky.
+leave the canyon would keep its sky.
 
 The models inside a sky room don't need zones. An `env_static` with the **In the 3D sky** flag shows only in the sky of
 its own room.
