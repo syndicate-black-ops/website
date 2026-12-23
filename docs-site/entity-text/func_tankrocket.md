@@ -20,3 +20,7 @@ A `func_tankrocket` is a mounted rocket launcher. It aims at targets by itself, 
 - You can use the new keys and flags of [`func_tank`](func_tank.md#changes-since-138)
 - The player at the controls gets the kills. In SBO 1.38, as in Half-Life, the kills went to the gun and the
   player got nothing
+- `func_tank`, `func_tanklaser`, `func_tankmortar` and `func_tankrocket` with a Behavior/Classification set now look for
+  enemies up to 2048 units away when Maximum target range is 0, instead of 512
+- `func_tank`, `func_tanklaser`, `func_tankmortar` and `func_tankrocket` with a Behavior/Classification set now prefer
+  an enemy they can see over one behind a wall

@@ -52,3 +52,7 @@ below.
 - You can use the new keys **Player weapon volume**, **Fire Master**, **Bullet count**, **Behavior/Classification**,
   **Extra barrels name**, **Trigger on firing**, **Smoke sprite render mode** and **Bullet gib policy**, and the new
   flags **Laser Spot**, **Match Target** and **Smoke on empty**
+- `func_tank`, `func_tanklaser`, `func_tankmortar` and `func_tankrocket` with a Behavior/Classification set now look for
+  enemies up to 2048 units away when Maximum target range is 0, instead of 512
+- `func_tank`, `func_tanklaser`, `func_tankmortar` and `func_tankrocket` with a Behavior/Classification set now prefer
+  an enemy they can see over one behind a wall

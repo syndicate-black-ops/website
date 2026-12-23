@@ -38,3 +38,7 @@ itself, or a player controls it from a [`func_tankcontrols`](func_tankcontrols.m
 - The beam goes off when a trigger removes the gun right after a shot. In SBO 1.38, the beam could stay on for good
 - Fixed a server crash when a `func_tanklaser` fires after its `env_laser` was removed. The gun now fires without a
   beam. This was a bug in SBO 1.38
+- `func_tank`, `func_tanklaser`, `func_tankmortar` and `func_tankrocket` with a Behavior/Classification set now look for
+  enemies up to 2048 units away when Maximum target range is 0, instead of 512
+- `func_tank`, `func_tanklaser`, `func_tankmortar` and `func_tankrocket` with a Behavior/Classification set now prefer
+  an enemy they can see over one behind a wall
