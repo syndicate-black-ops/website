@@ -388,6 +388,8 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
   - New entity [`func_prop_zone`](mapping/entities/func_prop_zone.md): a special brush entity used with `env_static`,
     `env_model` and `env_sky` to show only to players inside the area
   - [`env_elight`](mapping/entities/env_elight.md): a dynamic light that lights models only
+  - [`env_entity_glow`](mapping/entities/env_entity_glow.md) draws an outline or a soft halo around models and brush
+    entities, also through walls and floors, to mark an objective or anything else players should find
   - [`info_light_origin`](mapping/entities/info_light_origin.md): a model takes its lighting from this marker instead of
     beneath its origin
   - Other new entities: [`env_particle`](mapping/entities/env_particle.md),
@@ -420,6 +422,8 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
     gets an objectives section that players can expand and collapse
   - [`info_waypoint`](mapping/entities/info_waypoint.md) marks a spot with an icon, a label and its distance in meters.
     It shows through walls and moves to the edge of the screen with an arrow when the spot is off the screen
+  - New entity [`env_hudhint`](mapping/entities/env_hudhint.md): shows a key hint at the right of the screen, the key a
+    player has bound to a command and what it does, such as "E  Use item"
   - Other new entities: [`point_worldtext`](mapping/entities/point_worldtext.md),
     [`vgui_screen`](mapping/entities/vgui_screen.md), [`vgui_control_proxy`](mapping/entities/vgui_control_proxy.md),
     [`game_playvideo`](mapping/entities/game_playvideo.md), [`game_messagebox`](mapping/entities/game_messagebox.md),
