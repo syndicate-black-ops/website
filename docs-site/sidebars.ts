@@ -87,6 +87,7 @@ const sidebars: SidebarsConfig = {
         doc('mapping/features/model-scale', 'Model scale'),
         doc('mapping/features/particles', 'Particles'),
         doc('mapping/features/props-and-fades', 'Props, models and fades'),
+        doc('guides/prop-zones', 'Prop zones'),
         doc('mapping/features/materials', 'Materials'),
         doc('mapping/features/light-styles', 'Light styles'),
         doc('mapping/features/model-lights', 'Lights on models'),

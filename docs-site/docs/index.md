@@ -31,7 +31,7 @@ The [Syndicate Black Ops fan site](https://syndicateblackops.neocities.org/) has
 | [Game modes](game-modes/index.md) | How Co-op, Battle Royale and Bounty Killer work, with their rounds, scores, XP and levels |
 | [Server setup](server/index.md) | The game's server settings, its files and the lines it writes to the log |
 | [Mapping](mapping/getting-started/editor-setup.md) | How to set up J.A.C.K. and compile a map, the map basics, the entity guide, the map features and a page for every entity |
-| [Guides](guides/locus.md) | Short tutorials with small setups you can build, for the locus system, the calc_ entities, masters and the value triggers |
+| [Guides](guides/locus.md) | Short tutorials with small setups you can build, for the locus system, the calc_ entities, masters, the value triggers and prop zones |
 | [Changelog](changelog/index.md) | What each SBO release changes for players, server operators and mappers, newest release first |
 | [What's New](/posts) | News about releases and the docs |
 | [Credits](credits.md) | The projects SBO takes code and features from |
