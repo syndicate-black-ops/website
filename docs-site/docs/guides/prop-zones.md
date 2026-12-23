@@ -16,7 +16,7 @@ name:
 
 Zones save frame rate, because each player's game draws only the props of the area the player is in. They also keep the
 models of one area out of the sky of another one. The game draws a model even when it stands behind `sky` or `env_sky`
-faces, so without zones, a tall tree can show through the sky of the area next to it.
+faces, so without zones, a tall rock can show through the sky of the area next to it.
 
 The game picks the zone for each player, so two players in different zones see different props and different skies at the
 same time. A zone isn't solid, players never see it, and nothing has to be triggered.
@@ -48,7 +48,7 @@ sees the 3D sky of the map.
 
 ## Setup 1: props that show only in one area
 
-The trees and crates of a canyon show only to players in that canyon.
+The plants and crates of a canyon show only to players in that canyon.
 
 1. Make a brush that covers the whole canyon, from the floor up to the sky. It can have any texture, such
    as `AAATRIGGER`, because the game never draws it
