@@ -48,8 +48,9 @@ The entities in the sky room are part of the sky, so moving clouds made with a
 [`env_model`](env_model.md), a [`cycler`](cycler.md) or monsters are drawn in the 3D sky, at their scale and lit by
 the sky room, and never where they really are. An entity that comes into the sky room after the start shows in the
 sky within a second. An [`env_static`](env_static.md) with the **In the 3D sky** flag is drawn there too, with no
-network traffic. Beams and lasers, [`point_worldtext`](point_worldtext.md), [`env_particle`](env_particle.md)
-effects, weather and players in the sky room are not drawn.
+network traffic, and on maps with several sky rooms, it only shows in the sky of its own room. Beams and lasers,
+[`point_worldtext`](point_worldtext.md), [`env_particle`](env_particle.md) effects, weather and players in the sky room
+are not drawn.
 
 Only one `env_sky` at a time is the 3D sky of the whole map, and when the map starts, it is the first one without
 **Start off**, **Activator only** and **Sky of these zones**. Triggering another `env_sky` makes it the 3D sky of the
@@ -75,14 +76,16 @@ triggered, so a player who walks, teleports or spawns into the area sees its sky
 player's own, or the one of a [`trigger_camera`](trigger_camera.md) while they look through it. For a spectator, it is
 the view of the player they watch, or their own camera.
 
-In a zone that isn't one of these, a player sees the 3D sky of that zone, or of the map. In a place without any zone,
-they keep the sky of the zone they were last in, so the sky doesn't change in a gap between two zones. This also means
-that a map where only one area has its own sky needs zones in all other places too, with any other name. Without them,
-players keep the sky of the area after they leave it.
+At the border between two zones, the sky changes at once. In a zone that no `env_sky` names, a player sees the 3D sky of
+the map. In a place without any zone, a player keeps the sky of the zone they were last in until they enter another zone
+or spawn again, so the sky doesn't change in a gap between two zones. If only one area of a map has its own sky, all
+other places need zones too, with any other name. Without them, players keep the sky of the area after they leave it.
 
-Such an `env_sky` is never the 3D sky of the whole map. Triggering it turns it on or off for its zones, and **Activator
-only** has no effect. Where the zones of two `env_sky` overlap, players see the one that comes first in the entity list
-of the map.
+An `env_sky` with **Sky of these zones** is never the 3D sky of the whole map. Triggering it turns it on or off for its
+zones, and while it is off, players there see the 3D sky of the map. The flag **Activator only** has no effect on it.
+Where the zones of two `env_sky` overlap, players see the one that comes first in the entity list of the map.
+
+See [Prop zones](../../guides/prop-zones.md) for a setup you can build step by step.
 
 ## A sky for one player
 
@@ -90,15 +93,15 @@ With the **Activator only** flag, triggering the `env_sky` with the use type On 
 who triggered it, and Off gives them the 2D skybox. Nothing changes for the other players. A trigger from something
 that isn't a player, such as a timer, does nothing, and such an `env_sky` is never the 3D sky of the whole map.
 
-A player keeps this sky until they trigger another one or spawn again, because every spawn starts with the 3D sky of
-the map. Spectators see the sky of the player they watch. While a player is in a zone with its own sky, they see the sky
-of the zone.
+A player keeps this sky until they trigger another `env_sky` with the **Activator only** flag or spawn again, because
+every spawn starts with the 3D sky of the map. Spectators see the sky of the player they watch. While a player is in a
+zone with its own sky, they see the sky of the zone.
 
 ## Notes
 
 - Every entity in the sky room is sent to every player in each update, as if it were in their view
 - A map without an `env_sky`, or with none that is on, sends the same as a map without a 3D sky
-- The 3D sky needs OpenGL. In the software renderer, the `env_sky` areas are black
+- 3D skies are only supported on the hardware renderer. With the software renderer, the `env_sky` areas are black
 - While a player records a demo or plays one, the `env_sky` areas show the 2D skybox
 - The map needs a full compile with VIS, because without it the game can't tell the entities of the sky room from the
   entities of the playable map
@@ -106,10 +109,12 @@ of the zone.
   parallax scale, the sky fog or the position of the entity while it is the sky, every player sees the change at
   once. See [Changing keys](../guide/changing-keys.md)
 - **Sky of these zones** is read when the map starts, so changing it later does nothing
+- A map can have 32 `env_sky` with **Sky of these zones**, and any others never show
 
 ## See also
 
 - [3D sky](../features/sky.md) - how to build the sky room
+- [Prop zones](../../guides/prop-zones.md) - a 3D sky for each area, step by step
 - [`func_prop_zone`](func_prop_zone.md) - names an area for **Sky of these zones**
 - [`env_fog`](env_fog.md) - fog over the whole map
 
@@ -120,3 +125,14 @@ of the zone.
 - `env_static` has a new In the 3D sky flag, which shows the model in the sky room of an `env_sky` without any network
   cost
 - `env_sky` has new Sky fog color, Sky fog density and Skybox fog keys, which give the sky room of a 3D sky its own fog, while the map's fog stays out of it
+- `env_sky` has a new Sky of these zones key, which gives each `func_prop_zone` area its own 3D sky. Players see the 3D
+  sky of the area they are in, no trigger needed
+- `env_sky` has a new Activator only flag, which changes the 3D sky only for the player who triggered it, until they
+  trigger another `env_sky` or respawn
+- On maps with several sky rooms, an `env_static` with the In the 3D sky flag now only shows in the sky of its own room.
+  Previously, it showed in every 3D sky
+- Fixed explosions, sprites, and beams showing a second time in the 3D sky
+- Fixed sprites and moving objects in the 3D sky showing above the map while a bullet shell, gib, or an explosion was in
+  view
+- Fixed maps with a 3D sky showing only the inside of the sky room, and never the map itself, when using the software
+  renderer. The map now shows, and the 3D sky is black (3D skies are only supported on the hardware renderer)
