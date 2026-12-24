@@ -3215,7 +3215,7 @@
 	]
 ]
 
-@SolidClass base(Targetname) = func_ladder : "Ladder" []
+@SolidClass base(Targetname, MoveWith) = func_ladder : "Ladder" []
 
 @SolidClass base(Targetname) = func_monsterclip : "Monster clip brush: blocks only monsters with the MonsterClip flag" []
 
@@ -5473,8 +5473,13 @@
 	]
 ]
 
-@PointClass base(Targetname, Angles) size(-16 -16 0, 16 16 72) studio("models/hgrunt.mdl") = monster_grunt_repel : "Rappelling Fed: when triggered, a Fed slides down a rope from here and joins the fight; it works once"
+@PointClass base(Targetname, Angles) size(-16 -16 0, 16 16 72) studio("models/hgrunt.mdl") = monster_grunt_repel : "Rappelling Fed: when triggered, a Fed slides down a rope from here and joins the fight; it works once unless Repeatable is set"
 [
+	spawnflags(flags) =
+	[
+		8 : "Repeatable" : 0
+	]
+	spawnorigin(string) : "Spawn position [LP] (blank = here)" : "" : "Where the Fed comes down: x y z, an entity name or !activator. With @ and a name, such as @roof, it is a random entity with that name, one without a monster or player in the way if there is one, and the Fed faces as that entity does."
 	sequence(choices) : "Preview Sequence" : 48 : "The pose the editor shows the model in. The game doesn't use it, so leaving it empty changes nothing in the game." =
 	[
 		47 : "repel_jump"
@@ -5485,8 +5490,13 @@
 	]
 ]
 
-@PointClass base(Targetname, Angles) size(-16 -16 0, 16 16 72) studio("models/hgrunt.mdl") = monster_grunt_hunter_repel : "Rappelling Fed Hunter: when triggered, a Fed Hunter slides down a rope from here and joins the fight; it works once"
+@PointClass base(Targetname, Angles) size(-16 -16 0, 16 16 72) studio("models/hgrunt.mdl") = monster_grunt_hunter_repel : "Rappelling Fed Hunter: when triggered, a Fed Hunter slides down a rope from here and joins the fight; it works once unless Repeatable is set"
 [
+	spawnflags(flags) =
+	[
+		8 : "Repeatable" : 0
+	]
+	spawnorigin(string) : "Spawn position [LP] (blank = here)" : "" : "Where the Fed Hunter comes down: x y z, an entity name or !activator. With @ and a name, such as @roof, it is a random entity with that name, one without a monster or player in the way if there is one, and the Fed Hunter faces as that entity does."
 	sequence(choices) : "Preview Sequence" : 48 : "The pose the editor shows the model in. The game doesn't use it, so leaving it empty changes nothing in the game." =
 	[
 		47 : "repel_jump"
@@ -6871,6 +6881,12 @@
 	target(target_destination) : "Look target" : : "What the camera looks at: the first entity with this name. It also fires when the camera ends, unless Don't fire look target is set. If left empty without Follow Player, the camera does nothing."
 	wait(integer) : "Hold time" : 10 : "Seconds the camera keeps the player's view. Ignore Hold Time ignores it. If left empty or set to 0, the view ends at once."
 	moveto(string) : "Path Corner"
+	movement_continuation(choices) : "Movement continuation" : 0 : "What the camera does with its path when it's used again. With Move to path start and continue, it flies from where it is into the start of its path. With Restart from initial position, it jumps back to where it was when it was first used. With Continue movement from last position, it flies on to the path corner it was heading for." =
+	[
+		0 : "Move to path start and continue"
+		1 : "Restart from initial position"
+		2 : "Continue movement from last position"
+	]
 	spawnflags(flags) =
 	[
 		1 : "Start At Player" : 1

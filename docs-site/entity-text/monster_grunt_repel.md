@@ -1,17 +1,28 @@
 A `monster_grunt_repel` sends a Fed down a rope when you trigger it, and the Fed then joins the fight as a
-[`monster_human_grunt`](monster_human_grunt.md). It works once.
+[`monster_human_grunt`](monster_human_grunt.md). It works once, unless you set **Repeatable**.
 
 ## Attributes
 
-- **Preview Sequence** (`sequence`) - Only sets the pose of the model preview in the editor, because in the game
-  this entity has no model and the Fed picks its own animations
+- **Spawn position** (`spawnorigin`) - Sets where the Fed comes down, as a [locus position](../guide/locus.md) that
+  the entity works out again for each Fed, so it can be `x y z`, an entity name or `!activator`. With an `@` before an
+  entity name, such as `@roof`, the entity picks a random one of all entities with that name. It picks one without a
+  monster or a player in the way if it can, and the Fed faces the way that entity does
+    - If you leave this key empty, the Fed comes down at the entity
+- **Preview Sequence** (`sequence`) - Only sets the pose of the model preview in the editor, because in the game this
+  entity has no model and the Fed picks its own animations
+
+## Flags
+
+- **Repeatable** (8) - The entity sends a Fed each time you trigger it. Without this flag, it sends one and is then
+  removed
 
 ## Notes
 
-- Each entity sends one Fed and is then removed
-- The Fed appears at the entity with its angles, and the rope hangs from 112 units above the entity, so the entity
+- The Fed appears at the entity or its **Spawn position**, and the rope hangs from 112 units above that point, so it
   needs a clear drop below it
-- The entity only has a name and angles, so the Fed starts with its default keys
+- With **Repeatable**, leave at least one second between two triggers. A Fed that appears inside the one before gets
+  stuck with it, and both hang on the rope
+- The Fed starts with its default keys
 
 ## See also
 

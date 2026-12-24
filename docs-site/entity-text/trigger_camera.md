@@ -15,6 +15,12 @@ and hide their HUD.
     - If you leave this key empty or set 0, the camera ends at once
 - **Path Corner** (`moveto`) - Names the first `path_corner` the camera moves along
     - If you leave this key empty, the camera doesn't move
+- **Movement continuation** (`movement_continuation`) - Sets where the camera goes when you turn it on again
+    - Move to path start and continue (0, default) - It flies from where it stopped into the start of its path
+    - Restart from initial position (1) - It jumps back to where it was when you first turned it on, and starts its
+      path over
+    - Continue movement from last position (2) - It flies on to the path corner it was heading for, even with **Start At
+      Player**. A camera that has reached the end of its path stays there
 - **Initial Speed** (`speed`) - Sets the camera's speed when it starts, in units per second. After that, the speeds
   of the path corners apply
 - **Acceleration** (`acceleration`) - Sets how fast the camera speeds up to a corner's speed, in units per second per
