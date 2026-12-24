@@ -50,15 +50,14 @@ the animation of its new state.
     - Computer (6)
     - Unbreakable Glass (7)
     - Rocks (8)
-- **Reset at round start** (`round_reset`) - Sets whether the entity goes back to its state of the map start at each
-  new round of Co-op, Battle Royale and Bounty Killer, before the players spawn
+- **Reset at round start** (`round_reset`) - Sets whether the entity goes back to the state it had when the map started
+  at each new round of Co-op, Battle Royale and Bounty Killer, before the players spawn
     - No (0) - The entity keeps its state
-    - Yes (1) - The entity goes back to its state of the map start
-- **Draw only in zones** (`zones`) - Sets the areas where the model shows, as the names of one or more
-  [`func_prop_zone`](func_prop_zone.md), split by spaces. The server sends the model only to players whose view is
-  inside one of them, so it takes no network traffic for the others. See [Prop zones](../../guides/prop-zones.md) for
-  more details
-    - If you leave this key empty, or none of the zones exists, the model shows in the whole map
+    - Yes (1) - The entity goes back to the state it had when the map started
+- **Draw only in zones** (`zones`) - Shows the model only to players inside the zones you name. The server doesn't send
+  it to anyone else, so it uses no network traffic for them. Set it to the name of one or more
+  [`func_prop_zone`](func_prop_zone.md), split by spaces. See [Prop zones](../../guides/prop-zones.md) for more details
+    - If you leave this key empty, or if none of the zones exist, the model shows everywhere
 
 ## Flags
 
@@ -69,8 +68,8 @@ the animation of its new state.
   `$hbox` lines, and a model without them is solid as the 20-unit box
 - **Client-side animation** (16) - Each player's game animates the model by itself, so the server sends no frame
   updates. The server still knows when an animation ends
-- **Always send to clients** (32) - The model is sent to every player, even when they can't see it, which uses more
-  of the network connection. With **Draw only in zones**, it is sent only to the players inside the zones
+- **Always send to clients** (32) - The model is sent to every player, even when they can't see it, which uses more of
+  the network connection. With **Draw only in zones**, it is only sent to players inside the zones
 
 ## Notes
 
@@ -82,7 +81,7 @@ the animation of its new state.
 ## See also
 
 - [`env_static`](env_static.md) - a model that each player's game draws by itself
-- [`func_prop_zone`](func_prop_zone.md) - names an area for **Draw only in zones**
+- [`func_prop_zone`](func_prop_zone.md) - the areas you name in **Draw only in zones**
 - [`env_render`](env_render.md) - changes the look of a model or fades it
 - [Prop zones](../../guides/prop-zones.md) - setups for props and skies, step by step
 - [Props, models and fades](../features/props-and-fades.md) - models in a map
