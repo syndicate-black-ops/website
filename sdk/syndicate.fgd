@@ -2182,7 +2182,8 @@
 	]
 ]
 
-// A picture or a color on the screens of alive players, under the HUD: hints, logos, tints and flashes.
+// A picture or a color on the players' screens, under the HUD: hints, logos, tints and flashes. All Players and Start On
+// also reach dead players and spectators, and without them only the player who triggered it sees it, while alive.
 // docs/ENV_OVERLAY.md
 @PointClass base(Targetname) size(-8 -8 -8, 8 8 8) iconsprite("sprites/editor/env_overlay.spr") = env_overlay : "Screen Overlay (picture or color on the screen)"
 [

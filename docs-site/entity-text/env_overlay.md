@@ -1,7 +1,7 @@
 An `env_overlay` puts a picture or a color on the screens of players, under the HUD. It can show a hint picture, a
 logo, a color over the whole screen, a flash or an animated sprite.
 
-Only alive players see overlays, and the HUD, the chat and the menus are drawn over them.
+The HUD, the chat and the menus are drawn over an overlay.
 
 ![A hint picture (a .tga) in the lower middle of the screen, under the HUD](../../assets/img/screens/env-overlay-hint.webp)
 
@@ -53,12 +53,12 @@ Only alive players see overlays, and the HUD, the chat and the menus are drawn o
 
 ## Flags
 
-- **All Players** (1) - Every alive player gets the overlay. Without this flag, only the player who started the
-  chain of triggers gets it, and only if they are alive, so a trigger that no player started, such as a timer,
-  shows nothing
+- **All Players** (1) - Every player gets the overlay, also dead players, players who wait for the next round and
+  spectators. Without this flag, only the player who started the chain of triggers gets it, and only if they are
+  alive, so a trigger that no player started, such as a timer, shows nothing
 - **Full Screen** (2) - The picture covers the whole screen, and the entity ignores **X**, **Y** and **Scale**. A
   plain color overlay needs this flag
-- **Start On** (4) - The overlay is on when the map starts, for every alive player, and each later trigger also shows it
+- **Start On** (4) - The overlay is on when the map starts, for every player, and each later trigger also shows it
   to every player, as with **All Players**
 - **Loop** (8) - The overlay fades in, holds, fades out and starts again, until you turn it off. **Hold Time** is
   then the time between the fades
@@ -75,8 +75,9 @@ overlay fades out on every screen.
 
 *A red color over the whole screen*
 
-A player who dies or becomes a spectator loses all their overlays at once. When they respawn, they get the
-overlays that are on for every player.
+An overlay for every player stays on the screen when a player dies or becomes a spectator, until it ends or you turn
+it off. A player who joins later gets it after they have chosen their loadout. If only one player got the overlay, it
+goes at once when that player dies or becomes a spectator. A Game Master sees no overlays.
 
 ## Notes
 
