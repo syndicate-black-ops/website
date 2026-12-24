@@ -22,6 +22,7 @@ The game picks the zone for each player, so two players in different zones see d
 same time. A zone isn't solid, players never see it, and nothing has to be triggered.
 
 The first section explains what players see inside and outside of the zones, followed by five small setups you can build.
+The example map <SdkFile path="sdk/examples/maps/co_example_propzones/" /> has setups 1, 2 and 4.
 
 ## What players see
 
@@ -69,8 +70,16 @@ From a cave passage between the canyon and the glacier, players see the props of
 1. Make the zones `canyon` and `glacier` as in setup 1
 2. Make both brushes bigger, so that they overlap in the passage
 
+![A top view of the example map: the box of the zone canyon on the left and the box of the zone glacier on the right, both reaching through the passage between them, where they overlap](../assets/img/editor/prop-zones-overlap.webp)
+
+*The two zones from above in the editor, overlapping in the passage*
+
 A player in the passage is in both zones, so they see the props of both. Once they have walked through the passage, they
 are only in `glacier`, and the props of the canyon disappear.
+
+![Three views into the same passage: from the canyon only the crates show, inside the passage the crates and the ice needles show, and from the glacier only the ice needles show](../assets/img/examples/prop-zones-passage.webp)
+
+*The crates belong to the canyon, the ice needles to the glacier*
 
 A single prop can also belong to several zones. Set **Draw only in zones** to `canyon glacier` on a prop, with a space
 between the names, and it shows to the players in either zone.
@@ -95,6 +104,14 @@ The canyon has red mountains around it, the glacier has ice peaks, and the rest 
 4. Leave **Sky of these zones** empty on the `env_sky` of the third room, which makes it the 3D sky of the map
 5. Make the zones `canyon` and `glacier` as in setup 1
 6. Cover all other places of the map with zones named `rest`
+
+![Two sky rooms in a front view: one with red mountains, one with ice peaks, each with its env_sky near the floor in the middle](../assets/img/editor/area-sky-rooms.webp)
+
+*The sky rooms of the canyon and of the glacier in the editor*
+
+![A player in the canyon sees red mountains under a cloudy sky, and a player on the glacier sees ice peaks under a clear sky](../assets/img/examples/area-skies.webp)
+
+*The canyon and the glacier, each under its own sky*
 
 Players see the sky of the area they are in, however they get there: they can walk, teleport or spawn into it. No
 `env_sky` names the zone `rest`, so players in it see the 3D sky of the map. Without the zones named `rest`, players who
