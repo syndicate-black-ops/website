@@ -161,7 +161,8 @@ the zone. See [`env_sky`](../entities/env_sky.md#a-sky-for-one-player) for more 
 - Fixed sprites and moving objects in the 3D sky showing above the map while a bullet shell, gib, or an explosion was in
   view
 - Fixed maps with a 3D sky showing only the inside of the sky room, and never the map itself, when using the software
-  renderer. The map now shows, and the 3D sky is black (3D skies are only supported on the hardware renderer)
+  renderer. The map now shows, with its 2D skybox in place of the 3D sky (3D skies are only supported on the hardware
+  renderer)
 
 ## See also
 
