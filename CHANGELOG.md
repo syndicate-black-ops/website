@@ -51,6 +51,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - `env_tutor` messages, and `env_overlay` with the All Players flag, now also show to dead players and spectators. Previously, only alive players saw them
 - `env_static` has a new Draw distance key, which allows you to set how far away players can see the model. Default is 0 (any distance)
 - `vgui_screen` has a new Update distance key, which allows you to set how far away players can see the screen update. Default is each player's `worldscreen_update_dist` setting (1024 units by default)
+- `env_particle` effects placed in the sky room now show in the 3D sky
 - Improved `vgui_screen` performance
 - World screens now replicate their current status to all players
 - You now see where other players are aiming on a world screen
