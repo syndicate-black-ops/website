@@ -52,9 +52,9 @@ An update only replaces the files that come with SBO, so your own maps and setti
 with your own, for example models or sounds, put them in [`syndicate_addon`](#other-game-folders) and not in
 `syndicate`, because the next update can overwrite them there.
 
-Updates are signed with the post-quantum key only. Versions 2.3.0 and 2.3.1 can still update through the in-game updater,
-while versions 2.0.0 to 2.2.1 have to be updated by hand from the download page. To update by hand,
-[download the latest release](#downloading-releases) and copy its folders over your old ones, as you do for a first
+Updates are signed with the post-quantum key only. Versions 2.3.0 and 2.3.1 can still update through the in-game
+updater, while versions 2.0.0 to 2.2.1 have to be updated by hand from the download page. To update by hand,
+[download the latest release](#downloading-releases) and copy its folders over your old ones, the same way as a first
 install on [Windows](#windows) or [Linux](#linux).
 
 2.4.0 is a required update with breaking changes: players on 2.3.1 or older cannot join 2.4.0 servers.
