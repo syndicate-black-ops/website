@@ -78,8 +78,14 @@ inactive and Toggle switches it. The game doesn't draw an inactive screen, so no
 A player within **Input Distance** in front of the screen gets a cursor in the middle of their view, and the button
 under it lights up. Fire clicks. A button acts when the player releases fire over it, and the weapon doesn't fire.
 Secondary fire is the right click, which buttons ignore. Dead players, spectators and players with an open menu can't
-aim at a screen. When one player points at or presses a button, and when its animations play, only that player sees
-it on their screen.
+aim at a screen.
+
+All players see the same screen. When a player clicks a button, it looks pressed for a moment on every screen, and its
+animations play for every player. Players who join later see the screen as it is at that time. Only the light on the
+button that a player points at is their own.
+
+A new round puts every screen back to its layout. The changes that your map made with a
+[`vgui_control_proxy`](../entities/vgui_control_proxy.md) stay.
 
 ![A player aims at HELLO on the example screen and fires: the button lights up, a vgui_control_proxy writes a new line on the screen and a game_text shows](../../assets/img/clips/world-screen-press.webp)
 
@@ -106,6 +112,8 @@ starting point. Its parts obey these rules:
   `ProgressBar`, `ContinuousProgressBar`, `AnalogBar` and `Slider`
 - The `command` of a `Button` is the name that the `~<command>` key reacts to, with up to 63 letters, digits,
   `_ - . :` and single spaces. Separate several commands with `,`
+- Each `Button` needs its own name, with up to 31 letters, digits, `_` and `-`. The name is its `fieldName`. The other
+  players don't see a click on a button with another kind of name
 - The fonts are `WorldScreenHeader` (42), `WorldScreenTitle` (34), `WorldScreenLarge` (30), `WorldScreenButton`
   (24), `WorldScreenText` (22) and `WorldScreenSmall` (18), with their size in pixels
 - The `image` of an `ImagePanel` is a path from the game folder without `.tga`, for example `"image"
@@ -211,8 +219,9 @@ A [`vgui_control_proxy`](../entities/vgui_control_proxy.md) changes one control 
 
 **Text** holds up to 127 characters, and a `#Token` shows translated text. The proxy reads **Text** when it fires,
 so a [`trigger_copyvalue`](../entities/trigger_copyvalue.md) can first write a number into it. Players who join later
-see the latest state. The game keeps this state for 64 controls on each screen, and the latest sequence for 16 state
-groups. An animation with an empty **Control Name** plays one time, and the game doesn't keep it for later players.
+see the latest state. The game keeps up to 512 changes for each screen: the state of each control, the latest sequence
+of each state group and the last click on each button. An animation with an empty **Control Name** plays one time, and
+the game doesn't keep it for later players unless a player has already clicked on the screen.
 
 ## Animations
 
@@ -226,9 +235,13 @@ format:
 | `RunEvent <sequence> <start>`, `StopEvent <sequence> <start>` | Starts or stops a sequence, and a sequence that runs itself loops |
 | `StopAnimation`, `StopPanelAnimations`, `SetFont`, `SetString`, `FireCommand <start> <command>` | Work as in Source, but `FireCommand` plays only `anim:` commands |
 
-A button with the command `anim:<sequence>` plays the sequence at once, only on the screen of the player who clicks,
-for feedback on a click or a page only that player looks at. To play a sequence for every player, have the button fire
-a `vgui_control_proxy` with **Change** 5, as the security station prefab does when the door unlocks.
+A button with the command `anim:<sequence>` plays the sequence for every player, for example to open a page or to show
+a digit on a keypad. The player who clicks sees it at once. To play a sequence from the map, fire a
+`vgui_control_proxy` with **Change** 5, as the security station prefab does when the door unlocks.
+
+Two players can click at the same time, so let each sequence set everything that belongs to it. A page shows its own
+controls and hides the controls of all other pages. A digit of a keypad shows itself and hides the other nine digits in
+that place. The screen is then correct after any order of clicks.
 
 ![The security station prefab: unlocking fades the door state to green, and the alarm turns red and makes the header bar pulse every second](../../assets/img/clips/world-screen-animations.webp)
 
@@ -238,6 +251,9 @@ a `vgui_control_proxy` with **Change** 5, as the security station prefab does wh
 
 - Each player's game shows up to 16 screens of a map, and it ignores the others. With `developer 1` set in the
   console, the console reports this
+- Each player can click up to 5 times a second. The screen ignores faster clicks
+- The server also needs the layout file to show clicks to the other players. Without it, each player sees only their own
+  clicks
 - A screen is always opaque
 - A `{screen` face can have up to 64 corners, and the game skips a face with more
 - A larger pixel size looks sharper but costs more performance

@@ -53,7 +53,9 @@ screens](../features/world-screens.md) for layouts, surfaces and animations.
   the key `~<command>` names for the command of that button, for example the key `~hello` with the value `my_relay`
 - Secondary fire is the right click, and buttons ignore it
 - A click only counts from a living player who isn't spectating, who is in front of the screen and within **Input
-  Distance**. Each player's clicks count up to 10 a second
+  Distance**. Each player can click up to 5 times a second
+- All players see the same screen. A click plays the button's animations for every player, and players who join later see
+  the screen as it is at that time. A new round takes the clicks back
 - On makes the screen active, Off hides it so nobody can use it, and Toggle switches between the two
 - If a **KillTarget** removes the entity, the screen disappears for every player, and a video stops with its sound
 - A video plays from the start of the map, or from its beginning each time the screen turns on, and it stops when the
