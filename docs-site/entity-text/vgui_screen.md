@@ -28,11 +28,11 @@ screens](../features/world-screens.md) for layouts, surfaces and animations.
 - **Input Distance** (`inputdistance`) - Sets how far from the screen's surface a player can click it, in units, up to
   4096
 - **Update distance** (`updatedist`) - Sets how far away players can see the screen update, in units, measured to the
-  center of the screen. Farther away, the screen keeps its last picture. A movie screen stays black until the player has
-  been this close to it once
-    - If you leave this key empty or set 0, each player's `worldscreen_update_dist` setting is used, which is 1024 units
-      by default. See [World screens](../features/world-screens.md#update-distance) for more details
-    - With -1, there is no limit
+  screen's center. Beyond this distance, players still see the screen, but it stays on its last picture, and a movie
+  screen stays black until the player has been this close to it once
+    - If you leave this key empty or set it to 0, the screen uses each player's `worldscreen_update_dist` setting (1024
+      units by default). See [World screens](../features/world-screens.md#update-distance) for more details
+    - Setting it to -1 removes the limit
 - **Show Cursor** (`showcursor`) - Sets whether players see a mouse cursor on the screen while they aim at it
 
 ## Flags
@@ -53,12 +53,12 @@ screens](../features/world-screens.md) for layouts, surfaces and animations.
   the key `~<command>` names for the command of that button, for example the key `~hello` with the value `my_relay`
 - Secondary fire is the right click, and buttons ignore it
 - A click only counts from a living player who isn't spectating, who is in front of the screen and within **Input
-  Distance**. Each player can click up to 5 times a second
-- All players see the same screen. A click plays the button's animations for every player, and players who join later see
-  the screen as it is at that time. A new round takes the clicks back
+  Distance**. Each player can click up to 5 times per second
+- Every player sees the same screen. When someone clicks a button, its animations play for everyone, and players who
+  join later see the screen as it currently is. A new round resets everything that players clicked
 - On makes the screen active, Off hides it so nobody can use it, and Toggle switches between the two
-- If a **KillTarget** removes the entity, the screen disappears for every player, and a video stops with its sound
-- A video plays from the start of the map, or from its beginning each time the screen turns on, and it stops when the
+- If a **KillTarget** removes the entity, the screen disappears for every player, along with its video and sound
+- A video plays as soon as the map starts, or from its beginning each time the screen turns on, and it stops when the
   screen turns off. Players who join later see it at the same point as the others
 - With **Move with**, a screen without a **Surface** rides along and turns with its parent, and each player's game
   draws it there. A screen with a **Surface** moves with its brush, so to put it on a moving object, give the brush
