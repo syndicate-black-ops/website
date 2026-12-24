@@ -12,7 +12,7 @@ instead, drawn from the point where the `env_sky` stands and turned the way they
 - **Sky of these zones** (`zones`) - Shows this sky only to players inside the zones you name. Set it to the name of one
   or more [`func_prop_zone`](func_prop_zone.md), split by spaces. See [A sky for each area](#a-sky-for-each-area) for
   more details
-    - If you leave this key empty, this is the map's 3D sky while it is on
+    - If you leave this key empty, this is the map's 3D sky while it is on, unless you set the **Activator only** flag
 - **Parallax scale** (`frags`) - Sets how the sky moves when the player moves. With a number N from 1 up to 255, the
   point the sky is seen from moves 1/N of the distance between the player and the map's `0 0 0` point, so the sky room
   is a model of the area around that point at a scale of 1 to N. With 0, the sky stays in place, like a 2D skybox
