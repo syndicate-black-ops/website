@@ -59,7 +59,7 @@ BaseTank:
     minrange:
       desc: "Sets the distance, in units, below which the gun ignores targets"
     maxrange:
-      desc: "Sets the distance, in units, beyond which the gun ignores targets. With 0, there is no limit when the gun attacks only players, and with another **Behavior/Classification**, 0 means 2048"
+      desc: "Sets the distance, in units, beyond which the gun ignores targets. With 0, there is no limit if the gun only attacks players, and any other **Behavior/Classification** uses 2048 units"
     bulletcount:
       desc: "Sets how many shots the gun has, and 0 or less means no limit. When the gun is empty, it clicks instead of firing"
     m_iclass:
@@ -204,7 +204,7 @@ Door:
       desc: "Sets how the door reacts to the [use type](../guide/trigger-modes.md) of a trigger"
       choices:
         "0": "Every trigger opens or closes the door while it stands still, as in Half-Life"
-        "1": "On opens it, Off closes it, and Toggle or a player who uses the door opens or closes it. A trigger while the door moves does nothing"
+        "1": "On opens it, Off closes it, and Toggle or pressing use on the door switches between the two. Triggers do nothing while the door is moving"
         "2": "Like \"Yes\", and also while it moves: On turns a closing door back, Off closes an opening door and Toggle does either. An opening door only closes with the flag **Toggle**, and without it, the door keeps opening"
     fireonstart:
       desc: "The door fires this each time it starts to move, either way"
