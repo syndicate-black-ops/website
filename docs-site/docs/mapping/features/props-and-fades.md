@@ -35,15 +35,15 @@ prop in its current state. With the flag **In the 3D sky** (4), the prop shows i
 | **Animation sequence**<br />`sequence` | The animation the model plays | `0` |
 | **Animation speed**<br />`framerate` | How fast the animation plays, where 0 keeps the model still | `1.0` |
 | **Scale**<br />`scale` | The size of the model, where 0 or 1 is the normal size | `1.0` |
-| **Draw only in zones**<br />`zones` | The names of one or more [`func_prop_zone`](../entities/func_prop_zone.md), split by spaces. Only players inside one of these zones see the model. If you leave it empty, the model shows everywhere. See [Props for one area](#props-for-one-area) for more details | |
-| **Draw distance**<br />`fademaxdist` | How far away players can see the model, in units, measured to the nearest part of the model. Farther away, the model isn't drawn. While a player zooms in, they see it from farther away. 0 draws it at any distance | `0` |
+| **Draw only in zones**<br />`zones` | Shows the model only to players inside the zones you name. Set it to the name of one or more [`func_prop_zone`](../entities/func_prop_zone.md), split by spaces. If you leave it empty, the model shows everywhere. See [Props for one area](#props-for-one-area) for more details | |
+| **Draw distance**<br />`fademaxdist` | How far away players can see the model, in units, measured to the model's nearest part. Players can see it from farther away while they zoom in. 0 is any distance | `0` |
 
-A map can have up to 1024 props and 256 different prop models. The game leaves out the others, and the server console
-names the first one it left out.
+A map can have up to 1024 props and 256 different prop models. The game skips the rest, and the server console names the
+first one it skipped.
 
-A prop that stands still costs players much less frame rate than one that moves. A prop stands still when its
-**Animation speed** is 0 or its animation has one frame, and it needs the render mode Normal and no render FX. One moving
-part makes the whole prop count as moving.
+Props without any animation perform much better than animated ones. The prop needs an **Animation speed** of 0 or an
+animation with a single frame, the render mode Normal, and no render FX, and one moving part makes the whole prop count
+as animated.
 
 ## `env_model`
 
@@ -58,7 +58,7 @@ and its off state. Each state has its own sequence, behavior and frame rate.
 | **Starting frame**<br />`frame` | The frame that the animation starts on, from 0 to 255, where -1 picks a random frame | `0` |
 | **Material**<br />`material` | With **Solid (model hitboxes)**, the hit sound and impact effects of bullets on the model, which the table below lists | Cinder Block (4) |
 | **Reset at round start**<br />`round_reset` | If you set Yes, the model goes back to the state it had when the map loaded at each round start. See [Round hooks](../guide/round-hooks.md) for more details | No (0) |
-| **Draw only in zones**<br />`zones` | The same key as on an `env_static`. See [Props for one area](#props-for-one-area) for more details | |
+| **Draw only in zones**<br />`zones` | Works the same as on an `env_static`. See [Props for one area](#props-for-one-area) for more details | |
 
 It has these flags:
 
@@ -68,7 +68,7 @@ It has these flags:
 - **Solid (model hitboxes)** (8) - The model is solid in the shape of its hitboxes
 - **Client-side animation** (16) - Each player's game runs the animation
 - **Always send to clients** (32) - Every player's game gets the model all the time, also when the player can't see it.
-  With **Draw only in zones**, only the players inside the zones get it
+  With **Draw only in zones**, only players inside the zones get it
 
 **Solid (model hitboxes)** works with a model that has 1 to 128 hitboxes and was compiled with the model flag 512.
 You write this flag as `$flags 512` in the QC file of the model. See
@@ -101,19 +101,18 @@ Bullet hits on a model leave no decal. See [Materials](materials.md) for the mat
 
 ## Props for one area
 
-A big map can show the props of an area only to the players in that area, which saves frame rate. It also keeps the
-models out of the sky of the area next to it, because the game draws a model even when it stands behind `sky` or
+On a big map, you can show an area's props only to the players inside that area, which improves the frame rate. It also
+keeps models from showing through adjacent sky areas, since the game draws a model even when it is behind `sky` or
 `env_sky` faces.
 
 1. Cover the area with a brush and turn it into a [`func_prop_zone`](../entities/func_prop_zone.md)
-2. Set the **Name** of the zone, for example `canyon`
-3. Set **Draw only in zones** to `canyon` on each `env_static` and `env_model` of the area
-4. Cover the other areas of the map with zones that have other names
+2. Set the zone's **Name**, for example to `canyon`
+3. Set **Draw only in zones** to `canyon` on every `env_static` and `env_model` in the area
+4. Cover the map's other areas with zones that have different names
 
-A player who leaves a zone keeps seeing its props until they enter another zone, so without step 4, the props of the
-canyon never disappear. When a player crosses the border between two zones, the props change at once, without a fade.
-Where two zones overlap, the props of both show. See [Prop zones](../../guides/prop-zones.md) for more setups, the limits
-and the console messages.
+A player who leaves a zone keeps seeing its props until they enter another one, so without step 4, the canyon's props
+never disappear. When they walk from one zone into another, the props switch instantly, without a fade, and where two
+zones overlap, they see the props from both. See [Prop zones](../../guides/prop-zones.md) for more details.
 
 ## `env_render`
 
