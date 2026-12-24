@@ -79,6 +79,7 @@ screens](../features/world-screens.md) for layouts, surfaces and animations.
   Default is each player's `worldscreen_update_dist` setting (1024 units by default)
 - Improved `vgui_screen` performance
 - World screens now replicate their current status to all players
+- You now see where other players are aiming on a world screen
 - All movie screens (`vgui_screen`) in view now play at the same time. Previously, only the two nearest screens played,
   and the others froze on their last frame, due to performance issues
 - Fixed `vgui_screen` screens showing in spectator overview mode, both full screen and in the picture-in-picture

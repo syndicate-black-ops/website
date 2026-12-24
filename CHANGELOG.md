@@ -51,6 +51,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - `vgui_screen` has a new Update distance key, which allows you to set how far away players can see the screen update. Default is each player's `worldscreen_update_dist` setting (1024 units by default)
 - Improved `vgui_screen` performance
 - World screens now replicate their current status to all players
+- You now see where other players are aiming on a world screen
 - All movie screens (`vgui_screen`) in view now play at the same time. Previously, only the two nearest screens played, and the others froze on their last frame, due to performance issues
 - Improved `env_static` performance for models without any animation. On a test map with 859 `env_static` models, average frame time went from 13.4 ms to 6.7 ms
 - `env_static` models now load in faster after joining a map, starting with the ones in the player's own `func_prop_zone`
