@@ -8,6 +8,8 @@ fight as a [`monster_grunt_hunter`](monster_grunt_hunter.md). It works once, unl
   `@` before an entity name, such as `@roof`, the entity picks a random one of all entities with that name. It picks
   one without a monster or a player in the way if it can, and the Fed Hunter faces the way that entity does
     - If you leave this key empty, the Fed Hunter comes down at the entity
+    - If the name is that of a [`calc_position`](calc_position.md), with or without the `@`, the Fed Hunter comes down at
+      the point that it works out
 - **Preview Sequence** (`sequence`) - Only sets the pose of the model preview in the editor, because in the game this
   entity has no model and the Fed picks its own animations
 

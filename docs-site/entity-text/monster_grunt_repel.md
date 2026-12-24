@@ -8,6 +8,8 @@ A `monster_grunt_repel` sends a Fed down a rope when you trigger it, and the Fed
   entity name, such as `@roof`, the entity picks a random one of all entities with that name. It picks one without a
   monster or a player in the way if it can, and the Fed faces the way that entity does
     - If you leave this key empty, the Fed comes down at the entity
+    - If the name is that of a [`calc_position`](calc_position.md), with or without the `@`, the Fed comes down at the
+      point that it works out
 - **Preview Sequence** (`sequence`) - Only sets the pose of the model preview in the editor, because in the game this
   entity has no model and the Fed picks its own animations
 
