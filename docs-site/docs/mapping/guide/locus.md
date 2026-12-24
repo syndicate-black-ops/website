@@ -121,6 +121,7 @@ react to a touch work them out for the entity that touches them.
 | [`env_render`](../entities/env_render.md) | FX Amount factor [LR] | The activator |
 | [`func_breakable_effect`](../entities/func_breakable_effect.md) | At position [LP] | The activator |
 | [`monstermaker`](../entities/monstermaker.md) | Spawn position [LP], Face position [LP] | The activator |
+| [`monster_grunt_repel`](../entities/monster_grunt_repel.md), [`monster_grunt_hunter_repel`](../entities/monster_grunt_hunter_repel.md) | Spawn position [LP] | The activator |
 | [`scripted_sentence`](../entities/scripted_sentence.md) | Search origin [LP] | The activator |
 | [`trigger_sensor`](../entities/trigger_sensor.md) | Source Position [LP] | The activator |
 | [`trigger_compare`](../entities/trigger_compare.md) | Base value [LR], Compare value [LR] | The activator |
