@@ -7,7 +7,7 @@ description: "World screens put working screens right into your map."
 World screens put working screens right into your map: touch screens, control panels and status monitors with labels,
 buttons, images and bars, and movie screens that play videos. A [`vgui_screen`](../entities/vgui_screen.md) shows a
 VGUI2 panel (a game menu window) on a flat screen or on the faces of a brush. Players aim at the screen and click its
-buttons, and each button can trigger entities of the map.
+buttons, and each button can trigger other entities.
 
 The lounge of `co_sbo_showcase` has a wall screen and a kiosk screen. The prefab
 <SdkFile path="sdk/prefabs/world_screens/security_station.map" /> is a security station with a bent touch screen, a status monitor,
@@ -33,7 +33,7 @@ to Height is different from the pixel ratio of the layout, the panel looks stret
 
 If you set **Surface** to the name of a brush entity, the screen shows on the faces of that entity that have the
 `{screen` texture. The entity then ignores **Angles**, **Width**, **Height** and its origin. `{screen` is in
-`sbo_tools.wad`, so compile the map with `-wadinclude sbo_tools`, or keep `sbo_tools.wad` in the WAD list of the map.
+`sbo_tools.wad`, so compile the map with `-wadinclude sbo_tools`, or keep `sbo_tools.wad` in the map's WAD list.
 
 One repeat of the texture is the full panel, with the top-left corner of the texture at the top-left corner of the
 panel. If you scale, rotate or shear the texture, the panel stretches in the same way. If you continue the texture
@@ -53,7 +53,7 @@ a screen.
 | **Surface**<br />`surface` | The name of a brush entity with `{screen` faces | |
 | **Width**, **Height**<br />`width`, `height` | The size of the screen in units | `32`, `32` |
 | **Input Distance**<br />`inputdistance` | How far from the surface of the screen a player can be and still use it, up to 4096 units | `128` |
-| **Update distance**<br />`updatedist` | How far away players can see the screen update, in units. If you leave it empty or set 0, each player's `worldscreen_update_dist` setting is used (1024 units by default). With -1, there is no limit. See [Update distance](#update-distance) for more details | |
+| **Update distance**<br />`updatedist` | How far away players can see the screen update, in units. If you leave it empty or set it to 0, the screen uses each player's `worldscreen_update_dist` setting (1024 units by default). Setting it to -1 removes the limit. See [Update distance](#update-distance) for more details | |
 | **Show Cursor**<br />`showcursor` | With "Default (yes)" (-1) or "Yes" (1), a cursor shows while a player aims at the screen. With "No" (0), there is no cursor | Default (yes) (-1) |
 | **Target**<br />`target` | The screen triggers it when a player clicks any button | |
 | `~<command>` | The screen triggers it when a player clicks the button with this `command`, for example the key `~hello` with the value `my_relay`. Add these keys with SmartEdit off, up to 16 for each screen | |
@@ -80,12 +80,12 @@ under it lights up. Fire clicks. A button acts when the player releases fire ove
 Secondary fire is the right click, which buttons ignore. Dead players, spectators and players with an open menu can't
 aim at a screen.
 
-All players see the same screen. When a player clicks a button, it looks pressed for a moment on every screen, and its
-animations play for every player. Players who join later see the screen as it is at that time. Only the light on the
-button that a player points at is their own.
+Every player sees the same screen. When someone clicks a button, everyone sees it pressed for a moment and sees its
+animations play, and players who join later see the screen as it currently is. The one exception is the light on the
+button a player is aiming at, which only that player sees.
 
-A new round puts every screen back to its layout. The changes that your map made with a
-[`vgui_control_proxy`](../entities/vgui_control_proxy.md) stay.
+A new round resets every screen to its layout, but keeps the changes your map made with a
+[`vgui_control_proxy`](../entities/vgui_control_proxy.md).
 
 ![A player aims at HELLO on the example screen and fires: the button lights up, a vgui_control_proxy writes a new line on the screen and a game_text shows](../../assets/img/clips/world-screen-press.webp)
 
@@ -93,13 +93,13 @@ A new round puts every screen back to its layout. The changes that your map made
 
 ## Update distance
 
-A screen only updates for players who are close enough to it. **Update distance** sets how close, in units, from the
-player's view to the center of the screen. A player who is farther away still sees the screen, but it keeps its last
+A screen only updates for players who are close enough to it, and **Update distance** sets how close they need to be, in
+units, measured to the screen's center. Players who are farther away still see the screen, but it stays on its last
 picture. A movie screen stays black until the player has been this close to it once.
 
-A screen without an **Update distance** uses each player's `worldscreen_update_dist` setting, which is 1024 units by
-default. Players can change it in the console, and 0 is no limit. The game doesn't save this setting, so it is 1024 again
-at the next start.
+If you don't set an **Update distance**, the screen uses each player's `worldscreen_update_dist` setting (1024 units by
+default). Players can change it in the console, where 0 removes the limit. The game doesn't save this setting, so it
+goes back to 1024 the next time they start the game.
 
 ## The layout
 
@@ -112,8 +112,8 @@ starting point. Its parts obey these rules:
   `ProgressBar`, `ContinuousProgressBar`, `AnalogBar` and `Slider`
 - The `command` of a `Button` is the name that the `~<command>` key reacts to, with up to 63 letters, digits,
   `_ - . :` and single spaces. Separate several commands with `,`
-- Each `Button` needs its own name, with up to 31 letters, digits, `_` and `-`. The name is its `fieldName`. The other
-  players don't see a click on a button with another kind of name
+- Each `Button` needs its own name in `fieldName`, with up to 31 letters, digits, `_` and `-`. If a button's name
+  doesn't follow this, other players can't see anyone click it
 - The fonts are `WorldScreenHeader` (42), `WorldScreenTitle` (34), `WorldScreenLarge` (30), `WorldScreenButton`
   (24), `WorldScreenText` (22) and `WorldScreenSmall` (18), with their size in pixels
 - The `image` of an `ImagePanel` is a path from the game folder without `.tga`, for example `"image"
@@ -121,8 +121,8 @@ starting point. Its parts obey these rules:
   512 x 512 pixels in total, so 1024 x 256 also works. A larger picture or a grayscale TGA doesn't show
 
 Players download a layout and its animation file from `ui/scripts/screens/` on the server automatically, but not the
-images of a layout, so list the images in the `.res` file of the map. See
-[Custom content](../basics/custom-content.md) for more details.
+images of a layout, so list the images in the map's `.res` file. See [Custom content](../basics/custom-content.md) for
+more details.
 
 ## Making a layout in the game
 
@@ -217,11 +217,11 @@ A [`vgui_control_proxy`](../entities/vgui_control_proxy.md) changes one control 
 | 3 or 4 | Shows or hides the control |
 | 5 | Plays an animation, where **Text** is the sequence and **Control Name** is its state group |
 
-**Text** holds up to 127 characters, and a `#Token` shows translated text. The proxy reads **Text** when it fires,
-so a [`trigger_copyvalue`](../entities/trigger_copyvalue.md) can first write a number into it. Players who join later
-see the latest state. The game keeps up to 512 changes for each screen: the state of each control, the latest sequence
-of each state group and the last click on each button. An animation with an empty **Control Name** plays one time, and
-the game doesn't keep it for later players unless a player has already clicked on the screen.
+**Text** holds up to 127 characters, and a `#Token` shows translated text. The proxy reads **Text** when it fires, so a
+[`trigger_copyvalue`](../entities/trigger_copyvalue.md) can first write a number into it. Players who join later see the
+latest state. The game remembers up to 512 changes for each screen, which includes each control's state, each state
+group's latest sequence and the last click on each button. An animation with an empty **Control Name** plays once, and
+players who join later don't get it unless someone has already clicked on the screen.
 
 ## Animations
 
@@ -235,13 +235,13 @@ format:
 | `RunEvent <sequence> <start>`, `StopEvent <sequence> <start>` | Starts or stops a sequence, and a sequence that runs itself loops |
 | `StopAnimation`, `StopPanelAnimations`, `SetFont`, `SetString`, `FireCommand <start> <command>` | Work as in Source, but `FireCommand` plays only `anim:` commands |
 
-A button with the command `anim:<sequence>` plays the sequence for every player, for example to open a page or to show
-a digit on a keypad. The player who clicks sees it at once. To play a sequence from the map, fire a
-`vgui_control_proxy` with **Change** 5, as the security station prefab does when the door unlocks.
+A button with the command `anim:<sequence>` plays the sequence for every player, for example to open a page or show a
+digit on a keypad, and the player who clicked sees it immediately. To play a sequence from the map, trigger a
+`vgui_control_proxy` with **Change** set to 5, as the security station prefab does when the door unlocks.
 
-Two players can click at the same time, so let each sequence set everything that belongs to it. A page shows its own
-controls and hides the controls of all other pages. A digit of a keypad shows itself and hides the other nine digits in
-that place. The screen is then correct after any order of clicks.
+Two players can click at the same time, so make sure each sequence sets everything it affects. For example, a page
+should show its own controls and hide the ones from every other page, and a keypad digit should show itself and hide the
+other nine digits in its place. The screen then ends up correct regardless of the order players click in.
 
 ![The security station prefab: unlocking fades the door state to green, and the alarm turns red and makes the header bar pulse every second](../../assets/img/clips/world-screen-animations.webp)
 
@@ -249,11 +249,10 @@ that place. The screen is then correct after any order of clicks.
 
 ## Notes
 
-- Each player's game shows up to 16 screens of a map, and it ignores the others. With `developer 1` set in the
-  console, the console reports this
-- Each player can click up to 5 times a second. The screen ignores faster clicks
-- The server also needs the layout file to show clicks to the other players. Without it, each player sees only their own
-  clicks
+- Each player's game shows up to 16 screens in a map, and it ignores the rest. With `developer 1` set in the console,
+  the console reports this
+- Each player can click up to 5 times per second, and the screen ignores any faster clicks
+- The server needs the layout file too. Without it, players only see their own clicks
 - A screen is always opaque
 - A `{screen` face can have up to 64 corners, and the game skips a face with more
 - A larger pixel size looks sharper but costs more performance
