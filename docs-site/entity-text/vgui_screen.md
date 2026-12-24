@@ -14,8 +14,8 @@ screens](../features/world-screens.md) for layouts, surfaces and animations.
 - **Movie File** (`moviefilename`) - Names an Ogg Theora video, a `.ogv` file in `video/`. The screen shows the video
   instead of a panel, with no cursor and no clicks
 - **Movie Looping** (`looping`) - Sets whether the video starts over at its end or stops on its last frame
-- **Movie Volume** (`health`) - Sets how loud the video's sound is, from 0 for silent up to 10 for full volume
-    - If you leave this key empty or set 0, it is 10
+- **Movie Volume** (`health`) - Sets how loud the video's sound is, from 1 up to 10 for full volume
+    - If you leave this key empty or set it to 0, it is 10
 - **Movie Sound Radius** (`radius`) - Sets the distance from the screen at which the video's sound fades out
   completely, in units
 - **Surface** (`surface`) - Names a brush entity, such as a [`func_wall`](func_wall.md), a
