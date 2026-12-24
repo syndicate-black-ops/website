@@ -6,9 +6,9 @@ instead, drawn from the point where the `env_sky` stands and turned the way they
 
 ## Attributes
 
-- **Name** (`targetname`) - Triggering the entity makes it the map's 3D sky, and a trigger with the
-  [use type](../guide/trigger-modes.md) Off turns the 3D sky off. See [How it works](#how-it-works) and
-  [Common keys](common-keys.md#targetname) for more details
+- **Name** (`targetname`) - Triggering the entity makes it the map's 3D sky, unless you set **Sky of these zones** or
+  the **Activator only** flag. A trigger with the [use type](../guide/trigger-modes.md) Off turns the 3D sky off. See
+  [How it works](#how-it-works) and [Common keys](common-keys.md#targetname) for more details
 - **Sky of these zones** (`zones`) - Shows this sky only to players inside the zones you name. Set it to the name of one
   or more [`func_prop_zone`](func_prop_zone.md), split by spaces. See [A sky for each area](#a-sky-for-each-area) for
   more details
