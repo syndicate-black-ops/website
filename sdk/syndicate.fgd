@@ -2940,6 +2940,7 @@
 	[
 		1 : "Silent (no notice, no sound)" : 0
 		2 : "Reset on new round" : 0
+		4 : "Stay hidden until triggered (part of a group)" : 0
 	]
 ]
 

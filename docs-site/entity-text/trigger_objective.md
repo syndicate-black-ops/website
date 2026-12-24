@@ -37,6 +37,8 @@ the count is reached. When the objective is completed, it fires its **Target**.
 - **Silent** (1) - No notice and no sound when the objective becomes active or is completed
 - **Reset on new round** (2) - Each new round puts the objective back to its state at map start, with its counter
   at 0. Without this flag, an objective keeps its state through Co-op round restarts, like the rest of the map
+- **Stay hidden until triggered** (4) - A part with this flag doesn't show together with its group. See
+  [Groups](#groups) for more details
 
 ## How a trigger moves it on
 
@@ -58,6 +60,10 @@ under it with how many are done, such as `1/3`, and it completes itself, with it
 parts are completed. A group and its parts show together: when the group becomes active, its hidden parts appear,
 and when a part becomes active, its hidden group appears with one NEW OBJECTIVE notice. When a group is active, a
 trigger on the group does nothing, because only its parts complete it.
+
+A part with the flag **Stay hidden until triggered** stays off the list until its own first trigger, which shows it
+with its own NEW OBJECTIVE notice. The group's number doesn't count a hidden part until it shows, and the group stays open
+until that part is done too, so the group can read `1/1` for a while.
 
 Groups have only one level. If a part names another part, or names something that isn't a `trigger_objective`, the
 game lists it by itself and writes a line in the console.
