@@ -18,8 +18,7 @@ only shows to players inside the zone. Put it in **Sky of these zones** on an
 This works separately for each player, so two players in different zones see different props and different skies at the
 same time. Zones aren't solid, players can't see them, and they don't need a trigger.
 
-The first section covers what players see inside and outside a zone, followed by five small setups you can build. Setups
-1, 2 and 4 are also in the example map <SdkFile path="sdk/examples/maps/co_example_propzones/" />.
+You can open setups 1, 2 and 4 in the example map <SdkFile path="sdk/examples/maps/co_example_propzones/" />.
 
 ## What players see
 
@@ -41,7 +40,8 @@ When a player walks from one zone into another, the props and the sky switch ins
 can't see the next zone's props, even when looking straight at them.
 
 A player who leaves a zone without entering another one keeps its props and its sky, regardless of how far they go, so
-nothing changes while they cross a gap between two zones. If they respawn outside every zone, they see the map's 3D sky.
+nothing changes while they cross a gap between two zones. If they respawn outside every zone, they go back to the map's
+3D sky, but still only see the props from the last zone they were in.
 
 ## Setup 1: props that only show in one area
 
@@ -56,8 +56,8 @@ The plants and crates in a canyon only show to players inside that canyon.
 Players in the canyon see its props, and when they walk onto the glacier, the canyon's props disappear. Without the
 `glacier` zone, they would keep seeing the canyon's props after leaving it.
 
-The height of a zone matters too. A jumping player's eyes reach about 110 units above the floor, so players can jump out
-of a zone that is lower than that.
+A jumping player's eyes reach about 110 units above the floor, so make each zone taller than that, or players can jump
+out of it.
 
 ## Setup 2: seeing two areas at once
 
