@@ -49,6 +49,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - `env_sky` has a new Sky of these zones key, which gives each `func_prop_zone` area its own 3D sky. Players see the 3D sky of the area they are in, no trigger needed
 - `env_sky` has a new Activator only flag, which changes the 3D sky only for the player who triggered it, until they trigger another Activator only `env_sky` or respawn
 - `env_tutor` messages, and `env_overlay` with the All Players flag, now also show to dead players and spectators. Previously, only alive players saw them
+- `env_tutor` messages are now larger, and scale better with higher resolutions
 - `env_static` has a new Draw distance key, which allows you to set how far away players can see the model. Default is 0 (any distance)
 - `vgui_screen` has a new Update distance key, which allows you to set how far away players can see the screen update. Default is each player's `worldscreen_update_dist` setting (1024 units by default)
 - `env_particle` effects placed in the sky room now show in the 3D sky
