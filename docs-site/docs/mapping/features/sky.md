@@ -107,10 +107,15 @@ its own `env_sky`:
 3. Cover all other places of the map with zones too, with any other name. In a place without any zone, players keep the
    sky of the zone they were last in, so without this step they also keep the sky of an area after they leave it
 
+![A player in the canyon sees red mountains under a cloudy sky, and a player on the glacier sees ice peaks under a clear sky](../../assets/img/examples/area-skies.webp)
+
+*Two areas of one map, each under its own sky*
+
 Every player whose view is inside one of the zones sees that sky, and nothing has to be triggered. At the border between
 two zones, the sky changes at once. In a zone that no `env_sky` names, players see the sky of the whole map. Triggering an
 `env_sky` with zones turns it on or off for its zones. A map can have 32 `env_sky` with zones. See
-[Prop zones](../../guides/prop-zones.md) for a full setup.
+[Prop zones](../../guides/prop-zones.md) for a full setup, and the example map
+<SdkFile path="sdk/examples/maps/co_example_propzones/" /> for a finished one.
 
 ## A sky for one player
 
