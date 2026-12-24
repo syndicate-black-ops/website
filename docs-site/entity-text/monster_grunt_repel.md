@@ -22,6 +22,8 @@ A `monster_grunt_repel` sends a Fed down a rope when you trigger it, and the Fed
   needs a clear drop below it
 - With **Repeatable**, leave at least one second between two triggers. A Fed that appears inside the one before gets
   stuck with it, and both hang on the rope
+- A monster that stands under the rope runs out of the way, up to 384 units below the Fed. It stays if it is fighting,
+  in a script or has nowhere to go
 - The Fed starts with its default keys
 
 ## See also

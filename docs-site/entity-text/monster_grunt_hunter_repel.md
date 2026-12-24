@@ -22,6 +22,8 @@ fight as a [`monster_grunt_hunter`](monster_grunt_hunter.md). It works once, unl
   so it needs a clear drop below it
 - With **Repeatable**, leave at least one second between two triggers. A Fed Hunter that appears inside the one before
   gets stuck with it, and both hang on the rope
+- A monster that stands under the rope runs out of the way, up to 384 units below the Fed Hunter. It stays if it is
+  fighting, in a script or has nowhere to go
 - The Fed Hunter starts with its default keys
 
 ## See also
