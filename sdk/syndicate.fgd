@@ -2438,13 +2438,14 @@
 	m_vecSize(string) : "Shot size (X Y Z)" : "" : "The size of the shot's box, as X Y Z. If left empty, the shot is a point."
 ]
 
-// 3D sky: place it in a small sky room. Faces with the env_sky tool texture show that room as seen from this point.
+// 3D sky: place it in a small sky room. Faces with the env_sky texture from sbo_tools.wad show that room
+// as seen from this point.
 // Entities in the sky room (func_conveyor clouds, sprites, func_rotating, models) are drawn in the sky too.
 // One env_sky is on at a time: triggering another switches to it, Off turns the 3D sky off.
 // Zones: players inside an env_sky's zones see that sky, so each area can have its own. They keep it in a gap without
 // any func_prop_zone, so cover every other place with zones too.
 // Sky fog: each env_sky can fog its own sky room (OpenGL only), measured in sky room units; the map's fog stays out of it.
-@PointClass base(Targetname) size(-16 -16 -16, 16 16 16) color(128 192 255) iconsprite("sprites/editor/env_sky.spr") = env_sky : "3D sky camera"
+@PointClass base(Targetname) size(-16 -16 -16, 16 16 16) color(128 192 255) iconsprite("sprites/editor/env_sky.spr") = env_sky : "3D sky camera: players see its sky room on brushes with the env_sky texture from sbo_tools.wad"
 [
 	spawnflags(flags) =
 	[

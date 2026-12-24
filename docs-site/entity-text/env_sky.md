@@ -1,8 +1,8 @@
 ---
-description: "An env_sky turns on a 3D sky: where the map's sky brushes use the env_sky texture, players see a small sky room instead."
+description: "An env_sky turns on a 3D sky: wherever your brushes have the env_sky texture from sbo_tools.wad, players see a small sky room instead."
 ---
-An `env_sky` turns on a 3D sky. Where the map's sky brushes use the `env_sky` tool texture, players see a small sky room
-instead, drawn from the point where the `env_sky` stands and turned the way they are looking.
+An `env_sky` turns on a 3D sky. Wherever your brushes have the special `env_sky` texture from `sbo_tools.wad`, players
+see a small sky room instead, drawn from the point where the `env_sky` stands and turned the way they are looking.
 
 ## Attributes
 
@@ -37,9 +37,20 @@ instead, drawn from the point where the `env_sky` stands and turned the way they
 
 ## How it works
 
-You put the `env_sky` in a sky room that you close with `sky` brushes, and you give the sky faces in the playable area
-the `env_sky` tool texture. Faces with the normal `sky` texture still show the 2D skybox. Rain and snow fall under
-`env_sky` faces as they do under `sky`.
+3D skies only work with the special `env_sky` texture from `sbo_tools.wad`. The normal `sky` texture still shows the 2D
+skybox, even while an `env_sky` is on.
+
+1. Add `sbo_tools.wad` to your editor's texture list. See
+   [Editor setup](../getting-started/editor-setup.md#textures) for more details
+2. In the playable area, use the `env_sky` texture instead of `sky` on every sky brush where players should see the 3D
+   sky
+3. Build a sky room somewhere players can't reach, and close it with the normal `sky` texture
+4. Place the `env_sky` in the sky room, at the point players should see the room from
+
+Don't use both textures where players can see them at the same time, or the 2D skybox shows on both. Any texture whose
+name starts with `env_sky` works too, but your compile tools need to support it. See
+[Compiler notes](../basics/compiler-notes.md#the-env_sky-texture) for more details. Rain and snow fall under both
+textures.
 
 The entities in the sky room are part of the sky, so moving clouds made with a [`func_conveyor`](func_conveyor.md),
 sprites, a [`func_rotating`](func_rotating.md), trains and models such as an [`env_model`](env_model.md), a

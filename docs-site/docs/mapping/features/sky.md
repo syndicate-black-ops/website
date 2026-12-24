@@ -17,6 +17,22 @@ A 3D sky gives your map scenery with real depth instead of a flat picture, such 
 behind the playable area. You build this scenery in a closed room that players never reach, called the sky room, and an
 [`env_sky`](../entities/env_sky.md) in that room is the camera the game shows it from.
 
+## Building a 3D sky
+
+3D skies only work with the special `env_sky` texture from `sbo_tools.wad`. The normal `sky` texture still shows the 2D
+skybox, even while an `env_sky` is on.
+
+1. Add `sbo_tools.wad` to your editor's texture list. See
+   [Editor setup](../getting-started/editor-setup.md#textures) for more details
+2. In the playable area, use the `env_sky` texture instead of `sky` on every sky brush where players should see the 3D
+   sky
+3. Build the sky room somewhere players can't reach, put your scenery in it, and close it with the normal `sky` texture
+4. Place the `env_sky` in the sky room, at the point players should see the scenery from
+
+Don't use both textures where players can see them at the same time, because the engine then draws the 2D skybox over
+both. Any texture whose name starts with `env_sky` works too, but your compile tools need to support it. See
+[Compiler notes](../basics/compiler-notes.md#the-env_sky-texture) for more details.
+
 The courtyard of `co_sbo_showcase` has a 3D sky. Its skyline is a room high above the map.
 
 ![Left, a front view of the showcase's sky room with its towers and the env_sky camera point near the floor in the middle; right, the courtyard in game with that skyline behind its walls](../../assets/img/editor/sky-room.webp)
@@ -30,13 +46,9 @@ The courtyard of `co_sbo_showcase` has a 3D sky. Its skyline is a room high abov
 ## How it works
 
 Each frame, the player's game first draws the sky room from the `env_sky` point, with the same angles and field of view
-as the normal view, then draws the normal view on top. The sky room shows wherever the view has no face, and you make
-these openings with the `env_sky` texture, because the game doesn't draw a face with this texture. `sbo_tools.wad` has
-an `env_sky` texture, and any other texture with this name works too, because only the name counts. The `env_sky`
-texture also needs compile tools that know it. See [Compiler notes](../basics/compiler-notes.md) for more details.
-
-The `sky` faces in the sky room show the 2D skybox behind its scenery, and `sky` faces anywhere else show the 2D skybox
-as usual. The weather treats an `env_sky` face as sky, so rain and snow fall under it.
+as the normal view, then draws the normal view on top. The compile tools leave out every face with the `env_sky`
+texture, so nothing covers the sky room there. The `sky` faces in the sky room show the 2D skybox behind its scenery.
+Rain and snow fall under both textures.
 
 ## Parallax
 
@@ -140,8 +152,6 @@ they are inside the zone. See [`env_sky`](../entities/env_sky.md#a-sky-for-one-p
 - Every player's game gets every entity in the sky room all the time, wherever the player is, so each entity there adds
   a little network traffic for every player
 - The sky shows no players, and no monsters, weapons, weather or particle effects from the playable map
-- The engine draws the 2D skybox over every sky area of a view, also over `env_sky` areas in the same direction, so
-  a view with both `sky` and `env_sky` faces shows the 2D skybox in both
 - The sky room never gets the map's fog, only its own sky fog (see [Sky fog](#sky-fog))
 - The `env_sky` point must be between -4096 and 4096 on each axis
 

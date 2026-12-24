@@ -94,7 +94,8 @@ single entity instead, you get one big box that also covers the corner between t
 
 The canyon has red mountains around it, the glacier has ice peaks, and everywhere else has a third sky.
 
-1. Build three sky rooms, each with its own `env_sky`. See [3D sky](../mapping/features/sky.md) for how to build one
+1. Build three sky rooms, each with its own `env_sky`, and use the `env_sky` texture from `sbo_tools.wad` instead of
+   `sky` in all three areas. See [3D sky](../mapping/features/sky.md#building-a-3d-sky) for more details
 2. Set **Sky of these zones** to `canyon` on the first room's `env_sky`
 3. Set **Sky of these zones** to `glacier` on the second room's `env_sky`
 4. Leave **Sky of these zones** empty on the third room's `env_sky`, which makes it the map's 3D sky
@@ -124,7 +125,7 @@ players in those zones see the map's 3D sky.
 A player who walks through a portal sees a different sky, and nothing changes for anyone else. You don't need a zone for
 this.
 
-1. Build a sky room with an `env_sky`, and set its **Name** to `portal_sky`
+1. Build a sky room and use the `env_sky` texture as in setup 4, then set **Name** to `portal_sky` on its `env_sky`
 2. Set the flag **Activator only** on this `env_sky`
 3. Make a [`trigger_multiple`](../mapping/entities/trigger_multiple.md) in the portal, and set its **Target** to
    `portal_sky`
