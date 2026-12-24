@@ -78,6 +78,7 @@ screens](../features/world-screens.md) for layouts, surfaces and animations.
 - `vgui_screen` has a new Update distance key, which allows you to set how far away players can see the screen update.
   Default is each player's `worldscreen_update_dist` setting (1024 units by default)
 - Improved `vgui_screen` performance
+- World screens now replicate their current status to all players
 - All movie screens (`vgui_screen`) in view now play at the same time. Previously, only the two nearest screens played,
   and the others froze on their last frame, due to performance issues
 - Fixed `vgui_screen` screens showing in spectator overview mode, both full screen and in the picture-in-picture

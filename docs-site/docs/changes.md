@@ -25,6 +25,7 @@ Every fixed bug was found in the 1.38 game code, and every new or changed featur
 - Weapons move with screen shake and recoil
 - Large brush entities are no longer drawn while they are out of sight, improving frame rate on big maps. Previously,
   the game drew one as soon as any part of the map around it was in view
+- Fixed monsters being unkillable under certain conditions. This was a bug in SBO 1.38
 - Fixed VERY BAD SHOT almost never happening. PERFECT SHOT, CRITICAL SHOT, FAIL SHOT and VERY BAD SHOT now each come one
   hit in 100. This was a bug in SBO 1.38
 - Fixed the Cyber Minotaur shooting from a point far away from its gun, often behind it or inside a wall. The game

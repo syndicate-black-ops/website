@@ -32,6 +32,6 @@ the damage they deal to it. See [Co-op](../../game-modes/coop.md#xp) for more de
 
 ## Changes since 1.38
 
-- You can use the new key **Ignore Friendly Damage**
+- Added the key **Ignore Friendly Damage** to Cops
 - Fixed every Cop following a player who pressed the use key on it, even though Cops fight on the side of the Feds. A
   Cop now only follows if it is a player ally with the **Followage policy** Regular

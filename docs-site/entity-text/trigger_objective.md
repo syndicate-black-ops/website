@@ -119,3 +119,5 @@ with **Hide HUD and crosshair**. Players set the panel with the setting
 - `trigger_objective`: shows mission objectives in a panel on the player's screen, which players can switch between
   short, full and hidden with H. On maps that use it, the scoreboard also gets an objectives section that players can
   expand and collapse
+- `trigger_objective` has a new **Stay hidden until triggered** flag, which keeps a step of a group off the list until it
+  is triggered
