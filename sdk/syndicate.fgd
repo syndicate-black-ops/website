@@ -2731,8 +2731,8 @@
 	]
 ]
 
-// Tutor window message for alive players (or the activator only). Trigger on to show, off to close.
-// Messages queue one at a time per player. Target fires when a player sees the message.
+// Tutor window message for all players, also dead ones and spectators (or the activator only, while alive). Trigger on to
+// show, off to close. Messages queue one at a time per player. Target fires when an alive player sees the message.
 @PointClass base(Targetname, Target, Master) iconsprite("sprites/editor/env_tutor.spr") = env_tutor : "Tutor Message (CZ tutor window)"
 [
 	spawnflags(flags) =

@@ -2,14 +2,15 @@ An `env_tutor` shows a message in the tutor window of Counter-Strike: Condition 
 colored frame and a sound. Each player sees one message at a time, and the others wait in a queue.
 
 A trigger with the [use type](../guide/trigger-modes.md) On or Toggle shows the message, and Off closes it for the
-players who see it and takes it out of their queues. Only alive players get the message.
+players who see it and takes it out of their queues. Every player gets the message, also dead players, players who wait
+for the next round and spectators, but not a player who is still in the join menus or a Game Master.
 
 ## Attributes
 
 - **Name** (`targetname`) - Triggering the entity shows or closes the message. See
   [Common keys](common-keys.md#targetname)
-- **Target** (`target`) - Names the entities to trigger each time the message is shown to a player, and passes on that player
-  as the [activator](../guide/entity-triggering.md#target-selectors)
+- **Target** (`target`) - Names the entities to trigger each time the message is shown to an alive player, and passes on that
+  player as the [activator](../guide/entity-triggering.md#target-selectors)
 - **Master** (`master`) - Names a [master](../guide/masters-and-states.md#masters), and while the master is off,
   triggering the entity does nothing. **Show on player spawn** doesn't check the master
 - **Text** (`message`) - Sets the text. `\n` starts a new line, `%n` is the player's name, `%+command%` is the key
@@ -81,8 +82,8 @@ players who see it and takes it out of their queues. Only alive players get the 
   interrupt the shown message
 - **Max shows per player** (`maxshows`) - With **Repeatable**, sets how many times one player sees the message, and
   0 means no limit
-- **Target when closed** (`closetarget`) - Names the entities to trigger when the message closes for a player, and passes on
-  that player as the activator
+- **Target when closed** (`closetarget`) - Names the entities to trigger when the message closes for an alive player, and
+  passes on that player as the activator
 
 ## Flags
 
@@ -93,7 +94,10 @@ players who see it and takes it out of their queues. Only alive players get the 
 
 ## Notes
 
-- A player who goes into spectator mode loses their shown and waiting messages
+- A player who dies or goes into spectator mode keeps the message on their screen and the waiting ones, but loses those
+  with **Activator only**
+- While a player watches as a spectator, the window moves away from the bars at the top and the bottom of the screen and
+  from the picture-in-picture
 - While a message is shown, only a waiting message with **Interrupt** replaces it, even when a message without
   **Interrupt** has a higher priority
 

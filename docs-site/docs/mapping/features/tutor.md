@@ -22,13 +22,15 @@ The spawn hall of `co_sbo_showcase` shows a centered tutor message each time you
 | On or Toggle | The message shows, or it waits in the queue |
 | Off | The message closes, or it leaves the queue |
 
-By default, the message is for every player. With the flag **Activator only** (1), it is only for the player who
-triggered it. With **Show on player spawn** (4), it shows each time a player spawns. Only alive players see
-tutor messages. With a **Master**, the message shows only while the master is on.
+By default, the message is for every player, also for dead players, players who wait for the next round and
+spectators. A player who is still in the join menus and a Game Master don't get it. With the flag **Activator only**
+(1), it is only for the player who triggered it, if they are alive. With **Show on player spawn** (4), it shows each
+time a player spawns. With a **Master**, the message shows only while the master is on.
 
 A player sees each message one time for each map. With the flag **Repeatable** (8), a player sees it again, up to
 **Max shows per player** times. The entity triggers **Target** when the message shows to a player, and **Target when
-closed** when the message closes for a player, each time with that player as the activator.
+closed** when the message closes for a player, each time with that player as the activator. Dead players and spectators
+don't trigger them.
 
 ## Text
 
@@ -86,8 +88,8 @@ The text can have up to 1023 bytes.
 A message that can't show immediately waits in the queue of the player, which holds 16 messages. When the window
 closes, the waiting message with the highest priority shows next. If several messages have the same priority, the
 oldest shows first. A waiting message doesn't end a message on the screen early, unless it has **Interrupt** and at
-least the same priority. A player who goes to spectator mode loses the window and the queue, and **Target when
-closed** doesn't fire then.
+least the same priority. A player who dies or goes to spectator mode keeps the window and the queue, but loses the
+messages with **Activator only**, and **Target when closed** doesn't fire then.
 
 ## Downloads
 
