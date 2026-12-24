@@ -3328,6 +3328,8 @@
 	]
 ]
 
+@SolidClass base(Targetname) = func_playerclip : "Player clip brush: blocks only players, everything else passes. Texture it with CLIP, or players' shots stop at it" []
+
 @SolidClass base(Breakable) = func_pushable : "Pushable object: the breakable keys work only with the Breakable flag"
 [
 	spawnflags(flags) =
