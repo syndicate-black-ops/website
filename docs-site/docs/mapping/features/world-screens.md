@@ -80,6 +80,8 @@ under it lights up. Fire clicks. A button acts when the player releases fire ove
 Secondary fire is the right click, which buttons ignore. Dead players, spectators and players with an open menu can't
 aim at a screen.
 
+While other players aim at the screen, you see a half-transparent cursor where each of them is aiming.
+
 Every player sees the same screen. When someone clicks a button, everyone sees it pressed for a moment and sees its
 animations play, and players who join later see the screen as it currently is. The one exception is the light on the
 button a player is aiming at, which only that player sees.
