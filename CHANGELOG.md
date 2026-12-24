@@ -33,6 +33,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed player view shaking when spectating a player on a moving lift in first person
 - Fixed lifts and trains no longer moving smoothly after some time on a server, until the game was restarted
 - Fixed developer icons on the scoreboard showing on top of the open objectives list
+- Fixed the objectives panel covering a spectator's picture-in-picture
 - Fixed a scoped weapon staying zoomed in when a `trigger_camera` takes over the view
 
 ### For mappers
