@@ -567,6 +567,7 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
   - Fixed entities with a Global Entity Name, such as some breakable objects, staying destroyed when the server changes
     back to their map. The game never cleared their saved state on a map change
   - Fixed `max_round` 1 and 2 being changed to 5. The game turned any value of 2 or less into 5
+  - Fixed `max_round` using the last map's round limit instead of 5 when no Maximum rounds value is set. This was a bug in SBO 1.38
   - Fixed the Limitator giving 1 reserve ammo for a value of 0 or above 910. A value of 0 now gives none, and anything
     above 900 gives 900, the most a player can carry
   - Fixed a Limitator key that you leave out keeping the value of the map played before. The game never reset the values

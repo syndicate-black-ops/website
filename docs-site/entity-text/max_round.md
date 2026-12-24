@@ -20,5 +20,4 @@ only has an effect on Co-op maps.
 ## Changes since 1.38
 
 - Fixed `max_round` 1 and 2 being changed to 5. The game turned any value of 2 or less into 5
-- Fixed a `max_round` without a number of rounds keeping the number of the map played before. The game never reset it
-  between maps. It now gives 5 rounds
+- Fixed `max_round` using the last map's round limit instead of 5 when no Maximum rounds value is set. This was a bug in SBO 1.38

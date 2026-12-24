@@ -56,6 +56,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed world screen buttons with several commands firing only the first one
 - Fixed the next click on a world screen doing nothing after a page change, until the mouse moved
 - Fixed keys left out of an entity losing their default values after a map reload, such as `info_waypoint` markers turning black
+- Fixed `max_round` using the last map's round limit instead of 5 when no Maximum rounds value is set. This was a bug in SBO 1.38
 - Fixed the Object Hint Template mark on turning brush entities, such as an open `func_door_rotating`, showing at the hinge instead of on the door
 - Fixed players not being able to open a `func_door` or `func_door_rotating` that has the Use Only flag and Obey Trigger Mode set. Pressing use now opens or closes it
 - `func_tank`, `func_tanklaser`, `func_tankmortar` and `func_tankrocket` with a Behavior/Classification set now look for enemies up to 2048 units away when Maximum target range is 0, instead of 512
