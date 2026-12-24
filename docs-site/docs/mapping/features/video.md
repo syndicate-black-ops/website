@@ -127,8 +127,8 @@ same folder as the video, and write `mymap/music.ogg` as the **Sound file**.
 
 ### 5. Downloads
 
-You don't need to list the video or sound file in the `.res` file of the map, because the game puts them on the
-download list itself. See [Downloads](#downloads) for more details.
+You don't need to list the video or sound file in the map's `.res` file, because the game puts them on the download list
+itself. See [Downloads](#downloads) for more details.
 
 ## File names
 
@@ -150,8 +150,8 @@ Linux servers and web servers treat `Intro.ogv` and `intro.ogv` as two different
 
 ## Downloads
 
-The video and sound files go on the download list of the map, and players get them from the server or from its
-download address. A player who doesn't have the file sees nothing from that entity. The engine sends only files with a
+The video and sound files go on the map's download list, and players get them from the server or from its download
+address. A player who doesn't have the file sees nothing from that entity. The engine sends only files with a
 three-letter extension, which `.ogv` and `.ogg` have.
 
 A server sends files of up to 10 MB itself, unless its operator changes `sv_filetransfermaxsize` in the server
@@ -160,9 +160,9 @@ console. A bigger video, which at the bitrate of [Making a video file](#making-a
 
 ## Movie screens
 
-A `vgui_screen` with a movie file plays a video on a surface in the world for every player, and the sound comes from
-the screen. All movie screens in view play at the same time, up to the 16 screens that each player's game shows. The
-picture only moves for players within the screen's **Update distance**, which is 1024 units by default. See
+A `vgui_screen` with a movie file plays a video on a surface in the world for every player, and the sound comes from the
+screen. All movie screens in view play at the same time, up to 16 screens for each player. Players who are farther away
+than the screen's **Update distance** (1024 units by default) only see its last picture. See
 [World screens](world-screens.md#update-distance) for more details.
 
 ## Changes since 1.38
