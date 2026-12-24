@@ -146,9 +146,10 @@ they are inside the zone. See [`env_sky`](../entities/env_sky.md#a-sky-for-one-p
   monsters all show in the 3D sky, and never at their real position
 - An [`env_static`](../entities/env_static.md) with the **In the 3D sky** flag shows in the 3D sky too, without any
   network traffic. On maps with several sky rooms, it only shows in its own room's sky
+- An [`env_particle`](../entities/env_particle.md) in the sky room shows its effect in the 3D sky, and only in its own
+  room's sky. The sky fog doesn't change it
 - A monster that a monster maker puts into the sky room later shows in the sky within a second
-- The sky doesn't show beams, lasers, [`point_worldtext`](../entities/point_worldtext.md) or particle effects that
-  are in the sky room
+- The sky doesn't show beams, lasers or [`point_worldtext`](../entities/point_worldtext.md) that are in the sky room
 - Every player's game gets every entity in the sky room all the time, wherever the player is, so each entity there adds
   a little network traffic for every player
 - The sky shows no players, and no monsters, weapons, weather or particle effects from the playable map

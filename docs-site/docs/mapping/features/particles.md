@@ -43,6 +43,9 @@ for the `lifetime` of its main type if the script has none. It's 5 seconds if ne
 most. Then its particles die out, and the game removes any that are left 30 seconds later. Players download the
 script and the sprites that it names automatically.
 
+To show an effect in a [3D sky](sky.md), place the `env_particle` in the sky room. A sky room is smaller than what it
+stands for, so the script needs smaller sizes and speeds there.
+
 ## Scripts that ship with the game
 
 | Script | What it shows |

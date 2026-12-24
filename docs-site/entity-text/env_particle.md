@@ -3,6 +3,8 @@ effect is a script file, `aurora/<name>.aur`, and each player's game draws it, b
 
 Players who join later, spectators and demos see the effects as they are at that moment.
 
+An effect in the sky room of a 3D sky shows in the sky. See [`env_sky`](env_sky.md#how-it-works) for more details.
+
 ## Attributes
 
 - **Name** (`targetname`) - Triggering the entity switches the effect on or off. Without a name, the effect is

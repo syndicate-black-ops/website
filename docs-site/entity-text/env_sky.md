@@ -57,8 +57,9 @@ sprites, a [`func_rotating`](func_rotating.md), trains and models such as an [`e
 [`cycler`](cycler.md) or monsters are drawn in the 3D sky, at their scale and lit by the sky room, and never where they
 really are. An entity that comes into the sky room after the start shows in the sky within a second. An
 [`env_static`](env_static.md) with the **In the 3D sky** flag shows there too, without any network traffic, and on maps
-with several sky rooms, it only shows in its own room's sky. Beams and lasers, [`point_worldtext`](point_worldtext.md),
-[`env_particle`](env_particle.md) effects, weather and players in the sky room are not drawn.
+with several sky rooms, it only shows in its own room's sky. The same goes for an [`env_particle`](env_particle.md):
+place it in the sky room, and its effect shows in that room's sky. Beams and lasers,
+[`point_worldtext`](point_worldtext.md), weather and players in the sky room are not drawn.
 
 The map can only have one 3D sky on at a time, not counting any `env_sky` with **Activator only** or **Sky of these
 zones**. It starts with the first `env_sky` that has neither of those and no **Start off** flag. Triggering another
