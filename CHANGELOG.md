@@ -29,6 +29,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 ### For mappers
 
 - New entity `func_prop_zone`: a special brush entity used with `env_static`, `env_model` and `env_sky` to show only to players inside the area
+- Added `func_playerclip`, same thing as `func_monsterclip` but only blocks players
 - `env_static` and `env_model` have a new Draw only in zones key, which shows the model only to players inside the `func_prop_zone` areas you name. This improves the frame rate, and models no longer show through adjacent sky areas
 - `env_sky` has a new Sky of these zones key, which gives each `func_prop_zone` area its own 3D sky. Players see the 3D sky of the area they are in, no trigger needed
 - `env_sky` has a new Activator only flag, which changes the 3D sky only for the player who triggered it, until they trigger another Activator only `env_sky` or respawn
