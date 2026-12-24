@@ -29,12 +29,11 @@ The courtyard of `co_sbo_showcase` has a 3D sky. Its skyline is a room high abov
 
 ## How it works
 
-Before each frame, each player's game draws the sky room as it looks from the `env_sky` point, with the angles
-and field of view of the view. Then it draws the normal view on top. The sky room shows at all places where the view
-has no face. You make these places with the `env_sky` texture, because the game doesn't draw a face with this
-texture. `sbo_tools.wad` has an `env_sky` texture, and any other texture with this name works too, because only the
-name counts. The `env_sky` texture also needs compile tools that know it. See
-[Compiler notes](../basics/compiler-notes.md) for more details.
+Each frame, the player's game first draws the sky room from the `env_sky` point, with the same angles and field of view
+as the normal view, then draws the normal view on top. The sky room shows wherever the view has no face, and you make
+these openings with the `env_sky` texture, because the game doesn't draw a face with this texture. `sbo_tools.wad` has
+an `env_sky` texture, and any other texture with this name works too, because only the name counts. The `env_sky`
+texture also needs compile tools that know it. See [Compiler notes](../basics/compiler-notes.md) for more details.
 
 The `sky` faces in the sky room show the 2D skybox behind its scenery, and `sky` faces anywhere else show the 2D skybox
 as usual. The weather treats an `env_sky` face as sky, so rain and snow fall under it.
@@ -45,7 +44,7 @@ Parallax makes the sky room move a little as the player moves, as scenery far aw
 
 | Key | Description | Default |
 |---|---|---|
-| **Parallax scale**<br />`frags` | If you leave it at 0, the camera stays at the `env_sky` point, so the sky room acts like a skybox that is infinitely far away. With a value N from 1 to 255, the camera is at the `env_sky` point plus the eye position of the player divided by N | 0 |
+| **Parallax scale**<br />`frags` | If you leave it at 0, the camera stays at the `env_sky` point, so the sky room acts like a skybox that is infinitely far away. With a value N from 1 to 255, the camera is at the `env_sky` point plus the player's eye position divided by N | 0 |
 
 With a scale of N, the map's center at 0 0 0 matches the `env_sky` point. If the player moves 160 units in the map, the
 camera moves 160 / N units in the sky room. The sky room is then a 1:N model of everything around the map's center.
@@ -138,8 +137,8 @@ they are inside the zone. See [`env_sky`](../entities/env_sky.md#a-sky-for-one-p
 - A monster that a monster maker puts into the sky room later shows in the sky within a second
 - The sky doesn't show beams, lasers, [`point_worldtext`](../entities/point_worldtext.md) or particle effects that
   are in the sky room
-- Every player's game gets every entity of the sky room all the time, wherever the player is, so each entity there
-  adds a little network traffic for every player
+- Every player's game gets every entity in the sky room all the time, wherever the player is, so each entity there adds
+  a little network traffic for every player
 - The sky shows no players, and no monsters, weapons, weather or particle effects from the playable map
 - The engine draws the 2D skybox over every sky area of a view, also over `env_sky` areas in the same direction, so
   a view with both `sky` and `env_sky` faces shows the 2D skybox in both
