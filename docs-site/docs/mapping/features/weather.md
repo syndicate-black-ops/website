@@ -36,14 +36,14 @@ sound `ambience/rain.wav`, which you can play with an [`ambient_generic`](../ent
 
 ### Wind
 
-Without wind keys, the rain and snow blow with the random wind of Counter-Strike, which changes to a new direction
-every 15 to 30 seconds. If you set **Wind X** or **Wind Y** [[ported:spirit]], that weather blows with a fixed wind.
-The wind is a sideways speed in units per second along the X and Y axes of the map, so every drop slants in the same
-direction and the puffs of dust blow with it. **Wind spread X** and **Wind spread Y** give each drop or flake a random
-extra sideways speed, from minus the value up to the value, so the drops don't all slant the same. For example,
-**Wind X** 100 and **Wind Y** 200 make the slanted rain of the Spirit of Half-Life examples. **Wind X** 0 and **Wind
-Y** 0 with a spread of 150 make each drop slant in its own direction around straight down. The flag **Not affected
-by wind** makes the drops or flakes fall straight down, also with wind keys.
+Without wind keys, the rain and snow blow with the random wind of Counter-Strike, which changes to a new direction every
+15 to 30 seconds. If you set **Wind X** or **Wind Y** [[ported:spirit]], that weather blows with a fixed wind. The wind
+is a sideways speed in units per second along the map's X and Y axes, so every drop slants in the same direction and the
+puffs of dust blow with it. **Wind spread X** and **Wind spread Y** give each drop or flake a random extra sideways
+speed, from minus the value up to the value, so the drops don't all slant the same. For example, **Wind X** 100 and
+**Wind Y** 200 make the slanted rain of the Spirit of Half-Life examples. **Wind X** 0 and **Wind Y** 0 with a spread of
+150 make each drop slant in its own direction around straight down. The flag **Not affected by wind** makes the drops or
+flakes fall straight down, also with wind keys.
 
 ![Rain with Wind X 100 and Wind Y 200: every drop slants in the same direction](../../assets/img/clips/rain-fixed-wind.webp)
 
@@ -89,18 +89,18 @@ It has one flag:
 
 - **Start active** (1) - A named `env_fog` starts on
 
-An `env_fog` without a name is always on. An `env_fog` with a name starts off unless you set **Start active**. A
-trigger switches it on or off, and the [use types](../guide/trigger-modes.md) On and Off set that state. The first
-`env_fog` that is on is the fog of the map. When the fog changes, it fades over about one second.
+An `env_fog` without a name is always on. An `env_fog` with a name starts off unless you set **Start active**. A trigger
+switches it on or off, and the [use types](../guide/trigger-modes.md) On and Off set that state. The first `env_fog`
+that is on is the map's fog. When the fog changes, it fades over about one second.
 
 ## Fog volumes: `env_fogzone`
 
 An `env_fogzone` is a brush entity with the same keys as `env_fog`, and the game doesn't draw its brush. From outside,
 the box of the volume looks like fog: the more of the volume the view goes through, the thicker it is. Where the volume
 meets open air, the fog thins out over its last 64 units, so it has no hard edge; against a wall, floor or ceiling it
-stays thick. Walls, floors and players inside the volume are fogged too. Inside, the fog blends from the fog of the
-map to the fog of the zone. The deeper the view is inside the zone, the closer the fog is to the fog of the zone, which
-replaces the fog of the map there. With a **Density** of "None" (`0`), you get a clear volume on a foggy map.
+stays thick. Walls, floors and players inside the volume are fogged too. Inside, the map's fog blends into the zone's
+fog. The deeper the view is inside the zone, the closer the fog is to the zone's own, which replaces the map's fog
+there. With a **Density** of "None" (`0`), you get a clear volume on a foggy map.
 
 ![Walking into a green env_fogzone: the fog shows from outside the room and surrounds the view inside it](../../assets/img/clips/fogzone-walk.webp)
 

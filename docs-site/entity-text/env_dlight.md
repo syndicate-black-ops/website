@@ -11,7 +11,7 @@ bakes into the map.
 ## Attributes
 
 - **Name** (`targetname`) - Triggering the entity switches the light on or off, as the
-  [use type](../guide/trigger-modes.md) says. Without a name, the light is on from the start of the map. See
+  [use type](../guide/trigger-modes.md) says. Without a name, the light is on when the map starts. See
   [Common keys](common-keys.md#targetname)
 - **Position** (`message`) - Sets where the light is. It takes a [locus position](../guide/locus.md), so you can use
   a point such as `0 0 64`, the name of an entity, or `!activator` for the entity that switched the light on. With
@@ -25,7 +25,7 @@ bakes into the map.
 ## Flags
 
 - **Only once** (1) - The entity is removed when its **Duration** ends
-- **Start on** (2) - The light is on from the start of the map
+- **Start on** (2) - The light is on when the map starts
 - **Track position updates** (4) - While the light is on, the entity finds its **Position** again every 0.1
   seconds, so with `!activator` the light follows the entity that switched it on
 - **Position is Locus Entity** (8) - The light sits on the entity named in **Position**. When that entity has a

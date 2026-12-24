@@ -18,8 +18,8 @@ top center of the HUD with its caption above the time and the bar under it, and 
 
 ## Turning it on and off
 
-A timer with **Start Disabled** set to Yes, which is the default, stays hidden until you trigger it. With No, it runs
-from the start of the map. The [use type](../guide/trigger-modes.md) of the trigger decides what happens:
+A timer with **Start Disabled** set to Yes, which is the default, stays hidden until you trigger it. With No, it runs as
+soon as the map starts. The [use type](../guide/trigger-modes.md) of the trigger decides what happens:
 
 | Trigger | What happens |
 |---|---|
@@ -39,7 +39,7 @@ finished**. Then, with **Disable On Finish** set to Yes, the timer hides, and wi
 | **Timer Length**<br />`timer_length` | How many seconds the timer runs | `0` |
 | **Max Length**<br />`max_length` | The highest time left, in seconds, that a change can set or add. With 0, there is no limit, and the bar, the time gone by and the default warning use **Timer Length** | `0` |
 | **Warn Time**<br />`warn_time` | How many seconds are left when the warning comes, where -1 means a quarter of the length | `-1` |
-| **Start Disabled**<br />`StartDisabled` | With Yes, the timer stays hidden until you trigger it. With No, it runs from the start of the map | Yes (1) |
+| **Start Disabled**<br />`StartDisabled` | With Yes, the timer stays hidden until you trigger it. With No, it runs as soon as the map starts | Yes (1) |
 | **Start Paused**<br />`start_paused` | With Yes, an On shows the timer but doesn't start it | No (0) |
 | **Show Time Remaining**<br />`show_time_remaining` | With "Show remaining time" (1), the timer shows the time left. With "Show elapsed time" (0), it shows the time gone by | Show remaining time (1) |
 | **Disable On Finish**<br />`disable_on_finish` | With Yes, the timer hides when the time is up, and with No, it stays on the HUD at `0:00` | Yes (1) |
@@ -73,7 +73,7 @@ key of another entity.
 
 ## Notes
 
-- Only one timer shows at a time: the first timer that is on in the entity list of the map
+- Only one timer shows at a time: the first timer in the map's entity list that is on
 - A player who joins sees the current time
 - A timer keeps running through a new round, because nothing resets it between rounds
 - The timer triggers its targets after it has changed its state. So a target that triggers the timer again finds it

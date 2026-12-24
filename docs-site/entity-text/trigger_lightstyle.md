@@ -17,8 +17,8 @@ See [Light styles](../features/light-styles.md) for how light styles work.
 - **Hold time** (`m_iWait`) - Sets how many seconds the new appearance lasts before the light goes back to its own.
   Decimals such as 0.6 work
     - If you leave this key empty or set -1, the new appearance stays
-- **Reset light styles at round start** (`round_reset`) - With Yes, every light style of the map goes back to the way
-  it was when the map started. This happens at each round start, before the players spawn
+- **Reset light styles at round start** (`round_reset`) - With Yes, all of the map's light styles go back to the way
+  they were when the map started. This happens at each round start, before the players spawn
 
 ## Notes
 

@@ -23,10 +23,10 @@ also make a short-lived marker entity that holds the values instead of keeping t
   the [activator](../guide/entity-triggering.md#target-selectors), or the `locus_variable` when it makes none
 - **Child removed after** (`m_fDuration`) - Sets how many seconds pass before the marker is removed, and with 0, it
   is removed on the next server frame, after **Fire on spawn** has fired
-- **Reset at round start** (`round_reset`) - Sets whether the entity goes back to its state of the map start at each
-  new round of Co-op, Battle Royale and Bounty Killer, before the players spawn
+- **Reset at round start** (`round_reset`) - Sets whether the entity goes back to the state it had when the map started
+  at each new round of Co-op, Battle Royale and Bounty Killer, before the players spawn
     - No (0) - The entity keeps its values
-    - Yes (1) - The entity goes back to its values of the map start
+    - Yes (1) - The entity goes back to the values it had when the map started
 
 ## Notes
 

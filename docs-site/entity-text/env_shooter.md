@@ -46,8 +46,8 @@ as shots that fly and can fire targets when they hit something.
 - **Fire on collision (shot)** (`m_iszTouch`) - Names the entities a shot triggers each time it touches something,
   at most every 0.1 seconds, with the shot as the [activator](../guide/entity-triggering.md#target-selectors)
 - **Fire on collision (what it hit)** (`m_iszTouchOther`) - Names the entities a shot triggers each time it touches
-  something, at most every 0.1 seconds, with what it hit as the activator. When it hits a wall or the floor of the
-  map, the shot at the point of the hit is the activator
+  something, at most every 0.1 seconds, with what it hit as the activator. When it hits one of the map's walls or
+  floors, the shot at the point of the hit is the activator
 - **Shot size** (`m_vecSize`) - Sets the size of the box of a shot, as X Y Z in units
     - If you leave this key empty, the shot is a point
 

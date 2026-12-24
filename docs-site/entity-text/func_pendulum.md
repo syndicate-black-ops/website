@@ -18,10 +18,8 @@ A `func_pendulum` swings back and forth around its origin like a pendulum. You s
 - **Passable** (8) - Players and objects pass through the pendulum
 - **Auto-return** (16) - When you trigger the pendulum to stop, it swings back to its start and stops there, where
   normally it stops where it is
-- **X Axis** (64) - The pendulum swings around the X axis, the east-west line of the map, instead of the vertical
-  axis
-- **Y Axis** (128) - The pendulum swings around the Y axis, the north-south line of the map, instead of the vertical
-  axis
+- **X Axis** (64) - The pendulum swings around the X axis, which runs east to west, instead of the vertical axis
+- **Y Axis** (128) - The pendulum swings around the Y axis, which runs north to south, instead of the vertical axis
 - **Swing both ways** (256) - The pendulum swings **Distance** to both sides of where you place it, where normally it
   swings from its placed angle to one side
 

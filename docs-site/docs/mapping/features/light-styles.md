@@ -111,7 +111,7 @@ spectators, see the lights in their current state.
 
 - The engine has 64 styles, from 0 to 63, and the compiler gives named lights the styles 32 to 63
 - A pattern can have up to 63 letters
-- A face of the map holds the light of up to four styles, and when more styles reach one face, the compiler leaves
+- Each face in the map holds the light from up to four styles, and when more styles reach one face, the compiler leaves
   some of them out, so those lights don't light that face at all. See
   [Compiler notes](../basics/compiler-notes.md#four-light-styles-on-a-face) for more details
 

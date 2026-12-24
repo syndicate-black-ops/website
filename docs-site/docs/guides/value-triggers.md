@@ -101,9 +101,9 @@ When the boss from Setup 2 has less than 500 health left, a door to the escape r
 4. Make a [`func_door`](../mapping/entities/func_door.md) for the escape route, with the flag **Toggle**, so it stays
    open
 
-A `trigger_condition` is on from the start of the map, unless you set **Start Off**. It checks the key every **Check
-interval** seconds, which is 0.1 by default. With "Result has changed", it only fires when the result changes from
-false to true or back, so the door opens once, at the moment the boss's health drops below 500.
+A `trigger_condition` is on when the map starts, unless you set **Start Off**. It checks the key every **Check
+interval** seconds, which is 0.1 by default. With "Result has changed", it only fires when the result changes from false
+to true or back, so the door opens once, at the moment the boss's health drops below 500.
 
 ## Setup 4: a light that follows a train
 
@@ -116,8 +116,8 @@ A glowing sprite moves with a [`func_train`](../mapping/entities/func_train.md),
    entity** set to `lamp` and **Destination key** set to `origin`
 4. Set **Copy interval** to `0` and the flags **Constant** and **Start on** on the `trigger_copyvalue`
 
-With **Constant** and **Start on**, the `trigger_copyvalue` copies the train's position to the sprite from the start
-of the map, and with a **Copy interval** of 0, it copies every frame.
+With **Constant** and **Start on**, the `trigger_copyvalue` starts copying the train's position to the sprite as soon as
+the map starts, and with a **Copy interval** of 0, it copies every frame.
 
 ## Things to watch for
 

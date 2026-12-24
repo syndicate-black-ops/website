@@ -28,7 +28,7 @@ other player within 128 units of it. If no spawn point is free, the player spawn
 
 A few more rules decide which spawn points the game uses:
 
-- It skips a spawn point that is at the center of the map, `0 0 0`
+- It skips a spawn point that is at the map's center, `0 0 0`
 - It uses a spawn point with a **Master** only while that [master](../guide/masters-and-states.md) is on
 - If the active zone has no spawn point at all, players spawn at an
   [`info_player_start`](../entities/info_player_start.md)
@@ -48,10 +48,10 @@ A Co-op map can have up to five spawn zones, and each zone has its own class of 
 | 4 | [`info_player_go4`](../entities/info_player_go4.md) |
 | 5 | [`info_player_go5`](../entities/info_player_go5.md) |
 
-Zone 1 is active when the map loads. Each time you trigger a [`multispawn`](../entities/multispawn.md), the next
-zone becomes active, up to zone 5, which then stays active (a `multispawn` with a **Master** only works while its
-master is on). Players spawn in the new zone from the next round, and players already in the round stay where they
-are. A new round doesn't reset the zone, so once a zone is active, it stays active for the rest of the map.
+Zone 1 is active when the map loads. Each time you trigger a [`multispawn`](../entities/multispawn.md), the next zone
+becomes active, up to zone 5, which then stays active (a `multispawn` with a **Master** only works while its master is
+on). Players spawn in the new zone from the next round, and players already in the round stay where they are. A new
+round doesn't reset the zone, so once a zone is active, it stays active until the map ends.
 
 In Battle Royale and Bounty Killer, `multispawn` does nothing and players always spawn in zone 1.
 

@@ -116,8 +116,8 @@ continue. When the map changes, the look goes away until you open the editor aga
 The main window has these parts:
 
 - **Enable** - shows your look on the view
-- **Enable Entities** - also shows the `color_correction` and `color_correction_volume` entities of the map, mixed
-  with your look by weight as [Several at once](#several-at-once) describes. Turn it off to see only your look
+- **Enable Entities** - also shows the map's `color_correction` and `color_correction_volume` entities, mixed with your
+  look by weight as [Several at once](#several-at-once) describes. Turn it off to see only your look
 - **Lookup View** - shows the lookup table that your look makes, as 32 squares. In each square, red increases to the
   right and green increases downward, and blue increases from one square to the next
 - **Blend** - how strongly the view shows your look, from 0 for not at all up to 255 for fully

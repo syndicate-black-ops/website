@@ -126,9 +126,9 @@ When the player you watch levels up, you see their **LEVEL UP** message too.
 
 ## Overviews [[ported:xdm]]
 
-The map overview modes show a top-down picture of the map, which comes from `overviews/<map>.txt`. A map with several
-floors can have one picture for each floor, and the overview then shows the floor the watched player is on. On a map
-without an overview file, the map overview modes show no picture.
+The map overview modes show a top-down map picture, which comes from `overviews/<map>.txt`. A map with several floors
+can have one picture for each floor, and the overview then shows the floor the watched player is on. On a map without an
+overview file, the map overview modes show no picture.
 
 ![co_oldcity has one overview picture for each floor, and the chase map shows the ground floor, the upper floor or the roofs, depending on where the watched player is](../assets/img/screens/spectator-overview-layers.webp)
 

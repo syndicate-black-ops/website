@@ -76,8 +76,8 @@ These entities have the key:
 - [`game_number`](../entities/game_number.md), [`locus_variable`](../entities/locus_variable.md)
 - [`env_state`](../entities/env_state.md), [`env_model`](../entities/env_model.md)
 - [`trigger_lightstyle`](../entities/trigger_lightstyle.md) and
-  [`global_light_control`](../entities/global_light_control.md), where the key is called **Reset light styles at
-  round start** and puts every light style of the map back to the pattern it had when the map started
+  [`global_light_control`](../entities/global_light_control.md), where the key is called **Reset light styles at round
+  start** and puts all of the map's light styles back to the pattern they had when the map started
 - [`item_pickup`](../entities/item_pickup.md) and [`player_inventory`](../entities/player_inventory.md), where the
   key does a different reset for inventory items (see their pages for more details)
 

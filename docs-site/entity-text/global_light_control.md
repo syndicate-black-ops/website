@@ -13,11 +13,11 @@ Players who join later see the lighting as it is at that moment.
 - **Only these named lights** (`target_entity`) - Names the lights to change, and the entity then ignores its flags.
   Lights that share a style change together
     - If you leave this key empty, the flags choose the lights
-- **Reset light styles at round start** (`round_reset`) - Sets whether every light style of the map goes back to its
-  state of the map start at each new round, before the players spawn, as on a
+- **Reset light styles at round start** (`round_reset`) - Sets whether all of the map's light styles go back to how they
+  were when the map started at each new round, before the players spawn, as on a
   [`trigger_lightstyle`](trigger_lightstyle.md)
     - No (0) - The lights keep their pattern from round to round
-    - Yes (1) - The lights go back to their state of the map start
+    - Yes (1) - The lights go back to how they were when the map started
 
 ## Flags
 

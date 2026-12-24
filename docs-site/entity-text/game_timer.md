@@ -5,10 +5,9 @@ when the time is up, when the warn time is reached, and when it pauses or resume
 
 *A countdown, and the same countdown in red in its warning time*
 
-A trigger with the [use type](../guide/trigger-modes.md) On turns the timer on and starts it, Off turns it off and
-hides it, and Toggle does one or the other. Only one timer shows on the HUD at a time, the first one turned on, in
-the order of the map. A [`game_counter_set`](game_counter_set.md) sets its time, with its **New Value** as the
-seconds left.
+A trigger with the [use type](../guide/trigger-modes.md) On turns the timer on and starts it, Off turns it off and hides
+it, and Toggle does one or the other. Only one timer shows on the HUD at a time, the first one in the map's entity list
+that is on. A [`game_counter_set`](game_counter_set.md) sets its time, with its **New Value** as the seconds left.
 
 ## Attributes
 
@@ -21,7 +20,7 @@ seconds left.
 - **Warn Time** (`warn_time`) - Sets how many seconds are left when the timer warns: it changes color and fires
   **Target when warned**. With -1, it is a quarter of the length
 - **Start Disabled** (`StartDisabled`) - Sets whether the timer is off when the map starts
-    - No (0) - The timer runs from the start of the map, unless it has **Start Paused**
+    - No (0) - The timer runs as soon as the map starts, unless it has **Start Paused**
     - Yes (1) - The timer is off until you trigger it
 - **Start Paused** (`start_paused`) - Sets whether the timer waits when it is turned on
     - No (0) - The timer runs as soon as it is turned on

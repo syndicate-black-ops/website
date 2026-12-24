@@ -8,7 +8,7 @@ monster in the way, and it can hurt what it hits and show a sprite at each end.
   [Common keys](common-keys.md#targetname)
 - **Target of Laser** (`LaserTarget`) - Names the entity the laser points at, and when several entities have this
   name, it picks one of them at random every 0.1 seconds
-    - If you leave this key empty, the laser points at the point `0 0 0` of the map
+    - If you leave this key empty, the laser points at the map's `0 0 0` point
 - **Brightness** (`renderamt`) - Sets how bright the beam and its sprites are, from 1 for barely visible up to 255
   for full brightness
     - If you leave this key empty, it is 0 and you can't see the laser

@@ -85,7 +85,7 @@ faces out of the map, and any texture whose name starts with `env_sky` works the
 ## Compile tools
 
 J.A.C.K. runs the four compile tools (CSG, BSP, VIS and RAD) and then starts the game with these parameters, where
-`$file` is the name of the map J.A.C.K. compiled:
+`$file` is the compiled map's name:
 
 ```
 -game syndicate -console -dev +map $file

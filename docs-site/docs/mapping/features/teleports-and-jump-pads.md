@@ -15,8 +15,8 @@ A `trigger_teleport` with a **Landmark** (`message`) is seamless. The entity tha
 position relative to the destination, which is its **Target**, as it had relative to the landmark, so the view, the
 speed and the weapon don't jump.
 
-`co_sbo_showcase` has a bent corridor. Halfway along it, the player moves to a copy of the corridor in a different
-part of the map, turned 90 degrees. A seamless teleport has three parts:
+`co_sbo_showcase` has a bent corridor. Halfway along it, the player moves to a copy of the corridor somewhere else in
+the map, turned 90 degrees. A seamless teleport has three parts:
 
 ![Top views of the showcase's bent corridor and its copy: the trigger_teleport across the corridor with the landmark tele_lm_f on it, and the destination tele_dst_f at the matching point of the copy, turned 90 degrees](../../assets/img/editor/bent-corridor.webp)
 
@@ -45,10 +45,9 @@ The landmark and the flags decide who is teleported:
 - With a landmark and the flag **Grenades, items** (1024), it also teleports grenades, rockets, dropped weapons,
   items and gibs
 
-A landmark teleport keeps a player on the ground, and the other players don't see the player slide from the old
-position to the new one. If the landmark or the destination doesn't exist when a player touches the trigger, the
-trigger stops working for the rest of the map. With `developer 1` set in the console, the console shows a line about
-it.
+A landmark teleport keeps a player on the ground, and the other players don't see the player slide from the old position
+to the new one. If the landmark or the destination doesn't exist when a player touches the trigger, the trigger stops
+working until the map ends. With `developer 1` set in the console, the console shows a line about it.
 
 ## Plain teleports
 

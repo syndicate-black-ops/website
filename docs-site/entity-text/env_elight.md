@@ -27,7 +27,7 @@ light reaches every model in its range, players and monsters passing by too, and
 ## Attributes
 
 - **Name** (`targetname`) - Triggering the entity switches the light on or off, as the
-  [use type](../guide/trigger-modes.md) says. Without a name, the light is on from the start of the map. See
+  [use type](../guide/trigger-modes.md) says. Without a name, the light is on when the map starts. See
   [Common keys](common-keys.md#targetname)
 - **Entity to follow** (`target`) - Names the entity the light sits on, and the light moves with it smoothly on every
   player's screen. When the entity is removed, the light goes out
@@ -52,7 +52,7 @@ light reaches every model in its range, players and monsters passing by too, and
 ## Flags
 
 - **Only once** (1) - The entity is removed when its **Duration** ends
-- **Start on** (2) - The light is on from the start of the map
+- **Start on** (2) - The light is on when the map starts
 - **Track position updates** (4) - While the light is on, the entity finds its **Position** again every 0.1
   seconds, so the light follows a moving position
 - **Position is Locus Entity** (8) - The light sits on the entity named in **Position** and moves with it when that

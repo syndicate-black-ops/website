@@ -21,11 +21,11 @@ Toggle while it is still turning on or off, it turns back the other way.
 - **Time taken to turn off** (`turnofftime`) - Sets how many seconds pass between the trigger and the state Off, and
   as a master, the entity is off for the whole time. With 0, it turns off at once
 - **Master** (`master`) - Names a master, and while that master is off, the entity ignores every trigger
-- **Reset at round start** (`round_reset`) - Sets whether the entity goes back to its state of the map start at each
-  new round of Co-op, Battle Royale and Bounty Killer, before the players spawn
+- **Reset at round start** (`round_reset`) - Sets whether the entity goes back to the state it had when the map started
+  at each new round of Co-op, Battle Royale and Bounty Killer, before the players spawn
     - No (0) - The entity keeps its state
-    - Yes (1) - The entity goes back to its state of the map start, a turn on or off that hasn't happened yet is
-      dropped, and nothing is fired
+    - Yes (1) - The entity goes back to the state it had when the map started, a turn on or off that hasn't happened yet
+      is dropped, and nothing is fired
 
 ## Flags
 

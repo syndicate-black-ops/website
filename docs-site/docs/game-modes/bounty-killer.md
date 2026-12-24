@@ -51,7 +51,7 @@ deathmatch, or sooner if they press a key.
 | A monster kills you | −5 |
 | You kill yourself, or the world kills you | 0 |
 
-## End of the map
+## When the map ends {#end-of-the-map}
 
 The map ends when its time is up, after 20 minutes by default, or when a player reaches the server's frag limit,
 which is off by default. The scoreboard then shows, and the server loads the next map from the map cycle.

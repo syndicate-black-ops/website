@@ -89,7 +89,7 @@ printable ASCII, Latin-1, typographic quotes and dashes, `…`, `•`, `€`, `�
 
 ## Notes
 
-- The text is always fully lit, the fog of the map covers it, and [mirrors](mirrors.md) show it
+- The text is always fully lit, the map's fog covers it, and [mirrors](mirrors.md) show it
 - World text shows only with the OpenGL renderer, and the software renderer draws none
 - Text that faces the player turns with the view, so near a wall, part of it can go into the wall
 - A map can have up to 1024 `point_worldtext` entities, and the game leaves out the others. With `developer 1` set in the console, the

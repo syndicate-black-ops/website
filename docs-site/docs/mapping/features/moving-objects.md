@@ -117,10 +117,10 @@ lamp, all with **Move with** set to the name of the platform. They turn with the
 positions, and players who stand on the platform also ride around with it.
 
 A solid brush child on a parent that turns needs its own **origin brush**, for example a small one in its middle.
-Without an origin brush, the origin of the child is the origin point of the map, far away, and the game turns the
-child around that point. So the child pushes things that it hits along a wide arc, but not the things that stand on
-it. Players and monsters who stand on it still ride correctly. With `developer 1` set in the console, the console
-warns about each such child when the map starts.
+Without an origin brush, the child's origin is the map's origin point, far away, and the game turns the child around
+that point. So the child pushes things that it hits along a wide arc, but not the things that stand on it. Players and
+monsters who stand on it still ride correctly. With `developer 1` set in the console, the console warns about each such
+child when the map starts.
 
 ![Front view of the crane: the arm crane_arm turning on the mast, the hoist crane_hoist with Move with crane_arm at the end of the arm, and the crate with Move with crane_hoist under it, each with its own origin brush](../../assets/img/editor/origin-brushes.webp)
 

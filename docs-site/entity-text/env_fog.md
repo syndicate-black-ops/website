@@ -1,5 +1,5 @@
 An `env_fog` gives the whole map fog, as in Counter-Strike 1.6, and you can switch it on and off. The first `env_fog`
-that is on sets the fog of the map.
+that is on sets the map's fog.
 
 ## Attributes
 

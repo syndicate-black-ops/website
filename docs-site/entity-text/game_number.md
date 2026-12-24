@@ -9,10 +9,10 @@ number the trigger brings, such as the result a [`calc_eval_number`](calc_eval_n
 - **Name** (`targetname`) - Sets the name you put in another entity's number key so it reads this one, and
   triggering the entity by this name changes the number. See [Common keys](common-keys.md#targetname)
 - **Initial value** (`frags`) - Sets the number the entity holds when the map starts
-- **Reset at round start** (`round_reset`) - Sets whether the number goes back to its value of the map start at each
-  new round of Co-op, Battle Royale and Bounty Killer, before the players spawn
+- **Reset at round start** (`round_reset`) - Sets whether the number goes back to the value it had when the map started
+  at each new round of Co-op, Battle Royale and Bounty Killer, before the players spawn
     - No (0) - The number keeps its value from round to round
-    - Yes (1) - The number goes back to its value of the map start
+    - Yes (1) - The number goes back to the value it had when the map started
 
 ## Notes
 

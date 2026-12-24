@@ -30,7 +30,7 @@ A `motion_manager` keeps moving or turning an entity in every frame until you tu
 - **Debug** (1) - With `developer 1` set in the console, the server console shows each change
 - **Obey Trigger Mode** (16) - On starts it, Off stops it and Toggle switches it, while without this flag, On adds the
   movement to each target, Off removes it and Toggle starts it again
-- **Start On** (32) - It is on from the start of the map, and without a name, it is always on
+- **Start On** (32) - It is on when the map starts, and without a name, it is always on
 
 ## Notes
 

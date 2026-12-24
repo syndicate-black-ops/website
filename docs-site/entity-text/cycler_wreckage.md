@@ -15,6 +15,6 @@ stays on its first frame, and triggering the entity does nothing.
 
 ## See also
 
-- [`env_smoker`](env_smoker.md) - makes smoke from the start of the map for a while, then removes itself
+- [`env_smoker`](env_smoker.md) - makes smoke for a while when the map starts, then removes itself
 - [`env_sprite`](env_sprite.md) - shows a sprite that can animate
 

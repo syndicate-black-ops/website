@@ -5,7 +5,7 @@ func_rot_button:
     unlocked_sound_override: "Sets a sound file that plays instead of **Unlocked Sound** when the button is used."
 Global:
   keys:
-    globalname: "Sets a name under which the game keeps the state of the entity in the global state table while the map runs. An entity with a global name that was removed, such as a broken func_breakable, stays removed for the rest of the map. Each map starts with an empty table, so the entity is back the next time the map is played."
+    globalname: "Sets a name under which the game keeps the state of the entity in the global state table while the map runs. An entity with a global name that was removed, such as a broken func_breakable, stays removed until the map ends. Each map starts with an empty table, so the entity is back the next time the map is played."
 MomentaryDoor:
   keys:
     dmg: "No effect in SBO."

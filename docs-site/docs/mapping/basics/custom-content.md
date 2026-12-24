@@ -57,12 +57,12 @@ gfx/mapimages/co_mymap.jpg
 
 ## File names
 
-Write every folder and file name in lower case, and write the paths in your map the same way:
-`sound/mymap/door1.wav`, not `Sound/MyMap/Door1.WAV`. On a Linux server, `Door1.wav` and `door1.wav` are two
-different files, so if a sound or model name's case differs from the path in the map, the server can't find the file
-and players don't download it. Resguy, a tool that writes `.res` files, also reads names with their case and reports
-such a file as missing. The game mode also comes from the start of the map name in lower case, so `CO_mymap.bsp`
-isn't a Co-op map. See [Map names and spawns](map-names-and-spawns.md) for more details.
+Write every folder and file name in lower case, and write the paths in your map the same way: `sound/mymap/door1.wav`,
+not `Sound/MyMap/Door1.WAV`. On a Linux server, `Door1.wav` and `door1.wav` are two different files, so if a sound or
+model name's case differs from the path in the map, the server can't find the file and players don't download it.
+Resguy, a tool that writes `.res` files, also reads names with their case and reports such a file as missing. The game
+mode also comes from the map name's prefix in lower case, so `CO_mymap.bsp` isn't a Co-op map. See
+[Map names and spawns](map-names-and-spawns.md) for more details.
 
 Players only download a file if it follows three rules:
 
@@ -78,7 +78,7 @@ The engine has fixed limits for each map, and a map that goes over a limit doesn
 
 | Resource | Limit |
 |---|---|
-| Models (studio models, sprites and the brush models of the map) | 511 |
+| Models (studio models, sprites and the map's brush models) | 511 |
 | Sounds | 511 |
 | Generic files (the other files the game precaches, such as an `env_static` model) | 511 |
 | All resources together (models, sounds, generic files, decals and events) | 1280 |
@@ -125,7 +125,7 @@ To make your own models, you write a QC file for the model compiler, see
 
 - [Briefing](briefing.md) - the map's description file
 - [Overviews](overviews.md) - the spectator map images
-- [Map picture](map-picture.md) - the picture the menus show of the map
+- [Map picture](map-picture.md) - the picture the menus show for the map
 - [Compiling](../getting-started/compiling.md) - the compile tools and copying textures into the `.bsp`
 - [Materials](../features/materials.md) - the materials file and its sounds
 - [Sequence files](../features/sequences.md) - the map's sequence file

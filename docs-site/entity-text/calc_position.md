@@ -18,8 +18,8 @@ some setups.
   triggers, such as the player who pressed a button. Default `*locus`
     - If you leave this key empty, it works like `*locus`
 - **Position to calculate** (`impulse`) - Picks which point of that entity the position is
-    - Origin (0, default) - The entity's own position. For a brush entity without an origin brush, this is the
-      point 0 0 0 of the map, so pick Center instead
+    - Origin (0, default) - The entity's own position. For a brush entity without an origin brush, this is the map's
+      `0 0 0` point, so pick Center instead
     - Eyes (1) - Where the entity's eyes are, which for a player is where they look from. An entity without eyes
       gives its Origin
     - Top (2) - The middle of the top of the entity's box

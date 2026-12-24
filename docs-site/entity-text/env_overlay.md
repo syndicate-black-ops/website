@@ -12,8 +12,8 @@ Only alive players see overlays, and the HUD, the chat and the menus are drawn o
 - **Name** (`targetname`) - Triggering the entity shows or hides the overlay. See
   [Turning it on and off](#turning-it-on-and-off) and [Common keys](common-keys.md#targetname) for more details
 - **Picture** (`sprite`) - Sets the picture, a sprite, animated or not, or a 24-bit or 32-bit `.tga` file, such as
-  `sprites/hint.spr` or `gfx/hint.tga`. A sprite counts toward the models of the map, and players download a `.tga`
-  with the map. You can't change the picture while the map runs
+  `sprites/hint.spr` or `gfx/hint.tga`. A sprite counts toward the map's models, and players download a `.tga` with the
+  map. You can't change the picture while the map runs
     - If you leave this key empty, the overlay is a plain color, which needs **Full Screen**. Without **Full
       Screen**, it shows nothing, and with `developer 1` set in the console, the console reports an error
 - **X** (`x`) - Sets where the picture is across the screen, from 0 for the left edge up to 1 for the right edge,
@@ -58,8 +58,8 @@ Only alive players see overlays, and the HUD, the chat and the menus are drawn o
   shows nothing
 - **Full Screen** (2) - The picture covers the whole screen, and the entity ignores **X**, **Y** and **Scale**. A
   plain color overlay needs this flag
-- **Start On** (4) - The overlay is on from the start of the map, for every alive player, and each later trigger
-  also shows it to every player, as with **All Players**
+- **Start On** (4) - The overlay is on when the map starts, for every alive player, and each later trigger also shows it
+  to every player, as with **All Players**
 - **Loop** (8) - The overlay fades in, holds, fades out and starts again, until you turn it off. **Hold Time** is
   then the time between the fades
 

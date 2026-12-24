@@ -80,9 +80,9 @@ With a fade time, the model grows or shrinks smoothly, and its box and hitboxes 
 
 ## Notes
 
-- A model with a scale above 1 can reach out of the part of the map it stands in. So that it doesn't vanish while
-  you can still see part of it, every player's game gets it all the time, wherever the player is in the map. Each
-  such model adds a little network traffic for every player, all over the map
+- A model with a scale above 1 can reach out of the area it stands in. So that it doesn't vanish while you can still see
+  part of it, every player's game gets it all the time, wherever the player is in the map. Each such model adds a little
+  network traffic for every player, all over the map
 - The scale works in steps of 1/256, so 0.125, 0.25 and 0.5 are exact, and it goes up to about 255
 
 ## Changes since 1.38

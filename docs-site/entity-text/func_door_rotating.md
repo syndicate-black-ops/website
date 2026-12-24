@@ -11,8 +11,8 @@ touches it or uses it, or when you trigger it, and it closes again after its del
 - **Reverse Dir** (2) - The door turns the other way
 - **One-way** (16) - The door always opens in the same direction. Without this flag, a door that turns around the
   vertical axis opens away from the player who opens it
-- **X Axis** (64) - The door turns around the X axis, the east-west line of the map, instead of the vertical axis
-- **Y Axis** (128) - The door turns around the Y axis, the north-south line of the map, instead of the vertical axis
+- **X Axis** (64) - The door turns around the X axis, which runs east to west, instead of the vertical axis
+- **Y Axis** (128) - The door turns around the Y axis, which runs north to south, instead of the vertical axis
 
 ## Notes
 

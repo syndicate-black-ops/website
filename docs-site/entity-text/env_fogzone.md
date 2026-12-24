@@ -1,8 +1,8 @@
 ---
-description: "An env_fogzone gives a part of the map its own fog, which replaces the fog of the map's env_fog inside the zone."
+description: "An env_fogzone gives an area in your map its own fog, which replaces the fog from the map's env_fog inside the zone."
 ---
-An `env_fogzone` gives a part of the map its own fog. The zone is the box around its brushes, and inside it, the
-zone's fog replaces the fog of the map's [`env_fog`](env_fog.md). Seen from outside, the zone looks like haze, and the
+An `env_fogzone` gives an area in your map its own fog. The zone is the box around its brushes, and inside it, the
+zone's fog replaces the fog from the map's [`env_fog`](env_fog.md). Seen from outside, the zone looks like haze, and the
 deeper the view goes into the zone, the more the map's fog changes into the zone's fog.
 
 ## Attributes

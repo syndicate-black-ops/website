@@ -25,8 +25,7 @@ once for each trigger, or every few seconds while it is on.
   damage, it heals to full health instead
 - **Constant** (2) - A trigger switches it on or off, and it obeys On and Off. While it is on, it hurts every
   **Delay** seconds
-- **Start on** (4) - With **Constant**, it hurts from the start of the map. Without this flag, it waits for a
-  trigger
+- **Start on** (4) - With **Constant**, it hurts as soon as the map starts. Without this flag, it waits for a trigger
 - **Do armor damage** (8) - Each hurt also takes **Armor damage** from a player's armor
 - **Do damage to dead** (16) - It hurts dead bodies too, and a crush, fall, blast, sonic or club hit turns a body into
   gibs

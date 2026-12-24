@@ -20,8 +20,7 @@ brightness and its angle also light the models in the game.
   opposite the sun. The map compiler blends the sky light from **Ambient Color** near the sun into this color on the
   other side. ZHLT doesn't read it
     - If you leave this key empty, it is **Ambient Color**
-- **Only Dynamic** (`_fake`) - Sets whether the map compiler lets the sun light the faces of the map. ZHLT doesn't
-  read it
+- **Only Dynamic** (`_fake`) - Sets whether the map compiler lets the sun light the map's faces. ZHLT doesn't read it
     - No (empty) - The sun lights the faces and the models
     - Yes (1) - The sun only sets the light of the models
 - **Appearance** (`style`) - Picks the pattern the brightness of the sunlight follows, because the map compiler puts

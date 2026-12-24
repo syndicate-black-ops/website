@@ -38,9 +38,9 @@ accept a `style` key but ignore it, as they do in Half-Life, so a rewritten valu
 
 ## Four light styles on a face
 
-Each face of a compiled map can hold the light of up to four light styles, which is a limit of the map format. When
-more than four styles light the same face, the compiler keeps four of them and leaves the rest out, so a light whose
-style was left out doesn't light that face at all, and switching it on or off changes nothing there:
+Each face of a compiled map can hold the light of up to four light styles, which is a limit in the map format. When more
+than four styles light the same face, the compiler keeps four of them and leaves the rest out, so a light whose style
+was left out doesn't light that face at all, and switching it on or off changes nothing there:
 
 | Compiler | Which styles a face keeps |
 |---|---|

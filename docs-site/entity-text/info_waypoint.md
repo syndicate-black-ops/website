@@ -51,7 +51,7 @@ pointing toward it.
 - **Only the activator sees it** (1) - Only the player who triggers the marker sees it, for example as a hint for one
   player. The marker is off until a player triggers it, and when another player triggers it while it is on, it moves
   to that player
-- **Start on** (2) - The marker is on from the start of the map. Without this flag, it is off until you trigger it
+- **Start on** (2) - The marker is on when the map starts. Without this flag, it is off until you trigger it
 - **Show distance** (4) - Shows the distance from the player to the marker in meters under the label
 - **No edge arrow** (8) - The marker shows only while its spot is in view, and it doesn't move to the edge of the
   screen with an arrow when the spot is off the screen

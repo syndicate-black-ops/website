@@ -74,7 +74,7 @@ The letters and effects come from four kinds of file:
 | `sound/materials.txt` | Half-Life's textures and their letters | Every map |
 | `materials/textures.txt` | The letters of the SBO textures, which are the textures in the anzymut, roux and co_escape WADs, and of every texture in the Half-Life WADs (halflife, xeno and liquids) | Every map |
 | `materials/types.txt` | The sounds and impact effects of each letter | Every map |
-| The materials file of the map | The textures, letters and effects of the map | That map |
+| The map's materials file | The map's own textures, letters and effects | That map |
 
 Every Half-Life texture has a material. A texture that Half-Life's own list names keeps its letter, unless an SBO
 letter fits it better, such as gravel, grass, mud or a tent. Most of the others take the material that Sven Co-op or
@@ -82,7 +82,7 @@ Half-Life: Source gives the same texture, such as metal, glass, wood or paper. T
 texture.
 Stone, brick and plaster stay concrete.
 
-The materials file of the map is the file that the [`worldspawn`](../entities/worldspawn.md) key **Materials file**
+The map's materials file is the one that the [`worldspawn`](../entities/worldspawn.md) key **Materials file**
 (`materials_file`) names. If that key is empty, it is `materials/maps/<map>.txt`, if that file exists.
 
 ## Lookup order
@@ -91,20 +91,20 @@ A texture gets its letter from the last of these files that lists it:
 
 1. `sound/materials.txt`
 2. `materials/textures.txt`
-3. The materials file of the map
+3. The map's materials file
 
-In the file of the map, its own lines win over the files that it includes. Inside one file, the first line for a
-texture wins. The sounds and effects of a letter start with the built-in Half-Life values. Then
-`materials/types.txt` changes them, and then the file of the map changes them. A block changes only the keys that it
-names, and every other key keeps its value.
+In the map's file, its own lines win over the files that it includes. Inside one file, the first line for a texture
+wins. The sounds and effects of a letter start with the built-in Half-Life values. Then `materials/types.txt` changes
+them, and then the map's file changes them. A block changes only the keys that it names, and every other key keeps its
+value.
 
 The game compares the full texture name first. If no line has the full name, a line that matches the first 12
 characters counts. The prefixes `-0`, `+0`, `{`, `!` and `~` aren't part of the name.
 
 ## Texture lines
 
-A texture line gives a letter to one texture: the letter, a space and then the texture name. This map file makes
-four textures of the map metal, grass, carpet and concrete:
+A texture line gives a letter to one texture: the letter, a space and then the texture name. This map file makes four of
+the map's textures metal, grass, carpet and concrete:
 
 ```text
 // materials/maps/co_mymap.txt
@@ -114,9 +114,9 @@ E MYCARPET_RED
 C 666PARQUET
 ```
 
-You can write the letter in upper or lower case. Write the name without its `{`, `!`, `+0` or `~` prefix. `//`
-starts a comment, `/* */` comments include whole lines, and the game skips a line that doesn't start with a letter.
-The file of the map can also have these lines:
+You can write the letter in upper or lower case. Write the name without its `{`, `!`, `+0` or `~` prefix. `//` starts a
+comment, `/* */` comments include whole lines, and the game skips a line that doesn't start with a letter. The map's
+file can also have these lines:
 
 | Line | What it does |
 |---|---|
@@ -228,9 +228,9 @@ toward the fade distance.
 
 When the map starts, the server adds these files to the download list:
 
-- The materials file of the map, and the files that it reads with `#include` and `#types`
-- The step and hit sounds of the letters that the textures of the map use
-- The debris sprites and ricochet sounds that the files of the map name for its textures
+- The map's materials file, and the files that it reads with `#include` and `#types`
+- The step and hit sounds of the letters that the map's textures use
+- The debris sprites and ricochet sounds that the map's files name for its textures
 - A custom grass sprite
 
 The files for every map come with the game, so the server doesn't send them.

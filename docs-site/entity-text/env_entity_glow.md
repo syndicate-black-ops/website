@@ -33,7 +33,7 @@ later too, and it can show through walls and floors to mark an objective on anot
     - Outline (0) - A sharp line along the edge of the shape
     - Halo (1) - A soft glow that fades out around the shape
 - **Start Disabled** (`StartDisabled`) - Sets whether the glow is off until you trigger it
-    - No (0) - The glow is on from the start of the map
+    - No (0) - The glow is on when the map starts
     - Yes (1) - The glow is off until you trigger it
 - **Duration (seconds)** (`duration`) - Sets how many seconds the glow stays on each time it turns on, and 0 keeps it
   on until you turn it off

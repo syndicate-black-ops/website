@@ -4,8 +4,8 @@ compiler makes from all the world brushes (every brush that isn't part of a brus
 ## Attributes
 
 - **Map Description / Title** (`message`) - The game ignores this key
-- **environment map** (`skyname`) - Names the sky of the map from the skies in `gfx/env/`, such as `desert`, `dusk`,
-  `night` or `space`
+- **environment map** (`skyname`) - Names the map's sky from the skies in `gfx/env/`, such as `desert`, `dusk`, `night`
+  or `space`
     - If you leave this key empty, the map shows Half-Life's default sky, `desert`
 - **CD track to play** (`sounds`) - Sets the number of a Half-Life soundtrack track. The engine plays it in a loop for
   each player who joins the map

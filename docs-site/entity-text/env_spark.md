@@ -24,8 +24,8 @@ An `env_spark` makes sparks with a crackling sound, either at random times or wh
 
 - **Cyclic** (16) - Each trigger makes one spark. A trigger during the wait of **Max Delay** makes one more spark
   when the wait ends
-- **Toggle** (32) - Triggering the entity switches the sparks on and off. Without this flag, the entity makes sparks
-  from the start of the map, and triggering it does nothing
+- **Toggle** (32) - Triggering the entity switches the sparks on and off. Without this flag, the entity makes sparks as
+  soon as the map starts, and triggering it does nothing
 - **Start ON** (64) - With **Toggle**, the sparks are on when the map starts
 
 ## See also

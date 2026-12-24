@@ -56,7 +56,7 @@ Each step is a separate program that works on the output of the step before it:
 |---|---|---|
 | CSG | `sdHLCSG` | Builds the world's faces from your brushes and writes the list of entities |
 | BSP | `sdHLBSP` | Builds the BSP tree, which is how the engine stores the map, and finds leaks |
-| VIS | `sdHLVIS` | Works out which parts of the map can see which other parts |
+| VIS | `sdHLVIS` | Works out which areas in the map can see each other |
 | RAD | `sdHLRAD` | Works out the lighting |
 
 To compile a map named `co_mymap` from the command line, type these commands:
@@ -89,7 +89,7 @@ See [Custom content](../basics/custom-content.md) for more details.
 ## The compiled map
 
 The compiled map is `syndicate/maps/<map>.bsp`, and the files that belong to it, such as the
-[briefing](../basics/briefing.md) `maps/<map>.txt`, use the same name. The start of the map name sets the game mode.
+[briefing](../basics/briefing.md) `maps/<map>.txt`, use the same name. The prefix in the map's name sets the game mode.
 See [Map names and spawns](../basics/map-names-and-spawns.md) for more details.
 
 ## See also

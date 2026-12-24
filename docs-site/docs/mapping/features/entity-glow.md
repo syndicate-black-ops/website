@@ -18,10 +18,10 @@ put the name of what should glow in its **Target Entity**, and every player sees
 
 *An objective's halo, seen through the walls and the floor between*
 
-Give the objective a name, such as `objective`, and put that name in the **Target Entity** of an
-`env_entity_glow` with **Glow Visibility Mode** set to Always (0) and **Glow Style** set to Halo (1). With **Start
-Disabled** set to Yes (1), the glow stays off until you trigger it. A glow set to Always or Only when occluded shows
-through walls and floors, so players see it from another floor or from the other side of the map.
+Give the objective a name, such as `objective`, and put that name in the **Target Entity** of an `env_entity_glow` with
+**Glow Visibility Mode** set to Always (0) and **Glow Style** set to Halo (1). With **Start Disabled** set to Yes (1),
+the glow stays off until you trigger it. A glow set to Always or Only when occluded shows through walls and floors, so
+players see it from another floor or from across the map.
 
 ## A glow for one player
 

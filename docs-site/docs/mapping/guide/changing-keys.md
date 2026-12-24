@@ -47,7 +47,7 @@ Its flags are:
 
 - **Constant** (8) - Each trigger copies once. After an On, or a Toggle that turns it on, it also copies again
   every **Copy interval** seconds, until it gets an Off, or a Toggle that turns it off
-- **Start on** (16) - Together with **Constant**, constant mode runs from the start of the map
+- **Start on** (16) - Together with **Constant**, constant mode runs as soon as the map starts
 - **Multiple destinations** (128) - Every entity with the destination name gets the value, and not only the first
 
 ## Operations
