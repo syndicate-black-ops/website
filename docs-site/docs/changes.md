@@ -26,6 +26,7 @@ Every fixed bug was found in the 1.38 game code, and every new or changed featur
 - Large brush entities are no longer drawn while they are out of sight, improving frame rate on big maps. Previously,
   the game drew one as soon as any part of the map around it was in view
 - Fixed monsters being unkillable under certain conditions. This was a bug in SBO 1.38
+- Fixed a scoped weapon staying zoomed in when a `trigger_camera` takes over the view
 - Fixed VERY BAD SHOT almost never happening. PERFECT SHOT, CRITICAL SHOT, FAIL SHOT and VERY BAD SHOT now each come one
   hit in 100. This was a bug in SBO 1.38
 - Fixed the Cyber Minotaur shooting from a point far away from its gun, often behind it or inside a wall. The game
@@ -487,6 +488,8 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
     teleports)
   - `trigger_gravity` can be switched on and off by name, has a Master, and has Start Off and Reset on leave options
   - `trigger_camera` has new All Players and Hide HUD and crosshair flags
+  - `trigger_camera` has a new Movement continuation key, which sets where the camera starts when it is triggered again:
+    where it is, back at its first position, or on to the next `path_corner`
   - Spawn points can be grouped into spawn sets by giving them a name, and the new Spawn set key of `multispawn`
     switches to any set, in any order
 - **Monsters and monster makers**
@@ -507,6 +510,9 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
   - `monster_apache` has a new Fire Rockets flag. In SBO 1.38 the Apache never fired rockets
   - `monster_apache` has a new No Wreckage flag (1024). Flag 8, which the editor called No Wreckage, is renamed Explode
     sooner, because that is what it always did
+  - `monster_grunt_repel` and `monster_grunt_hunter_repel` have a new Repeatable flag, which sends a Fed every time they
+    are triggered, and a new Spawn position key, which sets where the rope comes down
+  - Monsters under a rappelling Fed now move out of the way
 - **Players and items**
   - [`item_pickup`](mapping/entities/item_pickup.md), [`player_inventory`](mapping/entities/player_inventory.md) and
     [`player_hasinventory`](mapping/entities/player_hasinventory.md): items players pick up and carry, such as keys and
@@ -554,6 +560,7 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
     and 150 up. This was a bug in SBO 1.38
   - Fixed a `trigger_camera` started by a monster or a timer taking over the view of the player in the first server
     slot, even a spectator. When no player started the camera, the game gave the view to that slot
+  - Fixed a `trigger_camera` drifting on after it ends on its path
   - Fixed a `trigger_teleport` without a Target sending players to a random spot. An empty Target matched any entity
     without a name
   - Fixed `trigger_once` and `trigger_multiple` never playing their Sound to play. The game never loaded the sound. This
@@ -586,6 +593,7 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
   - Fixed fans and other spinning objects always playing their sound at full volume, ignoring whatever volume the mapper
     set. The game read the volume key under a differently written name, so it never found it
   - Fixed a moving `func_guntarget` not stopping when triggered. It restarted from its next stop instead
+  - Fixed players not being able to climb a `func_ladder` that was moved or has an origin brush
   - Fixed the New Train rot. Speed key of `path_corner` being ignored. The game never read the key
   - Fixed a `func_trackautochange` crashing the server when a trigger without an activator used it. The game used the
     activator without checking that there was one

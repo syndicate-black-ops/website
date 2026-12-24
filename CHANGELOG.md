@@ -32,6 +32,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed other players sinking into the floor or floating on moving lifts and trains
 - Fixed player view shaking when spectating a player on a moving lift in first person
 - Fixed lifts and trains no longer moving smoothly after some time on a server, until the game was restarted
+- Fixed developer icons on the scoreboard showing on top of the open objectives list
+- Fixed a scoped weapon staying zoomed in when a `trigger_camera` takes over the view
 
 ### For mappers
 
@@ -39,6 +41,9 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Added `func_playerclip`, same thing as `func_monsterclip` but only blocks players
 - Added the key Ignore Friendly Damage to Cops
 - `trigger_objective` has a new Stay hidden until triggered flag, which keeps a step of a group off the list until it is triggered
+- `trigger_camera` has a new Movement continuation key, which sets where the camera starts when it is triggered again: where it is, back at its first position, or on to the next `path_corner`
+- `monster_grunt_repel` and `monster_grunt_hunter_repel` have a new Repeatable flag, which sends a Fed every time they are triggered, and a new Spawn position key, which sets where the rope comes down
+- Monsters under a rappelling Fed now move out of the way
 - `env_static` and `env_model` have a new Draw only in zones key, which shows the model only to players inside the `func_prop_zone` areas you name. This improves the frame rate, and models no longer show through adjacent sky areas
 - `env_sky` has a new Sky of these zones key, which gives each `func_prop_zone` area its own 3D sky. Players see the 3D sky of the area they are in, no trigger needed
 - `env_sky` has a new Activator only flag, which changes the 3D sky only for the player who triggered it, until they trigger another Activator only `env_sky` or respawn
@@ -58,7 +63,10 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed keys left out of an entity losing their default values after a map reload, such as `info_waypoint` markers turning black
 - Fixed `max_round` using the last map's round limit instead of 5 when no Maximum rounds value is set. This was a bug in SBO 1.38
 - Fixed the Object Hint Template mark on turning brush entities, such as an open `func_door_rotating`, showing at the hinge instead of on the door
+- Fixed Object Hints having the wrong size for weapons lying on the floor
 - Fixed players not being able to open a `func_door` or `func_door_rotating` that has the Use Only flag and Obey Trigger Mode set. Pressing use now opens or closes it
+- Fixed players not being able to climb a `func_ladder` that was moved or has an origin brush
+- Fixed a `trigger_camera` drifting on after it ends on its path
 - `func_tank`, `func_tanklaser`, `func_tankmortar` and `func_tankrocket` with a Behavior/Classification set now look for enemies up to 2048 units away when Maximum target range is 0, instead of 512
 - `func_tank`, `func_tanklaser`, `func_tankmortar` and `func_tankrocket` with a Behavior/Classification set now prefer an enemy they can see over one behind a wall
 

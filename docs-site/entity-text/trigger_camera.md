@@ -101,8 +101,12 @@ With **Hide HUD and crosshair** (131072), the camera shows the scene without the
   **Don't fire look target**, **Don't slow down if not Freeze Player**, **Don't skip the first path corner**,
   **Instant Initial Turn** and **Instant Follow Turn**
 - `trigger_camera` has new All Players and Hide HUD and crosshair flags
+- `trigger_camera` has a new Movement continuation key, which sets where the camera starts when it is triggered again:
+  where it is, back at its first position, or on to the next `path_corner`
 - Fixed a dead player or a spectator who turned a camera on keeping its view after the camera ended. Only living
   players get the camera's view now. This was a bug in SBO 1.38
 - Fixed the camera turning faster or slower with the server's frame rate
 - Fixed a `trigger_camera` started by a monster or a timer taking over the view of the player in the first server
   slot, even a spectator. When no player started the camera, the game gave the view to that slot
+- Fixed a `trigger_camera` drifting on after it ends on its path
+- Fixed a scoped weapon staying zoomed in when a `trigger_camera` takes over the view

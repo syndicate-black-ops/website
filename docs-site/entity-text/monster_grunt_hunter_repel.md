@@ -33,5 +33,8 @@ fight as a [`monster_grunt_hunter`](monster_grunt_hunter.md). It works once, unl
 
 ## Changes since 1.38
 
+- `monster_grunt_repel` and `monster_grunt_hunter_repel` have a new Repeatable flag, which sends a Fed every time they
+  are triggered, and a new Spawn position key, which sets where the rope comes down
+- Monsters under a rappelling Fed now move out of the way
 - Fixed a triggered `monster_grunt_hunter_repel` crashing the server. It tried to create a monster type that does not
   exist in SBO. This was a bug in SBO 1.38

@@ -10,3 +10,7 @@ and isn't solid.
 
 - [`func_wall`](func_wall.md) - a brush that is solid
 - [func_ladder on TWHL](https://twhl.info/wiki/page/func_ladder) - the Half-Life entity
+
+## Changes since 1.38
+
+- Fixed players not being able to climb a `func_ladder` that was moved or has an origin brush

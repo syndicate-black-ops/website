@@ -89,6 +89,7 @@ Some keys that take an entity name also accept a special name, which stands for 
 - Object hints, custom keys and the special names are new
 - Fixed the Object Hint Template mark on turning brush entities, such as an open `func_door_rotating`, showing at the
   hinge instead of on the door
+- Fixed Object Hints having the wrong size for weapons lying on the floor
 
 ## See also
 

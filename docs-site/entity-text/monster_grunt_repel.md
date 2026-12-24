@@ -32,3 +32,8 @@ A `monster_grunt_repel` sends a Fed down a rope when you trigger it, and the Fed
 - [`monster_grunt_hunter_repel`](monster_grunt_hunter_repel.md) - the same for a Fed Hunter
 - [monster_grunt_repel on TWHL](https://twhl.info/wiki/page/monster_grunt_repel) - the Half-Life entity
 
+## Changes since 1.38
+
+- `monster_grunt_repel` and `monster_grunt_hunter_repel` have a new Repeatable flag, which sends a Fed every time they
+  are triggered, and a new Spawn position key, which sets where the rope comes down
+- Monsters under a rappelling Fed now move out of the way
