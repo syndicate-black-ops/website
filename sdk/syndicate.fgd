@@ -5360,6 +5360,11 @@
 		69 : "pepsipush"
 		70 : "buttonpush"
 	]
+	Ff(choices) : "Ignore Friendly Damage" : 0 =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 ]
 
 @PointClass base(RenderFields, Angles, Skin, ModelScale, Colormap, EntityEffects) size(-16 -16 0, 16 16 72) studio("models/barney.mdl") = monster_barney_dead : "Dead Cop"
@@ -6194,7 +6199,7 @@
 		8 : "Saan Auto-Shotgun"
 		10 : "Saan Auto-Shotgun + HG"
 	]
-	Ff(choices) : "Children's Ignore Friendly Damage" : 0 : "With Yes, every Fed, Assassin and turret child ignores damage from its allies. If left empty, it works like No." =
+	Ff(choices) : "Children's Ignore Friendly Damage" : 0 : "With Yes, every Fed, Cop, Assassin and turret child ignores damage from its allies. If left empty, it works like No." =
 	[
 		0 : "No"
 		1 : "Yes"

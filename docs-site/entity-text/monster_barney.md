@@ -6,6 +6,9 @@ The Cop is a guard with a pistol who fights on the side of the Feds, so Cops are
     - Random (-1) - Each Cop picks one of the two at random
 - **Preview Sequence** (`sequence`) - Only sets the animation of the model preview in the editor, because in the game
   the Cop's AI picks its animations
+- **Ignore Friendly Damage** (`Ff`) - Sets whether damage from monsters on its side hurts it
+    - No (0, default) - All damage hurts it
+    - Yes (1) - Damage from monsters on its side doesn't hurt it
 
 ## In combat
 
@@ -29,5 +32,6 @@ the damage they deal to it. See [Co-op](../../game-modes/coop.md#xp) for more de
 
 ## Changes since 1.38
 
+- You can use the new key **Ignore Friendly Damage**
 - Fixed every Cop following a player who pressed the use key on it, even though Cops fight on the side of the Feds. A
   Cop now only follows if it is a player ally with the **Followage policy** Regular

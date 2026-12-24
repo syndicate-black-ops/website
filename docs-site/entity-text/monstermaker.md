@@ -10,8 +10,8 @@ its **Number of Monsters**. It can pass names, paths, weapons, flags and any oth
 - **Children's weapons** (`weapons`) - Gives every Fed the maker makes these weapons, and for a Fed with heavy weapons,
   1 gives the chaingun and 8 the sniper rifle
     - The monster's own (0, default) - Each Fed keeps its own weapons
-- **Children's Ignore Friendly Damage** (`Ff`) - Sets whether every Fed, Assassin and turret the maker makes ignores
-  damage from its allies
+- **Children's Ignore Friendly Damage** (`Ff`) - Sets whether every Fed, Cop, Assassin and turret the maker makes
+  ignores damage from its allies
     - If you leave this key empty, it is No
 - **Children's Target (path)** (`childtarget`) - Names the [`path_corner`](path_corner.md) or
   [`path_track`](path_track.md) that every monster the maker makes walks or flies along
