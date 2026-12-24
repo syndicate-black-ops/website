@@ -1,163 +1,159 @@
 ---
-description: "A prop zone is a box in your map that decides which props and which 3D sky a player sees, so each area of a big map can show only its own props under its own sky."
+description: "Prop zones split a big map into areas, so players only see the props and the 3D sky for the area they are in."
 ---
 
 # Prop zones
 
-A prop zone is a box in your map that decides which props and which 3D sky a player sees, so each area of a big map can
-show only its own props under its own sky. You make a zone from a brush, as a
-[`func_prop_zone`](../mapping/entities/func_prop_zone.md), and give it a name. Three other entities can then use this
-name:
+Prop zones split a big map into areas, so players only see the props and the 3D sky for the area they are in. This
+improves the frame rate, since the game skips the props in every other area, and keeps models from showing through
+adjacent sky areas. The game draws a model even when it is behind `sky` or `env_sky` faces, so without zones, a tall rock
+in one area can show up in the sky above the next one.
 
-- An [`env_static`](../mapping/entities/env_static.md) or an [`env_model`](../mapping/entities/env_model.md) with the
-  name in **Draw only in zones** shows only to players inside the zone
-- An [`env_sky`](../mapping/entities/env_sky.md) with the name in **Sky of these zones** is the 3D sky of the players
-  inside the zone
+To make a zone, cover an area with a brush, turn it into a
+[`func_prop_zone`](../mapping/entities/func_prop_zone.md) and give it a name. Put that name in **Draw only in zones** on
+an [`env_static`](../mapping/entities/env_static.md) or [`env_model`](../mapping/entities/env_model.md), and the model
+only shows to players inside the zone. Put it in **Sky of these zones** on an
+[`env_sky`](../mapping/entities/env_sky.md), and players inside the zone see that 3D sky.
 
-Zones save frame rate, because each player's game draws only the props of the area the player is in. They also keep the
-models of one area out of the sky of another one. The game draws a model even when it stands behind `sky` or `env_sky`
-faces, so without zones, a tall rock can show through the sky of the area next to it.
+This works separately for each player, so two players in different zones see different props and different skies at the
+same time. Zones aren't solid, players can't see them, and they don't need a trigger.
 
-The game picks the zone for each player, so two players in different zones see different props and different skies at the
-same time. A zone isn't solid, players never see it, and nothing has to be triggered.
-
-The first section explains what players see inside and outside of the zones, followed by five small setups you can build.
-The example map <SdkFile path="sdk/examples/maps/co_example_propzones/" /> has setups 1, 2 and 4.
+The first section covers what players see inside and outside a zone, followed by five small setups you can build. Setups
+1, 2 and 4 are also in the example map <SdkFile path="sdk/examples/maps/co_example_propzones/" />.
 
 ## What players see
 
-A player is inside a zone while the point they see from is inside it. This point is normally the player's own eyes.
-While they look through a [`trigger_camera`](../mapping/entities/trigger_camera.md), it is the camera, and for a
-spectator, it is the view of the player they watch, or their own free camera. The place of the prop doesn't matter, so a
-prop can stand outside of its own zone.
+A player is in a zone while their eyes are inside its box. If they are looking through a
+[`trigger_camera`](../mapping/entities/trigger_camera.md), the camera counts instead of their eyes. Spectators go by the
+player they are watching, or by their own camera while they fly around freely. It doesn't matter where the prop stands,
+so a prop can be outside its own zone.
 
 | Where the player is | Props with **Draw only in zones** | 3D sky |
 |---|---|---|
-| In a zone | The props that name this zone | The sky that names this zone. If no `env_sky` names it, the 3D sky of the map |
-| Where two zones overlap | The props of both zones | The sky of either zone. If both have one, the `env_sky` that comes first in the entity list of the map |
-| Outside of every zone, after leaving one | The props of the zone they were last in | The sky they had in that zone |
-| Outside of every zone, before entering one | Every prop | The 3D sky of the map |
+| In a zone | Props set to that zone | The `env_sky` set to that zone, or the map's 3D sky if there isn't one |
+| In two overlapping zones | Props set to either zone | The `env_sky` set to either zone. If both zones have one, the game uses the one that comes first in the map's entity list |
+| Outside every zone, after leaving one | Props from the last zone they were in | The same sky they had in that zone |
+| Outside every zone, before entering one | Every prop | The map's 3D sky |
 
-Props without **Draw only in zones** show in every place.
+Props without **Draw only in zones** show everywhere.
 
-At the border between two zones, the props and the sky change at once, without a fade. A player in the first zone doesn't
-see the props of the second zone, even when they look straight at them.
+When a player walks from one zone into another, the props and the sky switch instantly, without a fade. Until then, they
+can't see the next zone's props, even when looking straight at them.
 
-A player who leaves a zone without entering another one keeps seeing its props and its sky, however far they go, until
-they enter the next zone. So nothing changes in a gap between two zones. A player who spawns again outside of every zone
-sees the 3D sky of the map.
+A player who leaves a zone without entering another one keeps its props and its sky, regardless of how far they go, so
+nothing changes while they cross a gap between two zones. If they respawn outside every zone, they see the map's 3D sky.
 
-## Setup 1: props that show only in one area
+## Setup 1: props that only show in one area
 
-The plants and crates of a canyon show only to players in that canyon.
+The plants and crates in a canyon only show to players inside that canyon.
 
-1. Make a brush that covers the whole canyon, from the floor up to the sky. It can have any texture, such
-   as `AAATRIGGER`, because the game never draws it
+1. Make a brush that covers the whole canyon, from the floor up to the sky. You can use any texture, such as
+   `AAATRIGGER`, because the game never draws it
 2. Turn the brush into a `func_prop_zone` and set **Name** to `canyon`
-3. Set **Draw only in zones** to `canyon` on every `env_static` and `env_model` of the canyon
+3. Set **Draw only in zones** to `canyon` on every `env_static` and `env_model` in the canyon
 4. Make a second `func_prop_zone` that covers the area next to the canyon, and set **Name** to `glacier`
 
-Players in the canyon see its props. When they walk into the glacier, the props of the canyon disappear, because the
-players are now in another zone. Without the zone `glacier`, they would keep seeing the props of the canyon.
+Players in the canyon see its props, and when they walk onto the glacier, the canyon's props disappear. Without the
+`glacier` zone, they would keep seeing the canyon's props after leaving it.
 
-The height of a zone counts too. The eyes of a jumping player reach about 110 units above the floor, so a zone that ends
-lower than that has a gap above it.
+The height of a zone matters too. A jumping player's eyes reach about 110 units above the floor, so players can jump out
+of a zone that is lower than that.
 
-## Setup 2: a place where players see two areas
+## Setup 2: seeing two areas at once
 
-From a cave passage between the canyon and the glacier, players see the props of both.
+Players in the cave passage between the canyon and the glacier see the props from both.
 
-1. Make the zones `canyon` and `glacier` as in setup 1
-2. Make both brushes bigger, so that they overlap in the passage
+1. Make the `canyon` and `glacier` zones as in setup 1
+2. Make both brushes bigger, so they overlap inside the passage
 
-![A top view of the example map: the box of the zone canyon on the left and the box of the zone glacier on the right, both reaching through the passage between them, where they overlap](../assets/img/editor/prop-zones-overlap.webp)
+![A top view of the example map: the canyon zone on the left and the glacier zone on the right, both reaching into the passage between them, where they overlap](../assets/img/editor/prop-zones-overlap.webp)
 
 *The two zones from above in the editor, overlapping in the passage*
 
-A player in the passage is in both zones, so they see the props of both. Once they have walked through the passage, they
-are only in `glacier`, and the props of the canyon disappear.
+A player in the passage is in both zones, so they see the props from both. When they come out on the glacier side, they
+are only in `glacier`, and the canyon's props disappear.
 
 ![Three views into the same passage: from the canyon only the crates show, inside the passage the crates and the ice needles show, and from the glacier only the ice needles show](../assets/img/examples/prop-zones-passage.webp)
 
 *The crates belong to the canyon, the ice needles to the glacier*
 
-A single prop can also belong to several zones. Set **Draw only in zones** to `canyon glacier` on a prop, with a space
-between the names, and it shows to the players in either zone.
+You can also put a single prop in several zones. Set its **Draw only in zones** to `canyon glacier`, with a space between
+the names, and players in either zone see it.
 
 ## Setup 3: an area that isn't a box
 
-A zone is always one box around all the brushes of the entity, so an L-shaped canyon needs two zones.
+A zone is always a single box around all of the entity's brushes, so an L-shaped canyon needs two zones.
 
 1. Make a `func_prop_zone` that covers the first part of the canyon, and set **Name** to `canyon`
 2. Make another `func_prop_zone` that covers the second part, and set its **Name** to `canyon` too
 
-Zones with the same name make one area, so the props with `canyon` in **Draw only in zones** show in both parts. If you
-turn both brushes into one entity instead, you get one big box that also covers the corner between them.
+Zones with the same name count as one area, so the canyon's props show in both parts. If you turn both brushes into a
+single entity instead, you get one big box that also covers the corner between them.
 
 ## Setup 4: a 3D sky for each area
 
-The canyon has red mountains around it, the glacier has ice peaks, and the rest of the map has a third sky.
+The canyon has red mountains around it, the glacier has ice peaks, and everywhere else has a third sky.
 
 1. Build three sky rooms, each with its own `env_sky`. See [3D sky](../mapping/features/sky.md) for how to build one
-2. Set **Sky of these zones** to `canyon` on the `env_sky` of the first room
-3. Set **Sky of these zones** to `glacier` on the `env_sky` of the second room
-4. Leave **Sky of these zones** empty on the `env_sky` of the third room, which makes it the 3D sky of the map
-5. Make the zones `canyon` and `glacier` as in setup 1
-6. Cover all other places of the map with zones named `rest`
+2. Set **Sky of these zones** to `canyon` on the first room's `env_sky`
+3. Set **Sky of these zones** to `glacier` on the second room's `env_sky`
+4. Leave **Sky of these zones** empty on the third room's `env_sky`, which makes it the map's 3D sky
+5. Make the `canyon` and `glacier` zones as in setup 1
+6. Cover every other place in the map with zones named `rest`
 
 ![Two sky rooms in a front view: one with red mountains, one with ice peaks, each with its env_sky near the floor in the middle](../assets/img/editor/area-sky-rooms.webp)
 
-*The sky rooms of the canyon and of the glacier in the editor*
+*The canyon's and the glacier's sky rooms in the editor*
 
 ![A player in the canyon sees red mountains under a cloudy sky, and a player on the glacier sees ice peaks under a clear sky](../assets/img/examples/area-skies.webp)
 
 *The canyon and the glacier, each under its own sky*
 
-Players see the sky of the area they are in, however they get there: they can walk, teleport or spawn into it. No
-`env_sky` names the zone `rest`, so players in it see the 3D sky of the map. Without the zones named `rest`, players who
-leave the canyon would keep its sky.
+Players see the sky for the area they are in, whether they walk, teleport, or spawn into it. No `env_sky` is set to
+`rest`, so players there see the map's 3D sky. Without the `rest` zones, players would keep the canyon's sky after
+leaving it.
 
-The models inside a sky room don't need zones. An `env_static` with the **In the 3D sky** flag shows only in the sky of
-its own room.
+Models inside a sky room don't need zones. An `env_static` with the **In the 3D sky** flag only shows in its own room's
+sky.
 
-If you trigger an `env_sky` with **Sky of these zones**, it turns on or off for its zones. While it is off, players there
-see the 3D sky of the map.
+If you trigger an `env_sky` that has **Sky of these zones** set, it turns on or off for its zones. While it is off,
+players in those zones see the map's 3D sky.
 
 ## Setup 5: a 3D sky for one player
 
-A player who walks through a portal sees another sky, and nothing changes for the other players. This needs no zone.
+A player who walks through a portal sees a different sky, and nothing changes for anyone else. You don't need a zone for
+this.
 
 1. Build a sky room with an `env_sky`, and set its **Name** to `portal_sky`
 2. Set the flag **Activator only** on this `env_sky`
-3. Make a [`trigger_multiple`](../mapping/entities/trigger_multiple.md) in the portal, with **Target** set to
+3. Make a [`trigger_multiple`](../mapping/entities/trigger_multiple.md) in the portal, and set its **Target** to
    `portal_sky`
 
-The player who touches the trigger gets this sky. They keep it until they trigger another `env_sky` with the **Activator
-only** flag or spawn again. If this player walks into a zone that has a sky of its own, they see the sky of the zone while
-they are in it.
+The player who touches the trigger sees this sky until they trigger another `env_sky` with the **Activator only** flag or
+respawn. If they walk into a zone that has its own sky, they see that sky while they are inside the zone.
 
 ## Limits
 
-| What | Limit | What happens with more |
+| What | Limit | What happens above it |
 |---|---|---|
-| `func_prop_zone` entities in a map | 256 | The game leaves out the others. Props with their names show everywhere, and an `env_sky` doesn't show in them |
-| `func_prop_zone` entities that one prop uses | 64 | The prop shows everywhere |
-| `env_sky` entities with **Sky of these zones** | 32 | The others never show |
+| `func_prop_zone` entities in a map | 256 | The game ignores the rest. Props set to those zones show everywhere, and an `env_sky` set to them doesn't show there |
+| `func_prop_zone` entities on a single prop | 64 | The prop shows everywhere |
+| `env_sky` entities with **Sky of these zones** | 32 | The rest never show |
 
-Several `func_prop_zone` with the same name count one by one. The server console says when a map goes over one of the
-first two limits.
+Zones that share a name still count separately. The server console tells you when a map goes over one of the first two
+limits.
 
-A zone is fixed when the map starts, so you can't trigger it, move it or rename it while the map runs.
+Zones are fixed once the map starts, so you can't trigger, move, or rename them while the map is running.
 
-## Finding out why a prop shows in the wrong place
+## Props showing in the wrong place
 
-With `developer 1` set in the console, the console shows these messages when the map starts:
+With `developer 1` set in the console, the game reports these mistakes when the map starts:
 
 | Message | What it means |
 |---|---|
-| `env_static at (...): no func_prop_zone named "..."` | **Draw only in zones** has a name that no zone has |
-| `env_static at (...): none of its zones "..." exists, shown everywhere` | The prop has no zone at all, so every player sees it |
-| `env_sky "...": none of its zones "..." exists, never shown` | No zone has a name from **Sky of these zones**, so no player sees this sky |
+| `env_static at (...): no func_prop_zone named "..."` | **Draw only in zones** has a name that no zone uses |
+| `env_static at (...): none of its zones "..." exists, shown everywhere` | None of the prop's zones exist, so every player sees it |
+| `env_sky "...": none of its zones "..." exists, never shown` | None of the zones in **Sky of these zones** exist, so no player sees this sky |
 | `func_prop_zone at (...) without a name: not used` | The zone has no **Name**, so it does nothing |
 
 An `env_model` prints the same messages as an `env_static`.
@@ -165,6 +161,6 @@ An `env_model` prints the same messages as an `env_static`.
 ## Further reading
 
 - [`func_prop_zone`](../mapping/entities/func_prop_zone.md) - the entity page
-- [Props, models and fades](../mapping/features/props-and-fades.md) - the keys of `env_static` and `env_model`
+- [Props, models and fades](../mapping/features/props-and-fades.md) - the keys for `env_static` and `env_model`
 - [3D sky](../mapping/features/sky.md) - how to build a sky room
 - [Testing a map](../mapping/getting-started/testing.md) - the console and the debug views
