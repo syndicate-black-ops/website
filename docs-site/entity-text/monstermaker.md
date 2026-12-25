@@ -118,6 +118,9 @@ because a new value could need a file that the map hasn't loaded.
   destroyed turret
 - A [`monster_turret`](monster_turret.md) that the maker makes only comes out by itself with **Children's spawnflags**
   32, which is the turret's **Autostart**
+- Players can only see the first 2048 entities of a map. When all of those are in use, the maker waits and makes its
+  monster as soon as one is free again, and only then fires **Target On Release**. With **Cyclic**, it keeps its
+  triggers until then, up to **Number of Monsters** and **Max live children**
 - The corpses of the maker's monsters fade out, except when **Number of Monsters** is 1
 - The server can make **Number of Monsters** and **Max live children** half as large, but never below 1, twice or
   three times as large, and it can make the **Frequency** delay twice as long, half or a third as long, or turn every

@@ -7,6 +7,8 @@ The Osprey is a transport aircraft that flies along a path and drops Feds on rop
 - **Number of Feds per deploy** (`num`) - Sets how many Feds the Osprey drops at each stop, from 1 to 4, and it only
   drops Feds to replace dead ones
     - If you leave this key empty or set 0, it is 4
+    - When the map has no free entity among the 2048 that players can see, the Osprey hovers for up to 10 seconds until
+      there is one, and then flies on without the Feds that still wait
 - **Trigger on deploy (Osprey)** (`trigger_on_deploy`) - Fires each time the Osprey starts dropping Feds, with the
   Osprey as the activator
 - **Trigger on deploy (Fed)** (`trigger_on_deploy_grunt`) - Fires once for each Fed the Osprey drops, with that Fed as

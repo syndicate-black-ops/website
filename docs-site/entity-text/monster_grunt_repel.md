@@ -26,6 +26,7 @@ A `monster_grunt_repel` sends a Fed down a rope when you trigger it, and the Fed
   stuck with it, and both hang on the rope
 - A monster that stands under the rope runs out of the way, up to 384 units below the Fed. It stays if it is fighting,
   in a script or has nowhere to go
+- When the map has no free entity among the 2048 that players can see, the Fed comes as soon as there is one
 - The Fed starts with its default keys
 
 ## See also

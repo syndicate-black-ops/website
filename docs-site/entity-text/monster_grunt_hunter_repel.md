@@ -26,6 +26,7 @@ fight as a [`monster_grunt_hunter`](monster_grunt_hunter.md). It works once, unl
   gets stuck with it, and both hang on the rope
 - A monster that stands under the rope runs out of the way, up to 384 units below the Fed Hunter. It stays if it is
   fighting, in a script or has nowhere to go
+- When the map has no free entity among the 2048 that players can see, the Fed Hunter comes as soon as there is one
 - The Fed Hunter starts with its default keys
 
 ## See also
