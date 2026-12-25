@@ -14,6 +14,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - Large brush entities are no longer drawn while they are out of sight, improving frame rate on big maps. Previously, the game drew one as soon as any part of the map around it was in view
+- The objectives (H) and map briefing (B) keys are now added once for players who already had SBO installed, as long as those keys are not used for something else
 
 ### Fixed
 

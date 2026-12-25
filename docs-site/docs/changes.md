@@ -277,6 +277,8 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
   opens the model menu. In SBO 1.38 there was no jump key on <kbd>Space</kbd> and <kbd>M</kbd> had no game function
 - <kbd>B</kbd> opens the map briefing (`showbriefing`). In 1.38, the only way to see the map briefing was by hitting
   <kbd>Enter</kbd> in spectator, which was removed in 2.0.0
+- The objectives (<kbd>H</kbd>) and map briefing (<kbd>B</kbd>) keys are now added once for players who already had SBO
+  installed, as long as those keys are not used for something else
 - No default key quits the game anymore. In 1.38, F10 opened the quit window and F12 quit the game
 - A new install leaves <kbd>Enter</kbd> unbound. In SBO 1.38, a new install used it for Use
 - Fixed players in the menus or waiting for the next round seeing no chat. The game only sent chat to players it counted
