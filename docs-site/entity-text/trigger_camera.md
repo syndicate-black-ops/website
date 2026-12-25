@@ -83,6 +83,7 @@ With **Hide HUD and crosshair** (131072), the camera shows the scene without the
 - The player gets the view back when the camera ends, or when it is removed while it has their view. They also get
   the controls back if **Freeze Player** took them
 - At the end of a round, every camera gives its player the view and the controls back
+- A camera that is still on when the map ends keeps its picture behind the scoreboard until the map changes
 - The turning speed doesn't depend on the server's frame rate
 - With **Move with**, the camera moves with its parent and keeps its own aim and turning, so it still turns to look
   at its **Look target**. It ignores its own path while it has a parent. If you give it both, the console shows a
