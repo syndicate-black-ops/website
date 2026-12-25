@@ -104,6 +104,7 @@ With **Hide HUD and crosshair** (131072), the camera shows the scene without the
 - `trigger_camera` has new All Players and Hide HUD and crosshair flags
 - `trigger_camera` has a new Movement continuation key, which sets where the camera starts when it is triggered again:
   where it is, back at its first position, or on to the next `path_corner`
+- Allow `trigger_camera` to continue holding the player's view after mission end
 - Fixed a dead player or a spectator who turned a camera on keeping its view after the camera ended. Only living
   players get the camera's view now. This was a bug in SBO 1.38
 - Fixed the camera turning faster or slower with the server's frame rate

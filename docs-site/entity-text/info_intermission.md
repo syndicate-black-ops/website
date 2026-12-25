@@ -26,4 +26,5 @@ nobody to watch, and for the death camera of Bounty Killer. The view looks at th
 ## Changes since 1.38
 
 - A player who joins, or a new spectator, with nobody to watch starts at one of these points
-- Players who choose their loadout before the first round keep watching from the same place
+- On maps with intermission points, your view stays in the same place after you choose your loadout, until the first
+  round starts

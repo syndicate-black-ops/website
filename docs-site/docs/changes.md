@@ -1,7 +1,7 @@
 # Changes since 1.38
 
-This page lists what Syndicate Black Ops 2.0.0, 2.1.0, 2.2.0, 2.3.0, 2.3.1 and 2.4.0 change compared with version 1.38.
-Every fixed bug was found in the 1.38 game code, and every new or changed feature was checked against it.
+This page lists what Syndicate Black Ops 2.0.0, 2.1.0, 2.2.0, 2.3.0, 2.3.1, 2.4.0 and 2.4.1 change compared with
+version 1.38. Every fixed bug was found in the 1.38 game code, and every new or changed feature was checked against it.
 
 ## Gameplay
 
@@ -26,6 +26,8 @@ Every fixed bug was found in the 1.38 game code, and every new or changed featur
 - Large brush entities are no longer drawn while they are out of sight, improving frame rate on big maps. Previously,
   the game drew one as soon as any part of the map around it was in view
 - Fixed monsters being unkillable under certain conditions. This was a bug in SBO 1.38
+- Fixed invisible enemies spawning on very full maps. New enemies now wait until there is room for one that players can
+  see
 - Fixed a scoped weapon staying zoomed in when a `trigger_camera` takes over the view
 - Fixed VERY BAD SHOT almost never happening. PERFECT SHOT, CRITICAL SHOT, FAIL SHOT and VERY BAD SHOT now each come one
   hit in 100. This was a bug in SBO 1.38
@@ -327,6 +329,9 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
   back to their defaults
 - With nobody to watch, joining players and new spectators start at the map's intermission points. In SBO 1.38 they
   started at a spawn point
+- On maps with intermission points, your view stays in the same place after you choose your loadout, until the first
+  round starts
+- Spectator view no longer lies on its side before selecting a loadout. This was a bug in SBO 1.38
 - Fixed the spectator timer always showing "00:00". The game never updated it. It now shows the time left on the map, or
   the time played on Co-op maps. This was a bug in SBO 1.38
 - Fixed the clock icon of the spectator bar being far away from the time on big screens. The gap between them grew with
@@ -494,6 +499,7 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
   - `trigger_camera` has new All Players and Hide HUD and crosshair flags
   - `trigger_camera` has a new Movement continuation key, which sets where the camera starts when it is triggered again:
     where it is, back at its first position, or on to the next `path_corner`
+  - Allow `trigger_camera` to continue holding the player's view after mission end
   - Spawn points can be grouped into spawn sets by giving them a name, and the new Spawn set key of `multispawn`
     switches to any set, in any order
 - **Monsters and monster makers**
