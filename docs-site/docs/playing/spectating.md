@@ -75,6 +75,8 @@ A few rules decide what you see:
 - If there is nobody to watch when you join the game or start spectating from the menus, you start at one of the
   map's intermission points ([`info_intermission`](../mapping/entities/info_intermission.md)), looking at its
   target. On a map without one, you start at a spawn point
+- On a map with intermission points, the camera also stays where it is after you choose your loadout, until the first
+  round starts
 
 ## Spectator panel
 

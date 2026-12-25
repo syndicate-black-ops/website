@@ -14,6 +14,8 @@ nobody to watch, and for the death camera of Bounty Killer. The view looks at th
 
 - A player who joins, or starts to spectate, while there is nobody to watch sees the map from one of these points,
   picked at random. When there is a player to watch, or the map has no point, spectating starts as usual
+- Until the first round of the map starts, players who have chosen their loadout keep watching from the same place.
+  After that, they wait for the next round as usual
 - The death camera of Bounty Killer uses one of the first four points
 
 ## See also
@@ -24,3 +26,4 @@ nobody to watch, and for the death camera of Bounty Killer. The view looks at th
 ## Changes since 1.38
 
 - A player who joins, or a new spectator, with nobody to watch starts at one of these points
+- Players who choose their loadout before the first round keep watching from the same place
