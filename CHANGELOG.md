@@ -35,6 +35,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed lifts and trains no longer moving smoothly after some time on a server, until the game was restarted
 - Fixed developer icons on the scoreboard showing on top of the open objectives list
 - Fixed the keyboard options showing the old keys again after pressing Apply, and losing the new keys with the next change
+- Fixed the sound and animation of a web page briefing or message of the day continuing after its window was closed
 - Fixed the objectives panel covering a spectator's picture-in-picture
 - Fixed a scoped weapon staying zoomed in when a `trigger_camera` takes over the view
 
