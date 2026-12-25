@@ -8,6 +8,10 @@ These are the default keys when you install SBO for the first time, or when you 
 Defaults**. **Use Defaults** sets every action in the keyboard list back to its default keys. Keys you bound in the
 console to commands that are not in that list stay as they are.
 
+If you installed SBO before 2.4.0, the game adds the objectives key <kbd>H</kbd> and the map briefing key <kbd>B</kbd>
+once when you start it, unless you already use another key for them or use <kbd>H</kbd> or <kbd>B</kbd> for something
+else.
+
 ## Movement
 
 | Key | Alt Key | Action |
