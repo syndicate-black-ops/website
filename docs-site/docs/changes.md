@@ -1,7 +1,8 @@
 # Changes since 1.38
 
-This page lists what Syndicate Black Ops 2.0.0, 2.1.0, 2.2.0, 2.3.0, 2.3.1, 2.4.0 and 2.4.1 change compared with
-version 1.38. Every fixed bug was found in the 1.38 game code, and every new or changed feature was checked against it.
+This page lists what Syndicate Black Ops 2.0.0, 2.1.0, 2.2.0, 2.3.0, 2.3.1, 2.4.0, 2.4.1 and 2.4.2 change compared
+with version 1.38. Every fixed bug was found in the 1.38 game code, and every new or changed feature was checked against
+it.
 
 ## Gameplay
 
@@ -716,6 +717,10 @@ See [Server settings](server/settings.md) for every setting.
 - The Linux server library is `dlls/hl.so`
 - Maps can use up to 2048 entities
 - The server prints its version at startup
+- Node graphs (`maps/graphs/<map>.nod`) now store the map's checksum, so players no longer have to generate one when
+  running a downloaded map on their own server
+- Fixed monsters having no node graph when its file was damaged or incomplete. The game now builds it again. This was
+  a bug in SBO 1.38
 - Fixed the shipped `game.cfg` resetting the **Create server** choices of a listen server on every map. It forced its
   own values on every map load
 - Fixed a dedicated server starting in LAN mode, without VAC. The shipped `game.cfg` set `sv_lan 1` before the server

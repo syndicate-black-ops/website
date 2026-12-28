@@ -4,6 +4,13 @@ All notable changes to Syndicate Black Ops for players, mappers and server opera
 newest release is first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.4.2]
+
+### Fixed
+
+- Node graphs (`maps/graphs/<map>.nod`) now store the map's checksum, so players no longer have to generate one when running a downloaded map on their own server
+- Fixed monsters having no node graph when its file was damaged or incomplete. The game now builds it again. This was a bug in SBO 1.38
+
 ## [2.4.1]
 
 ### New
