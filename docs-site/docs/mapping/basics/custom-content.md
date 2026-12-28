@@ -39,8 +39,6 @@ you will most often need to list:
 - The images of a world screen layout
 - The [overview](overviews.md) files
 - The [map picture](map-picture.md), `gfx/mapimages/<map>.jpg`
-- The node graph with the monster paths, `maps/graphs/<map>.nod`, if your map has
-  [`info_node`](../entities/info_node.md) entities
 - Detail textures
 
 The file has one path per line, starting from the game folder, and lines that start with `//` are comments. Listing a
@@ -55,13 +53,7 @@ gfx/env/mysky_dn.tga
 mymap.wad
 ui/gfx/vgui/mymap_logo.tga
 gfx/mapimages/co_mymap.jpg
-maps/graphs/co_mymap.nod
 ```
-
-The game creates the `.nod` file when you run the map, so run it once after your last compile. A player who hosts your
-map without this file waits while the game creates it again. Make the file with SBO 2.4.2 or later, or players who
-download it together with the map have to wait too. If your map already has an older `.nod` file, delete it before you
-run the map, because the game keeps it as long as it is newer than the `.bsp`.
 
 ## File names
 
@@ -105,7 +97,6 @@ folders named after the map, so they never share a name with another map's files
 maps/co_mymap.bsp
 maps/co_mymap.txt               the briefing
 maps/co_mymap.res               the download list
-maps/graphs/co_mymap.nod        the node graph, when the map has info_node entities
 overviews/co_mymap.txt          the spectator overview, with its image
 gfx/mapimages/co_mymap.jpg      the map picture
 sequences/co_mymap.seq
