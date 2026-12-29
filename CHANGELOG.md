@@ -23,6 +23,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed a crash when typing `showbriefing` in the console after leaving a map before its briefing was shown
 - Fixed the map vote not showing up if the map briefing or MOTD was open when it started
 - Fixed the mouse cursor flickering over links on web pages and over text boxes in menus
+- Fixed chat text overlapping emojis in names and messages, or leaving a large gap after them on Linux
 
 ## [2.4.1]
 
