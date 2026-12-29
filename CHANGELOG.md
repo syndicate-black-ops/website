@@ -21,6 +21,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed some hats and other costume pieces disappearing on players close to you during semiclip
 - Fixed the first mouse click in-game being ignored after starting a map or resuming from the main menu
 - Fixed a crash when typing `showbriefing` in the console after leaving a map before its briefing was shown
+- Fixed the map vote not showing up if the map briefing or MOTD was open when it started
 
 ## [2.4.1]
 
