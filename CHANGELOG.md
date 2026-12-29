@@ -20,6 +20,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed "&" missing from names on the scoreboard and while spectating
 - Fixed some hats and other costume pieces disappearing on players close to you during semiclip
 - Fixed the first mouse click in-game being ignored after starting a map or resuming from the main menu
+- Fixed a crash when typing `showbriefing` in the console after leaving a map before its briefing was shown
 
 ## [2.4.1]
 
