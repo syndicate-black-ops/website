@@ -18,6 +18,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed text being invisible while typing in chat and other text boxes after selecting and erasing a long line
 - Fixed the loadout menu showing items as "Equipped" after picking them and clicking Cancel. This was a bug in SBO 1.38
 - Fixed "&" missing from names on the scoreboard and while spectating
+- Fixed some hats and other costume pieces disappearing on players close to you during semiclip
 
 ## [2.4.1]
 
