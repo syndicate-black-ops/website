@@ -24,6 +24,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed the map vote not showing up if the map briefing or MOTD was open when it started
 - Fixed the mouse cursor flickering over links on web pages and over text boxes in menus
 - Fixed chat text overlapping emojis in names and messages, or leaving a large gap after them on Linux
+- Fixed env_model shaking after its animation has finished
 
 ## [2.4.1]
 
