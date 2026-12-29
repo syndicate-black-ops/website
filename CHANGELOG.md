@@ -17,6 +17,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed node graphs storing wrong routes on maps with many nodes, such as `co_light_up_the_night`. Monsters could walk the wrong way, in circles, or not at all. This was a bug in SBO 1.38
 - Fixed text being invisible while typing in chat and other text boxes after selecting and erasing a long line
 - Fixed the loadout menu showing items as "Equipped" after picking them and clicking Cancel. This was a bug in SBO 1.38
+- Fixed "&" missing from names on the scoreboard and while spectating
 
 ## [2.4.1]
 
