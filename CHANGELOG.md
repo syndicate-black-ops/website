@@ -14,6 +14,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 - Node graphs (`maps/graphs/<map>.nod`) now store the map's checksum, so players no longer have to generate one when running a downloaded map on their own server
 - Fixed monsters having no node graph when its file was damaged or incomplete. The game now builds it again. This was a bug in SBO 1.38
+- Fixed node graphs storing wrong routes on maps with many nodes, such as `co_light_up_the_night`. Monsters could walk the wrong way, in circles, or not at all. This was a bug in SBO 1.38
 - Fixed text being invisible while typing in chat and other text boxes after selecting and erasing a long line
 
 ## [2.4.1]
