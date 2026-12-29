@@ -6,6 +6,7 @@ colors, which will show up in different places when set (the chat window, kill f
 ## Sending messages
 
 - The chat key (Default: <kbd>Y</kbd>) opens the chat input, and every message goes to every player on the server
+- While the chat is open, a line below the input shows which other players are typing
 - You can also spectate by writing the following in chat: `/spec`, `/spectate`, `.spec` or `.spectate`, or by writing
   `spectate` in the console. This won't be broadcast to other players. See [Spectating](spectating.md) for more
   details.

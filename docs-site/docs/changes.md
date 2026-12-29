@@ -216,6 +216,7 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
 - Chat has been completely reimplemented using VGUI2, and as a result now supports name and chat colors, copy + paste, multi-line
   messages, history, unicode characters, and more
 - You can click links in the chat while the chat line is open
+- While the chat is open, a line below it shows which other players are typing
 - You can pick your chat and name colors with a color wheel next to the chat line. Other players see your colors
 - The **Chat** tab in **Advanced** sets the chat text size, colors, new message sound and message time
 - The chat marks spectators with `*SPEC*`, players without a loadout with `*NOLOAD*` and the Game Master with `*GM*`. In

@@ -6,6 +6,10 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [2.4.2]
 
+### New
+
+- The chat window now shows which players are typing a message
+
 ### Fixed
 
 - Node graphs (`maps/graphs/<map>.nod`) now store the map's checksum, so players no longer have to generate one when running a downloaded map on their own server
