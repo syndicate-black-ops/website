@@ -19,6 +19,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed the loadout menu showing items as "Equipped" after picking them and clicking Cancel. This was a bug in SBO 1.38
 - Fixed "&" missing from names on the scoreboard and while spectating
 - Fixed some hats and other costume pieces disappearing on players close to you during semiclip
+- Fixed the first mouse click in-game being ignored after starting a map or resuming from the main menu
 
 ## [2.4.1]
 
