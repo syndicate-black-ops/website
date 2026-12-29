@@ -27,7 +27,7 @@ export const CARD = {width: 1200, height: 630};
 const DESCRIPTION_MAX = 155;
 const SITE_NAME = 'Syndicate Black Ops Docs';
 // raise when the drawing changes, so cached cards are drawn again
-const DESIGN = 2;
+const DESIGN = 3;
 
 // The site's dark theme (src/css/sbo.css)
 const COLORS = {
@@ -264,15 +264,17 @@ function titleSize(title) {
   return Math.max(36, Math.min(byLength, fit));
 }
 
+// satori counts padding and borders on top of width and height unless a box says border-box
 function cardTree({title, description, section, icon, logo}) {
   const {width, height} = CARD;
   const iconBox = h('div', {
       display: 'flex', alignItems: 'center', justifyContent: 'center', width: 264, height: 264, flexShrink: 0,
-      marginLeft: 48, borderRadius: 32, backgroundColor: COLORS.iconPanel, border: `2px solid ${COLORS.line}`,
+      boxSizing: 'border-box', marginLeft: 48, borderRadius: 32, backgroundColor: COLORS.iconPanel,
+      border: `2px solid ${COLORS.line}`,
     }, [{type: 'img', props: {src: icon || logo, width: icon ? 192 : 168, height: icon ? 192 : 168}}]);
   return h('div', {
     display: 'flex', flexDirection: 'column', width, height, padding: '56px 72px 0 72px',
-    backgroundColor: COLORS.bg,
+    boxSizing: 'border-box', backgroundColor: COLORS.bg,
     fontFamily: 'Inter', color: COLORS.text,
   }, [
     // the site: logo and name
