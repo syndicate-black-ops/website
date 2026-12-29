@@ -22,6 +22,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed the first mouse click in-game being ignored after starting a map or resuming from the main menu
 - Fixed a crash when typing `showbriefing` in the console after leaving a map before its briefing was shown
 - Fixed the map vote not showing up if the map briefing or MOTD was open when it started
+- Fixed the mouse cursor flickering over links on web pages and over text boxes in menus
 
 ## [2.4.1]
 
