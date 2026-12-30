@@ -260,8 +260,8 @@ alias again, trigger a `trigger_changeparent` with **New parent** set to the sam
   behind it. Players aim at and click a moving screen as usual. The parent must be something that the players' games
   draw, such as a brush or a model. While the parent is out of the view of a player or hidden, the text or
   screen stays where it was last drawn. **Axis locks** don't apply to them
-- A [`point_camera`](../entities/point_camera.md), whose live picture a [world screen](world-screens.md#a-live-camera)
-  shows, moves and turns with its parent, for example on a [`func_pendulum`](../entities/func_pendulum.md)
+- A [`point_camera`](../entities/point_camera.md) rides and turns with its parent, so its
+  [world screen](world-screens.md#a-live-camera) shows the view from the moving object
 - A world screen on a brush (a `vgui_screen` with **Surface**) already moves with that brush, so give **Move with** to
   the brush, not to the screen
 - A spawn point, such as an [`info_player_go2`](../entities/info_player_go2.md), with **Move with** set to a moving

@@ -5,10 +5,9 @@ description: "World screens put working screens right into your map."
 # World screens
 
 World screens put working screens right into your map: touch screens, control panels and status monitors with labels,
-buttons, images and bars, movie screens that play videos, and screens that show a live picture from a camera. A
-[`vgui_screen`](../entities/vgui_screen.md) shows a
-VGUI2 panel (a game menu window) on a flat screen or on the faces of a brush. Players aim at the screen and click its
-buttons, and each button can trigger other entities.
+buttons, images and bars, movie screens that play videos, and camera screens that show a live view of your map. A
+[`vgui_screen`](../entities/vgui_screen.md) shows a VGUI2 panel (a game menu window) on a flat screen or on the faces of
+a brush. Players aim at the screen and click its buttons, and each button can trigger other entities.
 
 The lounge of `co_sbo_showcase` has a wall screen and a kiosk screen. The prefab
 <SdkFile path="sdk/prefabs/world_screens/security_station.map" /> is a security station with a bent touch screen, a status monitor,
@@ -48,37 +47,27 @@ a screen.
 
 ## A live camera
 
-A screen can show a live picture from a [`point_camera`](../entities/point_camera.md), a camera that you place in the
-map. Players see everything the camera sees, such as monsters, moving doors, other players and themselves.
+A [`point_camera`](../entities/point_camera.md) shows a live view of your map on a world screen, like a security camera.
+Players can watch what happens in front of the camera, including monsters, doors, and other players, and they see
+themselves if they walk into its view.
 
 ![Four screens in a security room: a corridor with two Feds, a lift, a yard with a helicopter, and the room itself with the player in it](../../assets/img/camera-screens.webp)
 
-*Four screens that each show a different camera*
+*Four screens, each showing a different camera*
 
-To set one up:
+1. Place a `point_camera` where you want the view from, turn it in the direction it should look, and give it a name,
+   such as `gate_camera`
+2. Place a `vgui_screen`, either as [a flat screen](#a-flat-screen) or [on a brush](#a-screen-on-a-brush), and set its
+   **Camera** to `gate_camera`
 
-1. Place a `point_camera`, turn it in the direction it should look, and give it a **Name**, for example `cam_gate`
-2. Place a [`vgui_screen`](../entities/vgui_screen.md), and set its size with **Width** and **Height**, or put it on a
-   brush with **Surface**. The picture always fits the screen's shape without being stretched
-3. Set the screen's **Camera** key to `cam_gate`
+The picture always fits the screen without stretching: a wide screen shows more to the left and right, and a narrow one
+shows less.
 
-Trigger the camera to turn it on or off. While it is off, its screens are black. To switch a screen to another camera,
-trigger a [`trigger_changevalue`](../entities/trigger_changevalue.md) with the screen as its **Destination entity**,
-`camera` as its **Key name** and the other camera's name as its **New value**.
+Triggering the `point_camera` turns it on or off, and its screens are black while it is off. To switch a screen to
+another camera, trigger a [`trigger_changevalue`](../entities/trigger_changevalue.md) with **Destination entity** set to
+the screen's name, **Key name** set to `camera`, and **New value** set to the other camera's name.
 
-### Limits
-
-- A map's screens can show up to 8 different cameras, and several screens can show the same one
-- Each camera shows up to 15 pictures per second, and fewer if its screens look small in the player's view
-- The game draws the camera's view again for each picture, which costs performance while one of its screens is in view
-- All cameras together show each player up to 96 entities, such as monsters, players and doors, that aren't already
-  around them. If there are more, players come first
-- The picture shows the fog at the camera, not the fog around the player
-- Explosions, sparks and gunshots only show in the picture if they are close enough for the player to see them without
-  the camera
-- Grass only grows around the player, so the picture shows no grass if the camera is far away
-- While a player's head is under water, the screens keep their last picture
-- The software renderer doesn't draw these screens
+See [`point_camera`](../entities/point_camera.md) for more details and the limits.
 
 ## Keys
 
@@ -96,7 +85,7 @@ trigger a [`trigger_changevalue`](../entities/trigger_changevalue.md) with the s
 | **Movie Looping**<br />`looping` | With "Yes" (1), the movie starts again at its end. With "No" (0), it stops on its last frame | No (0) |
 | **Movie Volume**<br />`health` | How loud the movie is, from 1 up to 10 for the loudest. If you leave it empty or set 0, it plays at full volume | `10` |
 | **Movie Sound Radius**<br />`radius` | The distance in units from the screen where the movie sound becomes silent | `1250` |
-| **Camera**<br />`camera` | The name of a `point_camera`, whose live picture the screen shows in place of a panel. See [A live camera](#a-live-camera) for more details | |
+| **Camera**<br />`camera` | The name of a `point_camera`. The screen shows a live view from this camera in place of a panel. See [A live camera](#a-live-camera) for more details | |
 
 It has these flags:
 
@@ -133,7 +122,7 @@ A new round resets every screen to its layout, but keeps the changes your map ma
 
 A screen only updates for players who are close enough to it, and **Update distance** sets how close they need to be, in
 units, measured to the screen's center. Players who are farther away still see the screen, but it stays on its last
-picture. A movie screen stays black until the player has been this close to it once.
+picture. A movie or camera screen stays black until the player has been this close to it once.
 
 If you don't set an **Update distance**, the screen uses each player's `worldscreen_update_dist` setting (1024 units by
 default). Players can change it in the console, where 0 removes the limit. The game doesn't save this setting, so it
@@ -311,7 +300,7 @@ other nine digits in its place. The screen then ends up correct regardless of th
 
 - [`vgui_screen`](../entities/vgui_screen.md) - the screen entity
 - [`vgui_control_proxy`](../entities/vgui_control_proxy.md) - changes a control on a screen
-- [`point_camera`](../entities/point_camera.md) - a camera whose live picture a screen shows
+- [`point_camera`](../entities/point_camera.md) - a camera that shows a live view of your map on a screen
 - [`trigger_copyvalue`](../entities/trigger_copyvalue.md) - writes a value into the text of the proxy
 - [Video](video.md) - videos on a screen
 - [World text](world-text.md) - plain text in the world

@@ -73,8 +73,8 @@ will see most often:
 | `Master was null or not a master!` | An entity's **Master** names no entity, or an entity that isn't a master. See [Masters and states](../guide/masters-and-states.md) for more details |
 | `Bad or missing [LR] value ...` | A [locus](../guide/locus.md) number can't be worked out |
 | `vgui_screen "...": the server has no ...` | A [world screen](../features/world-screens.md) layout file is missing |
-| `vgui_screen "...": "camera" "..." is no point_camera's name` | A world screen's **Camera** key names no [camera](../features/world-screens.md#a-live-camera) in the map |
-| `point_camera "...": more than 8 cameras ...` | The map's screens show more than 8 different [cameras](../features/world-screens.md#a-live-camera), so this camera's screens stay black |
+| `vgui_screen "...": no point_camera named "..."` | A [world screen](../features/world-screens.md#a-live-camera) is set to a camera that doesn't exist |
+| `point_camera "...": the map's screens already show 8 other cameras` | The map's [world screens](../features/world-screens.md#a-live-camera) show more than 8 different cameras |
 | `env_overlay: ...`, `point_worldtext: ...`, `env_static: ...`, `env_mirror: ...` | One of the map's pictures, fonts or models is missing or can't be used, or the map has more than the limit |
 | `...: no func_prop_zone named "..."` | A prop or an `env_sky` is set to a [zone](../../guides/prop-zones.md) that doesn't exist |
 | `Aurora: ...` | A [particle script](../features/particles.md) is missing or has a mistake |

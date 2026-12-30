@@ -2,7 +2,7 @@
 description: "A vgui_screen shows a menu panel on a rectangle in the world, called a world screen, which players aim at and click."
 ---
 A `vgui_screen` shows a menu panel on a rectangle in the world, called a world screen, and players aim at it and click
-its buttons with fire (the left click). The screen can also show a video, or a live picture from a
+its buttons with fire (the left click). The screen can also play a video, or show a live view from a
 [`point_camera`](point_camera.md). See [World screens](../features/world-screens.md) for layouts, surfaces and
 animations.
 
@@ -19,11 +19,10 @@ animations.
     - If you leave this key empty or set it to 0, it is 10
 - **Movie Sound Radius** (`radius`) - Sets the distance from the screen at which the video's sound fades out
   completely, in units
-- **Camera** (`camera`) - Names a [`point_camera`](point_camera.md). The screen shows what that camera sees, live,
-  instead of a panel, with no cursor and no clicks
-    - A [`trigger_changevalue`](trigger_changevalue.md) with **Key name** set to `camera` switches the screen to
-      another camera. This only works on a screen that has a **Camera** when the map starts
-    - If you also set a **Movie File**, the screen shows the video
+- **Camera** (`camera`) - Shows a live view from the [`point_camera`](point_camera.md) with this name instead of a
+  panel, with no cursor and no clicks. If you also set a **Movie File**, the screen plays the video instead
+    - To switch the screen to another camera, trigger a [`trigger_changevalue`](trigger_changevalue.md) with **Key
+      name** set to `camera`. This only works if the screen already had a **Camera** when the map started
 - **Surface** (`surface`) - Names a brush entity, such as a [`func_wall`](func_wall.md), a
   [`func_door`](func_door.md), a [`func_train`](func_train.md) or a [`func_rotating`](func_rotating.md). The screen is
   then drawn on the faces of that entity that have the `{screen` texture, and it moves with the entity. The
@@ -35,7 +34,7 @@ animations.
   4096
 - **Update distance** (`updatedist`) - Sets how far away players can see the screen update, in units, measured to the
   screen's center. Beyond this distance, players still see the screen, but it stays on its last picture, and a movie
-  screen stays black until the player has been this close to it once
+  or camera screen stays black until the player has been this close to it once
     - If you leave this key empty or set it to 0, the screen uses each player's `worldscreen_update_dist` setting (1024
       units by default). See [World screens](../features/world-screens.md#update-distance) for more details
     - Setting it to -1 removes the limit
@@ -74,7 +73,7 @@ animations.
 ## See also
 
 - [`vgui_control_proxy`](vgui_control_proxy.md) - changes a control on the screen
-- [`point_camera`](point_camera.md) - a camera whose live picture the screen shows
+- [`point_camera`](point_camera.md) - a camera that shows a live view of your map on the screen
 - [`point_worldtext`](point_worldtext.md) - text in the world
 - [World screens](../features/world-screens.md) - layouts, surfaces and animations
 - [Video](../features/video.md) - video files
