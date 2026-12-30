@@ -36,6 +36,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed ammo pickup display showing the wrong amount when picking up more than 255. This was a bug in SBO 1.38
 - Fixed map vote not coming back after opening the map briefing during a vote
 - Fixed a crash when a `path_track` is removed while a train is still using it. This was a bug in SBO 1.38
+- Fixed players being stuck in place before selecting a loadout. They can now move around freely like a spectator
 - Fixed `vgui_screen` showing in the wrong place when it is more than 4096 units from the map's center
 
 ### For mappers

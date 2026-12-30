@@ -334,6 +334,7 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
 - On maps with intermission points, your view stays in the same place after you choose your loadout, until the first
   round starts
 - Spectator view no longer lies on its side before selecting a loadout. This was a bug in SBO 1.38
+- Fixed players being stuck in place before selecting a loadout. They can now move around freely like a spectator
 - Fixed the spectator timer always showing "00:00". The game never updated it. It now shows the time left on the map, or
   the time played on Co-op maps. This was a bug in SBO 1.38
 - Fixed the clock icon of the spectator bar being far away from the time on big screens. The gap between them grew with
