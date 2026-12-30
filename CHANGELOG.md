@@ -32,6 +32,9 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed maps not starting when a `func_plat` or `func_platrot` has a negative height. This was a bug in SBO 1.38
 - Fixed a crash when `Flamme_particules` or `Fumee_particules` has its height missing or set to 0. This was a bug in SBO 1.38
 - Fixed `ambient_music` playing during the loading screen of the next map, and in the main menu after disconnecting
+- Fixed ammo pickup display showing the wrong amount when picking up more than 255. This was a bug in SBO 1.38
+- Fixed map vote not coming back after opening the map briefing during a vote
+- Fixed a crash when a `path_track` is removed while a train is still using it. This was a bug in SBO 1.38
 
 ### For mappers
 
