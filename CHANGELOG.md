@@ -35,6 +35,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ### For mappers
 
+- New entity `point_camera`: shows a live view of your map on a `vgui_screen`
 - Improved `env_static` performance for animated models
 - Improved `vgui_screen` performance while nothing on the screen changes
 
