@@ -65,13 +65,12 @@ ReSDHLT gives no sunlight and no light from the sky to an area that is only lit 
 map also has faces with the normal `sky` texture that this area can't see, such as the `sky` faces of a sky room.
 Such an area comes out black in the compiled map. To save time, the lighting step of ReSDHLT skips the sky for every
 spot that can see no face with the `sky` texture, and the `env_sky` texture has no faces. Every ReSDHLT release does
-this, up to v0.22.2 (the newest at the time of writing). A map whose only sky is the `env_sky` texture lights
+this, up to v2.10.2 (the newest at the time of writing). A map whose only sky is the `env_sky` texture lights
 correctly, and SDHLT, VHLT and hltools light these areas in both cases.
 
 [ReSDHLT v0.22.2-envsky.1](https://github.com/MisterCalvin/ReSDHLT/releases/tag/v0.22.2-envsky.1) is ReSDHLT
-v0.22.2 with a fix for this, which lights these areas like SDHLT. The fix is waiting to be added to ReSDHLT
-([pull request](https://github.com/metita/ReSDHLT/pull/8)), so use ReSDHLT v0.22.2-envsky.1 for maps with a 3D sky
-and the normal ReSDHLT release for every other map.
+v0.22.2 with a fix for this, which lights these areas like SDHLT. This fix is not in the normal ReSDHLT releases, so
+use ReSDHLT v0.22.2-envsky.1 for maps with a 3D sky and the normal ReSDHLT release for every other map.
 
 ## Keys that only some compilers read
 
