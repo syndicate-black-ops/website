@@ -9,6 +9,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 ### New
 
 - The chat window now shows which players are typing a message
+- Added `point_camera` to monitors in `co_appart`, `co_impappart`, `co_escape` and `co_iss-555-cargo` showing live camera views of the map
 
 ### Changed
 
@@ -35,6 +36,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed ammo pickup display showing the wrong amount when picking up more than 255. This was a bug in SBO 1.38
 - Fixed map vote not coming back after opening the map briefing during a vote
 - Fixed a crash when a `path_track` is removed while a train is still using it. This was a bug in SBO 1.38
+- Fixed `vgui_screen` showing in the wrong place when it is more than 4096 units from the map's center
 
 ### For mappers
 

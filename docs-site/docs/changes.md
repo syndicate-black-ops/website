@@ -357,6 +357,8 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
   - Every stock map has a new overview, with a picture per floor where needed
   - `bk_mongolito`, `br_mongolito` and `co_carnage` have the new rain, and `co_kill-the-doc` the new snow
   - `co_siege` and `co_forgottenworld` show a countdown during their last stand
+  - Added `point_camera` to monitors in `co_appart`, `co_impappart`, `co_escape` and `co_iss-555-cargo` showing live
+    camera views of the map
   - Fixed the last wave of Feds on `co_necropolis` never coming. Its monster makers asked for a monster type that does
     not exist in SBO
   - Fixed some mortar strikes on `co_dfs` and `co_rain_of_fire` never coming. Their `multi_manager` has 22 targets, but
