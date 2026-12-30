@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
@@ -37,16 +38,28 @@ function readDocsVersion(): string {
 }
 const docsVersion = readDocsVersion();
 
+// The latest release as the repository knows it: its newest vX.Y.Z tag; without tags (a shallow clone) the newest
+// section of CHANGELOG.md that is older than the version the pages describe
+function localRelease(): string {
+  try {
+    const tags = execFileSync('git', ['tag', '--list', 'v*', '--sort=-v:refname'],
+      { cwd: REPO, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    const tag = /^v(\d+\.\d+\.\d+)$/m.exec(tags);
+    if (tag) return tag[1];
+  } catch { /* no git */ }
+  const sections = fs.readFileSync(path.join(REPO, 'CHANGELOG.md'), 'utf8').matchAll(/^## \[(\d+\.\d+\.\d+)\]/gm);
+  return [...sections].map((m) => m[1]).find((v) => v !== docsVersion) ?? docsVersion;
+}
+
 // The latest release, read from GitHub when the site is built. In GitHub Actions the request uses the workflow's
 // GITHUB_TOKEN and a failure stops the build (a rerun is better than a wrong version); elsewhere, without a network
-// or with SBO_DOCS_OFFLINE set, the build goes on with the fallback
+// or with SBO_DOCS_OFFLINE set, the build goes on with localRelease()
 const RELEASE_REPO = 'syndicate-black-ops/syndicate-black-ops';
-const RELEASE_FALLBACK = '2.1.0';
 async function latestRelease(): Promise<string> {
   const strict = process.env.GITHUB_ACTIONS === 'true';
   const token = process.env.GITHUB_TOKEN;
   if (strict && !token) throw new Error('[sbo] GITHUB_TOKEN is not set: the build cannot read the latest release');
-  if (process.env.SBO_DOCS_OFFLINE && !strict) return RELEASE_FALLBACK;
+  if (process.env.SBO_DOCS_OFFLINE && !strict) return localRelease();
   let why: string;
   try {
     const r = await fetch(`https://api.github.com/repos/${RELEASE_REPO}/releases/latest`, {
@@ -63,8 +76,9 @@ async function latestRelease(): Promise<string> {
     why = (e as Error).name;
   }
   if (strict) throw new Error(`[sbo] the latest release of ${RELEASE_REPO} was not read (${why})`);
-  console.warn(`[sbo] GitHub release not read (${why}); using ${RELEASE_FALLBACK}`);
-  return RELEASE_FALLBACK;
+  const release = localRelease();
+  console.warn(`[sbo] GitHub release not read (${why}); using ${release}`);
+  return release;
 }
 
 // Old addresses of the site that still lead to their page (plugins/redirects.mjs; not in the manual)
