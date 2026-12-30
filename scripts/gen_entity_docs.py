@@ -253,7 +253,7 @@ GROUPS = [
      "Entities that show text, video, pictures or menus to players: HUD messages, the tutor window, key hints, "
      "message boxes, the HUD countdown, screen overlays, text in the world, world screens and videos",
      ["game_text", "env_message", "env_tutor", "env_hudhint", "game_messagebox", "game_timer", "env_overlay",
-      "point_worldtext", "vgui_screen", "vgui_control_proxy", "game_playvideo", "env_fade"]),
+      "point_worldtext", "vgui_screen", "point_camera", "vgui_control_proxy", "game_playvideo", "env_fade"]),
     ("weather-fog-sky", "Weather, fog and sky",
      "Rain, snow, fog and the 3D sky",
      ["env_rain", "env_snow", "func_rainvolume", "func_snowvolume", "env_fog", "env_fogzone", "env_sky"]),

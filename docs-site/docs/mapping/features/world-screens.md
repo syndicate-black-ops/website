@@ -5,7 +5,8 @@ description: "World screens put working screens right into your map."
 # World screens
 
 World screens put working screens right into your map: touch screens, control panels and status monitors with labels,
-buttons, images and bars, and movie screens that play videos. A [`vgui_screen`](../entities/vgui_screen.md) shows a
+buttons, images and bars, movie screens that play videos, and screens that show a live picture from a camera. A
+[`vgui_screen`](../entities/vgui_screen.md) shows a
 VGUI2 panel (a game menu window) on a flat screen or on the faces of a brush. Players aim at the screen and click its
 buttons, and each button can trigger other entities.
 
@@ -45,11 +46,45 @@ The screen moves with the brush entity, for example a [`func_wall`](../entities/
 [`func_rotating`](../entities/func_rotating.md). A brush entity can carry one screen, and world brushes can't carry
 a screen.
 
+## A live camera
+
+A screen can show a live picture from a [`point_camera`](../entities/point_camera.md), a camera that you place in the
+map. Players see everything the camera sees, such as monsters, moving doors, other players and themselves.
+
+![Four screens in a security room: a corridor with two Feds, a lift, a yard with a helicopter, and the room itself with the player in it](../../assets/img/camera-screens.webp)
+
+*Four screens that each show a different camera*
+
+To set one up:
+
+1. Place a `point_camera`, turn it in the direction it should look, and give it a **Name**, for example `cam_gate`
+2. Place a [`vgui_screen`](../entities/vgui_screen.md), and set its size with **Width** and **Height**, or put it on a
+   brush with **Surface**. The picture always fits the screen's shape without being stretched
+3. Set the screen's **Camera** key to `cam_gate`
+
+Trigger the camera to turn it on or off. While it is off, its screens are black. To switch a screen to another camera,
+trigger a [`trigger_changevalue`](../entities/trigger_changevalue.md) with the screen as its **Destination entity**,
+`camera` as its **Key name** and the other camera's name as its **New value**.
+
+### Limits
+
+- A map's screens can show up to 8 different cameras, and several screens can show the same one
+- Each camera shows up to 15 pictures per second, and fewer if its screens look small in the player's view
+- The game draws the camera's view again for each picture, which costs performance while one of its screens is in view
+- All cameras together show each player up to 96 entities, such as monsters, players and doors, that aren't already
+  around them. If there are more, players come first
+- The picture shows the fog at the camera, not the fog around the player
+- Explosions, sparks and gunshots only show in the picture if they are close enough for the player to see them without
+  the camera
+- Grass only grows around the player, so the picture shows no grass if the camera is far away
+- While a player's head is under water, the screens keep their last picture
+- The software renderer doesn't draw these screens
+
 ## Keys
 
 | Key | Description | Default |
 |---|---|---|
-| **Panel Name**<br />`panelname` | The layout `ui/scripts/screens/<name>.res`, with a name of up to 31 letters, digits, `_` and `-`. If you leave it empty, the game removes the entity, unless it has a **Movie File** | `example_screen` |
+| **Panel Name**<br />`panelname` | The layout `ui/scripts/screens/<name>.res`, with a name of up to 31 letters, digits, `_` and `-`. If you leave it empty, the game removes the entity, unless it has a **Movie File** or a **Camera** | `example_screen` |
 | **Surface**<br />`surface` | The name of a brush entity with `{screen` faces | |
 | **Width**, **Height**<br />`width`, `height` | The size of the screen in units | `32`, `32` |
 | **Input Distance**<br />`inputdistance` | How far from the surface of the screen a player can be and still use it, up to 4096 units | `128` |
@@ -61,6 +96,7 @@ a screen.
 | **Movie Looping**<br />`looping` | With "Yes" (1), the movie starts again at its end. With "No" (0), it stops on its last frame | No (0) |
 | **Movie Volume**<br />`health` | How loud the movie is, from 1 up to 10 for the loudest. If you leave it empty or set 0, it plays at full volume | `10` |
 | **Movie Sound Radius**<br />`radius` | The distance in units from the screen where the movie sound becomes silent | `1250` |
+| **Camera**<br />`camera` | The name of a `point_camera`, whose live picture the screen shows in place of a panel. See [A live camera](#a-live-camera) for more details | |
 
 It has these flags:
 
@@ -275,6 +311,7 @@ other nine digits in its place. The screen then ends up correct regardless of th
 
 - [`vgui_screen`](../entities/vgui_screen.md) - the screen entity
 - [`vgui_control_proxy`](../entities/vgui_control_proxy.md) - changes a control on a screen
+- [`point_camera`](../entities/point_camera.md) - a camera whose live picture a screen shows
 - [`trigger_copyvalue`](../entities/trigger_copyvalue.md) - writes a value into the text of the proxy
 - [Video](video.md) - videos on a screen
 - [World text](world-text.md) - plain text in the world

@@ -2,15 +2,16 @@
 description: "A vgui_screen shows a menu panel on a rectangle in the world, called a world screen, which players aim at and click."
 ---
 A `vgui_screen` shows a menu panel on a rectangle in the world, called a world screen, and players aim at it and click
-its buttons with fire (the left click). The screen can also show a video. See [World
-screens](../features/world-screens.md) for layouts, surfaces and animations.
+its buttons with fire (the left click). The screen can also show a video, or a live picture from a
+[`point_camera`](point_camera.md). See [World screens](../features/world-screens.md) for layouts, surfaces and
+animations.
 
 ## Attributes
 
 - **Panel Name** (`panelname`) - Names the layout file `ui/scripts/screens/<name>.res`, from the game folder or the
   map's files. The file's `WorldScreen` section sets the panel's size in pixels, and without a size, the panel is
-  512 x 256. The entity ignores this key if it has a **Movie File**
-    - If you leave this key empty, the game removes the entity, unless it plays a **Movie File**
+  512 x 256. The entity ignores this key if it has a **Movie File** or a **Camera**
+    - If you leave this key empty, the game removes the entity, unless it has a **Movie File** or a **Camera**
 - **Movie File** (`moviefilename`) - Names an Ogg Theora video, a `.ogv` file in `video/`. The screen shows the video
   instead of a panel, with no cursor and no clicks
 - **Movie Looping** (`looping`) - Sets whether the video starts over at its end or stops on its last frame
@@ -18,6 +19,11 @@ screens](../features/world-screens.md) for layouts, surfaces and animations.
     - If you leave this key empty or set it to 0, it is 10
 - **Movie Sound Radius** (`radius`) - Sets the distance from the screen at which the video's sound fades out
   completely, in units
+- **Camera** (`camera`) - Names a [`point_camera`](point_camera.md). The screen shows what that camera sees, live,
+  instead of a panel, with no cursor and no clicks
+    - A [`trigger_changevalue`](trigger_changevalue.md) with **Key name** set to `camera` switches the screen to
+      another camera. This only works on a screen that has a **Camera** when the map starts
+    - If you also set a **Movie File**, the screen shows the video
 - **Surface** (`surface`) - Names a brush entity, such as a [`func_wall`](func_wall.md), a
   [`func_door`](func_door.md), a [`func_train`](func_train.md) or a [`func_rotating`](func_rotating.md). The screen is
   then drawn on the faces of that entity that have the `{screen` texture, and it moves with the entity. The
@@ -68,6 +74,7 @@ screens](../features/world-screens.md) for layouts, surfaces and animations.
 ## See also
 
 - [`vgui_control_proxy`](vgui_control_proxy.md) - changes a control on the screen
+- [`point_camera`](point_camera.md) - a camera whose live picture the screen shows
 - [`point_worldtext`](point_worldtext.md) - text in the world
 - [World screens](../features/world-screens.md) - layouts, surfaces and animations
 - [Video](../features/video.md) - video files
