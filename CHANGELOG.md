@@ -30,6 +30,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed chat text overlapping emojis in names and messages, or leaving a large gap after them on Linux
 - Fixed env_model shaking after its animation has finished
 - Fixed maps not starting when a `func_plat` or `func_platrot` has a negative height. This was a bug in SBO 1.38
+- Fixed a crash when `Flamme_particules` or `Fumee_particules` has its height missing or set to 0. This was a bug in SBO 1.38
 - Fixed `ambient_music` playing during the loading screen of the next map, and in the main menu after disconnecting
 
 ### For mappers
