@@ -51,7 +51,7 @@ A [`point_camera`](../entities/point_camera.md) shows a live view of your map on
 Players can watch what happens in front of the camera, including monsters, doors, and other players, and they see
 themselves if they walk into its view.
 
-![Four screens in a security room: a corridor with two Feds, a lift, a yard with a helicopter, and the room itself with the player in it](../../assets/img/camera-screens.webp)
+![Four screens in a security room: a corridor with Feds, a lift, a yard with a helicopter, and the room itself with the player in it](../../assets/img/camera-screens.webp)
 
 *Four screens, each showing a different camera*
 

@@ -6,7 +6,7 @@ camera's name in **Camera** on the screen, and players can watch what happens in
 monsters, doors, and other players. See [World screens](../features/world-screens.md#a-live-camera) for how to set one
 up.
 
-![Four screens in a security room: a corridor with two Feds, a lift, a yard with a helicopter, and the room itself with the player in it](../../assets/img/camera-screens.webp)
+![Four screens in a security room: a corridor with Feds, a lift, a yard with a helicopter, and the room itself with the player in it](../../assets/img/camera-screens.webp)
 
 *Four screens, each showing a different camera*
 
