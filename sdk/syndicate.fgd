@@ -3006,6 +3006,7 @@
 @PointClass base(Targetname, Angles, MoveWith) size(-4 -4 -4, 4 4 4) color(80 255 120) studio("models/editor/trigger_camera.mdl") = point_camera : "World Screen Camera"
 [
 	FOV(string) : "Field of view (degrees, 5 - 140)" : "90" : "How wide the camera's view is, from 5 for a narrow, zoomed-in view up to 140 for a very wide one. If left empty, it is 90."
+	framerate(integer) : "Framerate" : 15 : "How many times per second the picture updates, from 1 to 60. A higher number looks smoother but costs players more performance. If left empty or set to 0, it is 15."
 	spawnflags(flags) =
 	[
 		1 : "Start Off" : 0

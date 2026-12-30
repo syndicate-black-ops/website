@@ -16,6 +16,8 @@ up.
   camera turns it on or off, and its screens are black while it is off
 - **Field of view** (`FOV`) - Sets how wide the camera's view is in degrees, from 5 for a narrow, zoomed-in view up to
   140 for a very wide one. This is the width on a 4:3 screen, so a wider screen shows more to the left and right
+- **Framerate** (`framerate`) - Sets how many times per second the picture updates, from 1 to 60. A higher number looks
+  smoother but costs players more performance. Default 15
 
 ## Flags
 
@@ -26,9 +28,13 @@ up.
 - The camera looks in the direction you set in **Pitch Yaw Roll**
 - Several screens can show the same camera, and a map can show up to 8 different cameras on its screens. A screen set to
   a ninth camera stays black, and with `developer 1` set in the console, the console tells you about it
-- The picture updates up to 15 times per second, and less often on a screen that looks small to the player
 - The game draws your map a second time for each new picture, so cameras cost performance while players can see their
-  screens
+  screens. A camera with a **Framerate** of 30 costs about twice as much as one with 15
+- The game draws at most one camera picture per frame, or one every two frames if the player is below 50 FPS, and all
+  cameras in the player's view share them. With four cameras in view, a player with 60 FPS sees each one update up to 15
+  times per second, even if their **Framerate** is higher
+- The picture updates less often on a screen that looks small to the player
+- A [`trigger_changevalue`](trigger_changevalue.md) can change **Framerate** while the map is running
 - Cameras can show a player up to 96 entities that aren't already near them, such as monsters and doors. If there are
   more, other players are shown first
 - The picture shows the fog where the camera is, for example inside an [`env_fogzone`](env_fogzone.md), instead of the
@@ -42,7 +48,8 @@ up.
 
 - [World screens](../features/world-screens.md#a-live-camera) - how to set up a camera and its screen
 - [`vgui_screen`](vgui_screen.md) - the screen that shows the camera
-- [`trigger_changevalue`](trigger_changevalue.md) - switches a screen to another camera
+- [`trigger_changevalue`](trigger_changevalue.md) - switches a screen to another camera, or changes a camera's
+  **Framerate**
 - [`trigger_camera`](trigger_camera.md) - moves a player's own view to a camera
 
 ## Changes since 1.38
