@@ -73,23 +73,23 @@ This time the explosion goes off 50 units above the eyes of the player who press
 [`calc_position`](../mapping/entities/calc_position.md) works out that point.
 
 1. Place a `func_button`. Set its **Target** to `boom`
-2. Place a `calc_position`. Set its **Name** to `overhead`
-3. Leave **Entity to use** of `overhead` at its default `*locus`, which is the activator
+2. Place a `calc_position`. Set its **Name** to `overhead_position`
+3. Leave **Entity to use** of `overhead_position` at its default `*locus`, which is the activator
 4. Set **Position to calculate** to Eyes
 5. Set **Add offset** to `0 0 50`, which is 50 units up
 6. Place an `env_explosion`. Set its **Name** to `boom`
-7. Set the **Position** of `boom` to `overhead`
+7. Set the **Position** of `boom` to `overhead_position`
 8. Set the flag **Repeatable** on `boom`
 
-In game, the explosion asks `overhead` for a position, and `overhead` asks the player where their eyes are, adds 50
-units up and gives the result to the explosion.
+In game, the explosion asks `overhead_position` for a position, and `overhead_position` asks the player where their eyes
+are, adds 50 units up and gives the result to the explosion.
 
-<Flow caption="The explosion asks overhead for a position, and overhead reads the eyes of the player who pressed the button">
+<Flow caption="The explosion asks overhead_position for a position, and overhead_position reads the eyes of the player who pressed the button">
   <FlowNode kind="player" name="Player">presses the button</FlowNode>
   <FlowArrow label="triggers boom" />
-  <FlowNode cls="env_explosion" name="boom">Position: overhead</FlowNode>
+  <FlowNode cls="env_explosion" name="boom">Position: overhead_position</FlowNode>
   <FlowArrow back label="the eye position + 50 units up" />
-  <FlowNode cls="calc_position" name="overhead">Entity to use: `*locus`<br />Position to calculate: Eyes<br />Add offset: 0 0 50</FlowNode>
+  <FlowNode cls="calc_position" name="overhead_position">Entity to use: `*locus`<br />Position to calculate: Eyes<br />Add offset: 0 0 50</FlowNode>
   <FlowArrow back label="the eye position" />
   <FlowNode kind="player" name="Player">the activator</FlowNode>
 </Flow>
@@ -106,31 +106,31 @@ A [`locus_variable`](../mapping/entities/locus_variable.md) records a position w
 later. This trap records where the last player came in, and a button sets off an explosion there.
 
 1. Place a [`trigger_multiple`](../mapping/entities/trigger_multiple.md) across the entrance. Set its **Target** to
-   `spot`
-2. Place a `locus_variable`. Set its **Name** to `spot`
-3. Leave the other keys of `spot` at their defaults, so it records the activator's position
+   `saved_position`
+2. Place a `locus_variable`. Set its **Name** to `saved_position`
+3. Leave the other keys of `saved_position` at their defaults, so it records the activator's position
 4. Place a `func_button` further in. Set its **Target** to `boom`
 5. Place an `env_explosion`. Set its **Name** to `boom`
-6. Set the **Position** of `boom` to `spot`
+6. Set the **Position** of `boom` to `saved_position`
 7. Set the flag **Repeatable** on `boom`
 
-In game, each player who walks through the entrance triggers `spot`, which records their position at that moment.
-When any player presses the button, the explosion goes off where the last player came in.
+In game, each player who walks through the entrance triggers `saved_position`, which records their position at that
+moment. When any player presses the button, the explosion goes off where the last player came in.
 
-<Flow caption="Step 1: a player walks in, and spot records their position">
+<Flow caption="Step 1: a player walks in, and saved_position records their position">
   <FlowNode kind="player" name="Player A">walks through the entrance</FlowNode>
   <FlowArrow label="touches" />
-  <FlowNode cls="trigger_multiple">Target: spot</FlowNode>
-  <FlowArrow label="triggers spot (activator: player A)" />
-  <FlowNode cls="locus_variable" name="spot">records player A's position</FlowNode>
+  <FlowNode cls="trigger_multiple">Target: saved_position</FlowNode>
+  <FlowArrow label="triggers saved_position (activator: player A)" />
+  <FlowNode cls="locus_variable" name="saved_position">records player A's position</FlowNode>
 </Flow>
 
-<Flow caption="Step 2: later, a player presses the button, and the explosion asks spot for the position it recorded">
+<Flow caption="Step 2: later, a player presses the button, and the explosion asks saved_position for the position it recorded">
   <FlowNode kind="player" name="Player B">presses the button</FlowNode>
   <FlowArrow label="triggers boom" />
-  <FlowNode cls="env_explosion" name="boom">Position: spot</FlowNode>
+  <FlowNode cls="env_explosion" name="boom">Position: saved_position</FlowNode>
   <FlowArrow back label="player A's recorded position" />
-  <FlowNode cls="locus_variable" name="spot">keeps the position until it records again</FlowNode>
+  <FlowNode cls="locus_variable" name="saved_position">keeps the position until it records again</FlowNode>
 </Flow>
 
 ## Setup 4: a healing button that only works when you are hurt
@@ -139,22 +139,22 @@ A [`trigger_compare`](../mapping/entities/trigger_compare.md) compares two numbe
 comparison passes. A player read as a number gives their health divided by their maximum health, so a player with
 40 of their 100 health gives 0.4.
 
-1. Place a `func_button`. Set its **Target** to `check`
-2. Place a `trigger_compare`. Set its **Name** to `check`
+1. Place a `func_button`. Set its **Target** to `health_check`
+2. Place a `trigger_compare`. Set its **Name** to `health_check`
 3. Set **Base value** to `!activator`
 4. Set **Compare value** to `0.5`
 5. Set **Comparison to pass** to Less
-6. Set **Fire on comparison pass** to `heal`
-7. Place a [`game_player_hurt`](../mapping/entities/game_player_hurt.md). Set its **Name** to `heal`
+6. Set **Fire on comparison pass** to `heal_player`
+7. Place a [`game_player_hurt`](../mapping/entities/game_player_hurt.md). Set its **Name** to `heal_player`
 8. Set **Damage To Apply** to `-25`, because a negative damage heals
 
 In game, a player with less than 50 health who presses the button gets 25 health back. A player with 50 health or
 more gets nothing.
 
-<Flow caption="check asks the player for a number. If it is less than 0.5, check triggers heal, which gives the player 25 health">
+<Flow caption="health_check asks the player for a number. If it is less than 0.5, health_check triggers heal_player, which gives the player 25 health">
   <FlowNode kind="player" name="Player">40 of 100 health, presses the button</FlowNode>
-  <FlowArrow label="triggers check" />
-  <FlowNode cls="trigger_compare" name="check">Base value: !activator<br />Compare value: 0.5<br />Comparison to pass: Less</FlowNode>
+  <FlowArrow label="triggers health_check" />
+  <FlowNode cls="trigger_compare" name="health_check">Base value: !activator<br />Compare value: 0.5<br />Comparison to pass: Less</FlowNode>
   <FlowArrow back label="0.4" />
   <FlowNode kind="player" name="Player">the activator</FlowNode>
 </Flow>
@@ -165,44 +165,44 @@ A [`game_number`](../mapping/entities/game_number.md) holds a number until you c
 [`calc_eval_number`](../mapping/entities/calc_eval_number.md) adds 1 to it at each kill, and a `trigger_compare`
 opens the door at 5.
 
-1. Place a [`func_door`](../mapping/entities/func_door.md). Set its **Name** to `gate`
-2. Place a `game_number`. Set its **Name** to `kills`
-3. Place a `calc_eval_number`. Set its **Name** to `count`
-4. Set **First operand** of `count` to `kills`
+1. Place a [`func_door`](../mapping/entities/func_door.md). Set its **Name** to `closet_door`
+2. Place a `game_number`. Set its **Name** to `kill_count`
+3. Place a `calc_eval_number`. Set its **Name** to `add_kill`
+4. Set **First operand** of `add_kill` to `kill_count`
 5. Set **Second operand** to `1`
 6. Set **Operation** to Add
-7. Set **Store result in** to `kills`
-8. Set **Trigger after operation** to `check`
-9. Place a `trigger_compare`. Set its **Name** to `check`
-10. Set **Base value** of `check` to `kills`
+7. Set **Store result in** to `kill_count`
+8. Set **Trigger after operation** to `kill_check`
+9. Place a `trigger_compare`. Set its **Name** to `kill_check`
+10. Set **Base value** of `kill_check` to `kill_count`
 11. Set **Compare value** to `5`
 12. Set **Comparison to pass** to Greater or equal
-13. Set **Fire on comparison pass** to `gate`
-14. On each monster, set **TriggerTarget** to `count`
+13. Set **Fire on comparison pass** to `closet_door`
+14. On each monster, set **TriggerTarget** to `add_kill`
 15. On each monster, set **Trigger Condition** to Death
 
-In game, each death triggers `count`. It reads `kills`, adds 1, stores the result back in `kills` and then triggers
-`check`. When `kills` reaches 5, `check` opens the door.
+In game, each death triggers `add_kill`. It reads `kill_count`, adds 1, stores the result back in `kill_count` and then
+triggers `kill_check`. When `kill_count` reaches 5, `kill_check` opens the door.
 
-<Flow caption="A monster dies, and count reads kills and stores kills + 1 back in it">
+<Flow caption="A monster dies, and add_kill reads kill_count and stores kill_count + 1 back in it">
   <FlowNode name="Monster">dies</FlowNode>
-  <FlowArrow label="triggers count" />
-  <FlowNode cls="calc_eval_number" name="count">kills + 1<br />Store result in: kills</FlowNode>
-  <FlowArrow back label="4, the number kills holds" />
-  <FlowNode cls="game_number" name="kills">4, then 5 after count stores the result</FlowNode>
+  <FlowArrow label="triggers add_kill" />
+  <FlowNode cls="calc_eval_number" name="add_kill">kill_count + 1<br />Store result in: kill_count</FlowNode>
+  <FlowArrow back label="4, the number kill_count holds" />
+  <FlowNode cls="game_number" name="kill_count">4, then 5 after add_kill stores the result</FlowNode>
 </Flow>
 
-<Flow caption="Then count triggers check, which reads kills. 5 is greater than or equal to 5, so check opens gate">
-  <FlowNode cls="calc_eval_number" name="count">Trigger after operation: check</FlowNode>
-  <FlowArrow label="triggers check" />
-  <FlowNode cls="trigger_compare" name="check">Base value: kills<br />Compare value: 5<br />Fire on comparison pass: gate</FlowNode>
+<Flow caption="Then add_kill triggers kill_check, which reads kill_count. 5 is greater than or equal to 5, so kill_check opens closet_door">
+  <FlowNode cls="calc_eval_number" name="add_kill">Trigger after operation: kill_check</FlowNode>
+  <FlowArrow label="triggers kill_check" />
+  <FlowNode cls="trigger_compare" name="kill_check">Base value: kill_count<br />Compare value: 5<br />Fire on comparison pass: closet_door</FlowNode>
   <FlowArrow back label="5" />
-  <FlowNode cls="game_number" name="kills">5</FlowNode>
+  <FlowNode cls="game_number" name="kill_count">5</FlowNode>
 </Flow>
 
 :::info
 
-A `game_number` doesn't trigger anything when its number changes, which is why `count` triggers the check.
+A `game_number` doesn't trigger anything when its number changes, which is why `add_kill` triggers the check.
 
 :::
 
@@ -211,11 +211,11 @@ A `game_number` doesn't trigger anything when its number changes, which is why `
 A [`locus_beam`](../mapping/entities/locus_beam.md) makes a beam each time you trigger it. If one end is an entity,
 the beam follows that entity while it moves.
 
-1. Place an [`info_target`](../mapping/entities/info_target.md) in the ceiling. Set its **Name** to `zapper`
-2. Place a `func_button`. Set its **Target** to `tether`
-3. Place a `locus_beam`. Set its **Name** to `tether`
+1. Place an [`info_target`](../mapping/entities/info_target.md) in the ceiling. Set its **Name** to `beam_start`
+2. Place a `func_button`. Set its **Target** to `player_beam`
+3. Place a `locus_beam`. Set its **Name** to `player_beam`
 4. Set **Start & End are** to "Position & Entity"
-5. Set **Start at** to `zapper`
+5. Set **Start at** to `beam_start`
 6. Leave **End at** at its default `*locus`, which is the activator
 7. Set **Brightness** to `255`
 8. Set **Color** to `0 128 255`
@@ -226,15 +226,15 @@ the beam follows that entity while it moves.
 In game, a blue beam runs from the ceiling to the player who pressed the button. It follows that player for 3
 seconds, and sparks fly where it touches them.
 
-<Flow caption="The beam starts at the position of zapper and ends on the player who pressed the button">
+<Flow caption="The beam starts at the position of beam_start and ends on the player who pressed the button">
   <FlowNode kind="player" name="Player">presses the button</FlowNode>
-  <FlowArrow label="triggers tether" />
-  <FlowNode cls="locus_beam" name="tether">Start at: zapper<br />End at: `*locus`</FlowNode>
+  <FlowArrow label="triggers player_beam" />
+  <FlowNode cls="locus_beam" name="player_beam">Start at: beam_start<br />End at: `*locus`</FlowNode>
   <FlowArrow back label="the start position" />
-  <FlowNode cls="info_target" name="zapper">in the ceiling</FlowNode>
+  <FlowNode cls="info_target" name="beam_start">in the ceiling</FlowNode>
 </Flow>
 
-![A player presses the button and walks away; the blue beam with sparks runs from zapper in the ceiling to the player and follows them](../assets/img/clips/locus-beam-follow.webp)
+![A player presses the button and walks away; the blue beam with sparks runs from beam_start in the ceiling to the player and follows them](../assets/img/clips/locus-beam-follow.webp)
 
 *A beam that follows the player who pressed the button*
 
