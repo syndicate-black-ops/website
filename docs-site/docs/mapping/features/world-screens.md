@@ -69,6 +69,9 @@ the screen's name, **Key name** set to `camera`, and **New value** set to the ot
 
 See [`point_camera`](../entities/point_camera.md) for more details and the limits.
 
+The example map <SdkFile path="sdk/examples/maps/co_example_camera/co_example_camera.map" /> has four screens with live
+cameras, a button that turns a camera off and on, and a button that switches a screen to the next camera.
+
 ## Keys
 
 | Key | Description | Default |
