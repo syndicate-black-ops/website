@@ -42,10 +42,10 @@ sequence groups. An `env_static` without a name also takes no entity slot.
 - Players who join later see every model as it is at that moment
 - A map can show up to 1024 `env_static` models and 256 different model files. The game skips the rest, and the server
   console names the first one it skipped
-- Models without any animation perform much better than animated ones. The model needs an **Animation speed** of 0 or an
+- Models without any animation perform better than animated ones. The model needs an **Animation speed** of 0 or an
   animation with a single frame, the render mode Normal, and no render FX, and one moving part makes the whole model
   count as animated
-- While an [`env_elight`](env_elight.md) is on, every model it reaches performs like an animated one, and it reaches
+- While an [`env_elight`](env_elight.md) is on, every model it reaches performs worse, and it reaches
   models up to 15 times its radius away. An [`env_dlight`](env_dlight.md) doesn't have this effect
 - In the 3D sky, an `env_static` doesn't use any network traffic, unlike an [`env_model`](env_model.md)
 - Each model in view with a render mode other than Normal counts toward the 512 entities the engine can draw in a frame
