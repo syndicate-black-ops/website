@@ -10,6 +10,10 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 - The chat window now shows which players are typing a message
 
+### Changed
+
+- Improved frame rate when many monsters, players or animated models are in view
+
 ### Fixed
 
 - Node graphs (`maps/graphs/<map>.nod`) now store the map's checksum, so players no longer have to generate one when running a downloaded map on their own server
@@ -27,6 +31,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed env_model shaking after its animation has finished
 - Fixed maps not starting when a `func_plat` or `func_platrot` has a negative height. This was a bug in SBO 1.38
 - Fixed `ambient_music` playing during the loading screen of the next map, and in the main menu after disconnecting
+
+### For mappers
+
+- Improved `env_static` performance for animated models
+- Improved `vgui_screen` performance while nothing on the screen changes
 
 ## [2.4.1]
 
