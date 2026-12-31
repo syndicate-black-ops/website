@@ -55,7 +55,7 @@ else.
 | Key | Alt Key | Command | Action |
 |---|---|---|---|
 | <kbd>P</kbd> | <kbd>Del</kbd> | `cloak` | Turns the [cloak](loadout.md#assassin) on and off. Only the Assassin cyberware has it |
-| <kbd>J</kbd> | | `cybereye` | Turns night vision on and off. Available from the Cyberware menu individually as [Cyber eyes](loadout.md#cyberware), also comes included with the [Assassin](loadout.md#assassin) loadout |
+| <kbd>J</kbd> | | `cybereye` | Turns night vision on and off. Choose [Cyber eyes](loadout.md#cyberware) or [Assassin](loadout.md#assassin) in the Cyberware menu to use it |
 | <kbd>H</kbd> | | `objectives` | Switches the [mission objectives panel](hud-and-scoreboard.md#hud) between short, full and hidden, which you can also set in [Options](options.md#player-cvars) |
 | <kbd>M</kbd> | | `changemodel` | Opens the [selection menu](menus.md#loadout), where you change your loadout in Co-op and Bounty Killer. The new loadout applies the next time you spawn |
 | <kbd>X</kbd> | | `radio` | Opens the radio menu for sending pre-defined [radio messages](chat-and-console.md#game-messages-in-the-chat) to teammates. Only available in Co-op and while your player is alive |
