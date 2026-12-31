@@ -15,8 +15,8 @@ Set **Landmark** (`message`) to a reference point at the entrance and **Target**
 If a player enters two steps to the left of the landmark, they arrive two steps to the left of the destination.
 Their speed, view and weapon movement carry over.
 
-In `co_sbo_showcase`, a player walking down a bent corridor teleports halfway along it to a copy of the
-corridor rotated 90 degrees.
+Try walking through the bent corridor in [`co_sbo_showcase`](../getting-started/editor-setup.md#the-showcase-map). Halfway along, you
+teleport to a copy of the corridor rotated 90 degrees.
 
 ![Top views of the showcase's bent corridor and its copy: the trigger_teleport across the corridor with the landmark tele_lm_f on it, and the destination tele_dst_f at the matching point of the copy, turned 90 degrees](../../assets/img/editor/bent-corridor.webp)
 
@@ -72,7 +72,7 @@ Its flags add living monsters, [`func_pushable`](../entities/func_pushable.md) e
 
 The trigger plays no sound, but at each launch it triggers **Trigger on jump** with the launched entity as the
 activator, so an [`ambient_generic`](../entities/ambient_generic.md) or an effect can mark the jump. The courtyard of
-`co_sbo_showcase` has jump pads and safe fall zones.
+You can try the jump pads and safe fall zones in the showcase courtyard.
 
 ![A player steps on the launcher pad in the showcase courtyard, flies over the courtyard on a high arc and lands on the snow patch at its target](../../assets/img/clips/jump-pad-arc.webp)
 
@@ -96,6 +96,7 @@ nothing.
 
 ## See also
 
+- <SdkFile path="sdk/examples/maps/co_sbo_showcase/" /> - the playable map, its source and a guide to the rooms
 - [`trigger_teleport`](../entities/trigger_teleport.md) - every key and flag of the teleport
 - [`info_teleport_destination`](../entities/info_teleport_destination.md) - a destination point
 - [`info_landmark`](../entities/info_landmark.md) - a landmark point
