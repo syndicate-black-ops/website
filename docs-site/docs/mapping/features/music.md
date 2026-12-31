@@ -58,8 +58,11 @@ These keys of `ambient_generic` choose how a sound plays:
 A linear falloff sets the volume for each player by their distance to the entity. The sound is at full volume up to
 **Linear Min** and silent from **Linear Max**, and the entity ignores its radius flags. With **Play Everywhere**, the
 two falloff modes, "Play once, linear falloff" and "Loop, linear falloff", play like "Play once" and "Loop", without
-a falloff. For example, the music in the lounge on `co_sbo_showcase` uses "Loop, linear falloff" with **Linear Min** 1
-and **Linear Max** 3, so the music is at full volume within 256 units and silent at 768 units.
+a falloff.
+
+The lounge music in [`co_sbo_showcase`](../getting-started/editor-setup.md#the-showcase-map) uses "Loop, linear falloff" with **Linear Min**
+set to 1 and **Linear Max** set to 3. You hear it at full volume within 256 units and it fades to silence
+at 768 units.
 
 ![A top view of the lounge music with Linear Min 1 and Linear Max 3: full volume up to 256 units from the ambient_generic, half volume at 512 units and silent from 768 units | 480](../../assets/img/diagram-music-falloff.webp)
 
@@ -79,6 +82,7 @@ See [Looping a sound](https://developer.valvesoftware.com/wiki/Looping_a_sound) 
 
 ## See also
 
+- <SdkFile path="sdk/examples/maps/co_sbo_showcase/" /> - the playable map, its source and a guide to the rooms
 - [`ambient_music`](../entities/ambient_music.md) - the music entity
 - [`ambient_generic`](../entities/ambient_generic.md) - every key of the sound entity
 - [Custom content](../basics/custom-content.md) - how players download your sounds
