@@ -1,16 +1,15 @@
 ---
-description: "The locus system lets some keys ask another entity for a value at the moment they need it, so an explosion can go off wherever the player is standing, or a button can check how much health the player has left."
+description: "With a locus key, you can set off an explosion wherever a player is standing or have a button check the player's health."
 ---
 
 # Locus: passing a position or value between entities
 
-Most entities have fixed settings: an explosion goes off where you put it, and a door opens as far as you set it
-to. The locus system lets some keys ask another entity for a value at the moment they need it, so an explosion can
-go off wherever the player is standing, or a button can check how much health the player has left.
+With a locus key, you can set off an explosion wherever a player is standing or have a button check the
+player's health. Give the key the name of an entity that can supply the position or health. The game reads
+the value when the explosion goes off or the player presses the button.
 
-Below are six small setups you can build one step at a time, each with what happens in game and a diagram of how the
-value travels between the entities. See [Locus system](../mapping/guide/locus.md) for every rule, and the
-[calc_ entities guide](calc-entities.md) for longer chains.
+See [Locus system](../mapping/guide/locus.md) for the full rules and the [calc_ entities guide](calc-entities.md)
+for longer chains.
 
 ## The idea
 
@@ -245,7 +244,7 @@ does nothing that time.
 
 :::tip
 
-With `developer 1` set in the console, the console shows which value was bad, such as
+With `developer 1` set in the console, the game shows which value was bad, such as
 `env_explosion "boom" has bad or missing [LP] value "spot"`.
 
 :::
