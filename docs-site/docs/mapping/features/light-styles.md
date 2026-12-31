@@ -9,8 +9,8 @@ between day and night without a new compile. A light style is a pattern of brigh
 of lights. A [`trigger_lightstyle`](../entities/trigger_lightstyle.md) changes the style of named lights, and a
 [`global_light_control`](../entities/global_light_control.md) changes multiple lights together.
 
-The light styles room of `co_sbo_showcase` shows flicker, candle, pulse and a power failure with a red alarm light,
-and the west wall of its courtyard switches between day and night.
+In `co_sbo_showcase`, the light styles room demonstrates a flickering light, a candle, a pulsing light and
+a power failure with a red alarm light. You can switch between day and night at the courtyard's west wall.
 
 ![The showcase light styles room: a fluorescent flicker, a candle, a slow pulse, then a power failure where the lights fade out, a red alarm pulses and the lights come back](../../assets/img/clips/light-styles.webp)
 
@@ -25,12 +25,11 @@ light belongs to one style, and the styles have these numbers:
 | Style | Which lights |
 |---|---|
 | 0 | Every light without a name and with the normal appearance |
-| 1 to 12 | The preset styles of Half-Life, set with the **Appearance** of a light |
+| 1 to 12 | Half-Life's preset styles. Choose one in the light's **Appearance** key |
 | 32 to 63 | Named lights, where the compiler gives each name its own style |
 
-Lights with the same name have the same style, so you can change lights separately only if they have a name. Before
-the game uses a pattern from the map, it cleans it: capital letters become small letters, the game removes other
-characters, and it keeps only the first 63 letters. An empty pattern counts as `m`.
+Lights with the same name have the same style, so you can change lights separately only if they have a name. The game
+converts the pattern to lowercase, removes anything except letters and keeps the first 63 letters. An empty pattern counts as `m`.
 
 ## `trigger_lightstyle`
 
