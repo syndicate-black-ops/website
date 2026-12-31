@@ -37,11 +37,11 @@ BaseTank:
       desc: "Sets how far off its target the gun may point up or down and still fire by itself, in degrees"
       empty: "If you leave this key empty, it is 0 and the gun never fires by itself, unless it has **Only Direct**"
     barrel:
-      desc: "Sets how far the end of the barrel is in front of the origin of the entity, in units. Shots, sprites and the aim start there"
+      desc: "Sets how many units the muzzle sits in front of the entity's origin. The gun aims, fires and draws its sprites from this point"
     barrely:
-      desc: "Sets how far the end of the barrel is to the right of the origin of the entity, in units. A negative value is to the left"
+      desc: "Sets how many units the muzzle sits to the right of the entity's origin. Use a negative value to move it left"
     barrelz:
-      desc: "Sets how far the end of the barrel is above the origin of the entity, in units. A negative value is below it"
+      desc: "Sets how many units the muzzle sits above the entity's origin. Use a negative value to move it down"
     spritesmoke:
       desc: "Sets a sprite that drifts up from the end of the barrel with each shot"
     spriteflash:
@@ -140,7 +140,7 @@ Breakable:
       desc: "Sets the size of the gibs, so 0.5 is half and 2 is double"
       empty: "If you leave this key empty or set 0, the gibs have their normal size"
     whenhit:
-      desc: "The entity fires this at each hit, and passes on a point at the spot of the hit as the [activator](../guide/entity-triggering.md#target-selectors). That point moves in the direction of the hit, so a [locus vector](../guide/locus.md) key can read the direction"
+      desc: "Fires this target on each hit. The [activator](../guide/entity-triggering.md#target-selectors) is a point at the impact site that moves in the direction of the hit. Use a [locus vector](../guide/locus.md) key to read that direction"
     target_activator:
       desc: "Sets the [activator](../guide/entity-triggering.md#target-selectors) that the **Target** gets when it breaks"
       choices:
@@ -723,7 +723,7 @@ Scripted:
 Trigger:
   keys:
     message:
-      desc: "Sets a text that the player who sets off the trigger sees, as plain text or as the name of a message in `titles.txt`. It shows centered in the lower part of the screen, and monsters and pushables show nothing"
+      desc: "Sets the message players see when they set off the trigger. Enter the message itself or its name in `titles.txt`. Players see it centered near the bottom of their screen. If a monster or pushable sets off the trigger, no message appears"
   flags:
     "1": "Monsters set the trigger off too"
     "2": "Players don't set the trigger off"
@@ -756,7 +756,7 @@ ZHLT:
         "3": "The entity casts shadows like a wall. Only ZHLT also lights its faces that are inside other brushes, and other compilers treat it as Opaque"
         "6": "The entity casts shadows like a wall. Only ZHLT also smooths the light on its curved faces, and other compilers treat it as Opaque"
     zhlt_invisible:
-      desc: "With Invisible, the compiler leaves the faces of the entity out of the drawn map, but the entity stays solid"
+      desc: "With Invisible, the compiler skips drawing the entity's faces. The entity stays solid"
     zhlt_customshadow:
       desc: "Sets how much light passes through the entity when its **ZHLT Lightflags** make it opaque, from 0 for none up to 1 for all of it. Use one number, or `R G B` for a tinted shadow"
       empty: "If you leave this key empty, the entity blocks all the light"
@@ -874,7 +874,7 @@ Recharger:
 MoveWith:
   keys:
     movewith:
-      desc: "Names the parent, an entity that this one moves and turns with. The entity keeps the place and the angles it has on the parent in the editor. If several entities have the name, the first one counts. A name ending in `.1` to `.4` puts a sprite or a model that isn't solid on that attachment point of the model of the parent. A solid brush on a parent that turns needs its own origin brush. [Moving objects](../features/moving-objects.md) explains it all"
+      desc: "Names the parent this entity moves and turns with. The game keeps the relative position and angles you set in the editor. If several entities share the name, the game uses the first one. To attach a sprite or a non-solid model to the parent's model, add `.1` to `.4` to the name to select an attachment point. A solid brush needs its own origin brush if the parent turns. See [Moving objects](../features/moving-objects.md) for examples"
       empty: "If you leave this key empty, the entity doesn't move with anything"
     parentflags:
       desc: "Keeps some of the entity's own position or angles instead of following the parent. Add up the values of the axes to keep: 2 for X, 4 for Y, 8 for Z, 16 for pitch, 32 for yaw and 64 for roll. So 112 keeps the entity level. 0 follows the parent on every axis"
