@@ -16,7 +16,7 @@ so it can always go back to where you placed it, which means it is never lost an
 
 - **Model** (`model`) - Sets the model of the item. The model and the **Pickup sound** are loaded with the map, so a
   [`trigger_changevalue`](trigger_changevalue.md) that changes them later does nothing
-    - If you leave this key empty, it is the security card of Half-Life
+    - If you leave this key empty, the game uses Half-Life's security card model
 - **Item name** (`item_name`) - Sets the name of the item, up to 31 characters, such as `keycard_red`, and every
   check and every `player_inventory` names the item by it
     - If you leave this key empty, nobody can take the item
