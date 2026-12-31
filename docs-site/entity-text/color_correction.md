@@ -20,9 +20,9 @@ crosshair, messages, screen fades, [`env_overlay`](env_overlay.md) pictures and 
 - **Fade-Out Distance** (`maxfalloff`) - Sets how far from the entity, in units, the look is gone, and between the
   two distances it fades
 - **Fade In Time** (`fadeInDuration`) - Sets how many seconds the look takes to fade in when you turn it on, and 0
-  turns it on at once
+  turns it on immediately
 - **Fade Out Time** (`fadeOutDuration`) - Sets how many seconds the look takes to fade out when you turn it off, and
-  0 turns it off at once
+  0 turns it off immediately
 
 ## How the looks mix
 
