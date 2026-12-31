@@ -20,7 +20,7 @@ then on, every `*alias` in the map means the new name or entity.
 
 ## Flags
 
-- **Resolve references** (1) - The entity looks up **String to Set** at once, and the alias keeps the first entity
+- **Resolve references** (1) - The entity looks up **String to Set** immediately, and the alias keeps the first entity
   it finds. Later changes to another alias named in it don't change this one. If the entity finds nothing, the alias
   points nowhere
 - **Debug Mode** (2) - With `developer 1` set in the console, the console shows each change it makes
