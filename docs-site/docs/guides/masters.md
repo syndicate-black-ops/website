@@ -1,17 +1,15 @@
 ---
-description: "A master locks other entities, so a door, a button or a trigger with a Master only works while that master is on, and the setups below show how to build power switches, key doors, alarms and exits that open once every Fed is dead."
+description: "You can use a master to keep a door locked until someone switches on the power."
 ---
 
 # Masters and multisource: locking entities
 
-A master locks other entities, so a door, a button or a trigger with a **Master** only works while that master is
-on, and the setups below show how to build power switches, key doors, alarms and exits that open once every Fed is
-dead. While the master is off, the entity ignores players and triggers, and a locked button plays its locked sound.
-The master itself never triggers the entities it locks, so nothing happens at the moment a master turns on, and the
-locked entity simply works the next time someone uses it.
+You can use a master to keep a door locked until someone switches on the power. While the power is off,
+the door ignores players and triggers. Switching on the power unlocks the door. A player still has to open it,
+or you can trigger it from another entity.
 
-The first sections explain the masters you can use, followed by seven small setups you can build. See
-[Masters and states](../mapping/guide/masters-and-states.md) for the full rules.
+You can also lock buttons and triggers. A locked button plays its locked sound when a player tries to use it.
+See [Masters and states](../mapping/guide/masters-and-states.md) for the full rules.
 
 ## The masters
 
@@ -174,7 +172,7 @@ area is clear. **Fire when count decreases** fires each time a Fed dies, for exa
 ## Finding out why something stays locked
 
 - If a master's name matches no entity, or an entity that can't be a master, the entity isn't locked at all, and
-  with `developer 1` set in the console, the console shows `Master was null or not a master!`
+  with `developer 1` set in the console, the game shows `Master was null or not a master!`
 - For an [`env_global`](../mapping/entities/env_global.md) master, the **Master** key needs the name of the
   `env_global`, not the name of its global state
 - An `env_state` or a `calc_state` with the flag **Debug Mode** shows each trigger it gets and each result it works
