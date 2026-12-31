@@ -115,6 +115,8 @@ with **Hide HUD and crosshair**. Players set the panel with the setting
 
 ## See also
 
+- [`sdk/examples/maps/co_example_objectives/`](../getting-started/editor-setup.md#the-files) - turn on the power,
+  pick up a keycard and open a security door
 - [`game_timer`](game_timer.md) - a countdown on the HUD
 - [`env_tutor`](env_tutor.md) and [`game_text`](game_text.md) - messages to the players
 
