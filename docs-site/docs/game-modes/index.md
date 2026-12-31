@@ -4,8 +4,8 @@ description: "SBO has three game modes: Co-op, Battle Royale and Bounty Killer."
 
 # Game modes
 
-SBO has three game modes: Co-op, Battle Royale and Bounty Killer. The start of a map's name sets which mode it plays,
-and a map whose name has none of these prefixes, such as a Half-Life deathmatch map, plays Bounty Killer.
+SBO has three game modes: Co-op, Battle Royale and Bounty Killer. The map's name prefix sets the mode.
+Maps without a matching prefix, including Half-Life deathmatch maps, use Bounty Killer.
 
 | Prefix | Mode | What happens |
 |---|---|---|
