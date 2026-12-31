@@ -33,7 +33,8 @@ Don't use both textures where players can see them at the same time, because the
 both. Any texture whose name starts with `env_sky` works too, but your compile tools need to support it. See
 [Compiler notes](../basics/compiler-notes.md#the-env_sky-texture) for more details.
 
-In `co_sbo_showcase`, the skyline you see from the courtyard comes from a sky room high above the map.
+Open <SdkFile path="sdk/examples/maps/co_sbo_showcase/co_sbo_showcase.map" /> in J.A.C.K. and find the sky room
+high above the map. It contains the skyline you see from the courtyard.
 
 ![Left, a front view of the showcase's sky room with its towers and the env_sky camera point near the floor in the middle; right, the courtyard in game with that skyline behind its walls](../../assets/img/editor/sky-room.webp)
 
