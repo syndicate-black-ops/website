@@ -7,7 +7,7 @@ description: "Light styles make your lights flicker, pulse, fade or go out while
 Light styles make your lights flicker, pulse, fade or go out while the map runs. They can also switch the whole map
 between day and night without a new compile. A light style is a pattern of brightness that the engine plays on a group
 of lights. A [`trigger_lightstyle`](../entities/trigger_lightstyle.md) changes the style of named lights, and a
-[`global_light_control`](../entities/global_light_control.md) changes many lights at once.
+[`global_light_control`](../entities/global_light_control.md) changes multiple lights together.
 
 The light styles room of `co_sbo_showcase` shows flicker, candle, pulse and a power failure with a red alarm light,
 and the west wall of its courtyard switches between day and night.
@@ -130,7 +130,7 @@ than 0, not only to lights. For this reason, `trigger_lightstyle` uses the key `
 ## See also
 
 - [`trigger_lightstyle`](../entities/trigger_lightstyle.md) - changes the style of named lights
-- [`global_light_control`](../entities/global_light_control.md) - changes many styles at once
+- [`global_light_control`](../entities/global_light_control.md) - changes multiple styles together
 - [`light`](../entities/light.md) and [`light_spot`](../entities/light_spot.md) - the lights themselves
 - [Round hooks](../guide/round-hooks.md) - what happens at each round start
 - [Compiler notes](../basics/compiler-notes.md) - why the compile tools change `style` keys
