@@ -1,5 +1,6 @@
-A `func_breakable` breaks into pieces when it takes enough damage or when you trigger it, with the sound and the gibs
-of its material. It can drop an object, explode, and fire its **Target** when it breaks.
+A `func_breakable` breaks when it takes enough damage or when you trigger it. The material determines the
+sound you hear and the pieces (gibs) you see. When the brush breaks, it can drop an object, explode and
+fire its **Target**.
 
 ## Flags
 
@@ -22,7 +23,7 @@ of its material. It can drop an object, explode, and fire its **Target** when it
 
 ## See also
 
-- [`func_breakable_effect`](func_breakable_effect.md) - plays the break of a breakable, with nothing to break
+- [`func_breakable_effect`](func_breakable_effect.md) - plays the same sound and scatters gibs without breaking a brush
 - [`func_pushable`](func_pushable.md) - a brush players can push, which can also be breakable
 - [func_breakable on TWHL](https://twhl.info/wiki/page/func_breakable) - the Half-Life entity
 
