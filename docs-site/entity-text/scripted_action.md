@@ -12,8 +12,8 @@ does an action instead of an animation, such as an attack, a reload or a jump.
 - **Idle Animation** (`m_iszIdle`) - Sets the animation that the monster plays while it waits at the script for the
   trigger. With this key set, a named script takes its monster when the map starts
     - If you leave this key empty, a script that has a **Name** doesn't take its monster until you trigger it
-- **Action to perform** (`m_fAction`) - Sets the action. If the monster doesn't have the action, the script ends at
-  once, as with "No action"
+- **Action to perform** (`m_fAction`) - If the monster can't perform the selected action, the script ends
+  immediately, just as it does with "No action"
 
 ## Flags
 
@@ -29,7 +29,7 @@ does an action instead of an animation, such as an attack, a reload or a jump.
 
 ## Notes
 
-- When the action starts, the monster turns to the target at once. The target is its enemy for the action, so a
+- When the action starts, the monster turns to the target immediately. The target is its enemy for the action, so a
   monster that shoots aims at it
 - The `scripted_action` fires its **Target** when the action is done
 
