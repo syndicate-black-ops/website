@@ -1,9 +1,8 @@
-A `calc_numfromvec` takes one number out of a vector, such as its X part or its length, and hands it to the entity
-that asks for it.
+Use a `calc_numfromvec` to read a single number from a vector, such as its X component or its length.
+Put the entity's name in a key marked **[LR]** in the editor. Each time the key needs a number,
+the `calc_numfromvec` calculates it again.
 
-Triggering it does nothing. Instead, you put its name in a key that takes a number, marked **[LR]** in the editor, and
-each time that key needs a number, the `calc_numfromvec` works it out again at that moment. See the [Locus
-guide](../../guides/locus.md) for more details and some setups.
+Triggering the entity has no effect. See the [Locus guide](../../guides/locus.md) for examples.
 
 ## Attributes
 
