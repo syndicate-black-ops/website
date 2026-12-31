@@ -18,7 +18,7 @@ the world that every player sees.
 | Key | Description | Default |
 |---|---|---|
 | **Video file**<br />`video` | The `.ogv` file in `video/`, without that folder, so for `video/mymap/intro.ogv` you write `mymap/intro.ogv` | |
-| **Sound file**<br />`audio` | An `.ogg` file in `video/` that plays in place of the sound of the video. If you leave it empty, the video plays its own sound | |
+| **Sound file**<br />`audio` | An `.ogg` file in `video/` that replaces the video's audio. Leave it empty to keep the original audio | |
 | **Master**<br />`master` | While the master is off, a trigger does nothing | |
 
 It has one flag:
@@ -107,11 +107,10 @@ The limits of the [Video files](#video-files) table still apply. If you have the
 
 ### 3. Put the file in the game
 
-Copy `intro.ogv` into the `video` folder of the game, in a folder named after your map, so for a map called `mymap` it
-goes in `Half-Life/syndicate/video/mymap/intro.ogv`. Create the folders if they don't exist. In the
-[`game_playvideo`](../entities/game_playvideo.md), you then write `mymap/intro.ogv` as the **Video file**. The name
-must obey the rules in [File names](#file-names), so `My Intro.final.ogv` has to become something like
-`my_intro.ogv`.
+Create a folder for your map under `Half-Life/syndicate/video/` and copy `intro.ogv` into it. For example,
+for a map called `mymap`, save the file as `Half-Life/syndicate/video/mymap/intro.ogv`. In the
+[`game_playvideo`](../entities/game_playvideo.md), set **Video file** to `mymap/intro.ogv`. Follow the rules in [File names](#file-names).
+For example, rename `My Intro.final.ogv` to `my_intro.ogv`.
 
 ### 4. Make a separate sound file
 
