@@ -15,8 +15,8 @@ still in the joining menus don't.
 - **Master** (`master`) - Names a [master](../guide/masters-and-states.md#masters), and while the master is off,
   triggering the entity does nothing. **Show on player spawn** doesn't check the master
 - **Text** (`message`) - Sets the text. `\n` starts a new line, `%n` is the player's name, `%+command%` is the key
-  the player has bound to a command, such as `%+reload%` (a command with no key shows as "UNBOUND"), and `#Token` is a text from the game's
-  language files. The text can be at most 1023 bytes long
+  the player has bound to a command, such as `%+reload%`. A command with no key shows as "UNBOUND".
+  Use `#Token` to look up a message in the game's language files. The limit is 1023 bytes
 - **Type** (`type`) - Picks the type of the message, which sets the color of the text, and the icon and the sound
   when **Icon** and **Sound** are left on "Type's"
     - Default (1) - Green
@@ -106,7 +106,7 @@ still in the joining menus don't.
 
 - [Tutor messages](../features/tutor.md) - how the tutor window looks and works
 - [`env_hudhint`](env_hudhint.md) - a one-line key hint at the right of the screen
-- [`game_text`](game_text.md) - a text on the HUD
+- [`game_text`](game_text.md) - a message on the HUD
 - [`game_messagebox`](game_messagebox.md) - a box with a longer text in the middle of the screen
 
 ## Changes since 1.38
