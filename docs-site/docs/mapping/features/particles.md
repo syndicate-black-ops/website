@@ -17,7 +17,7 @@ The Aurora web editor is in alpha. It works, but it will change in the future.
 
 :::
 
-The Aurora hall of `co_sbo_showcase` has eight effects side by side.
+You can compare eight effects side by side in the Aurora hall on `co_sbo_showcase`.
 
 ![Particle effects running in the showcase Aurora hall](../../assets/img/showcase-aurora-hall.webp)
 
@@ -283,12 +283,12 @@ for each map, so the entities in the current map keep the old script until the m
 | Types per script | 64 |
 | Overlay depth | 4 |
 | Particles sprayed by one particle in one frame | 16, except for the main type in a `func_particlevolume` |
-| Spawn Use copies | 10 per second for each entity, and 32 at a time in the game of a player |
+| Spawn Use copies | 10 per second per entity, up to 32 visible at a time per player |
 | Script name | 63 characters |
 
-Each player's game runs the particles, with its own random values. It doesn't run or draw an effect that the
-player can't see. Particles show only with the OpenGL renderer, because the software renderer draws none, and
-[mirrors](mirrors.md) don't show them.
+Particle effects can look slightly different for each player because the game picks random values separately
+on each player's computer. The game skips effects outside the player's view. Particles require OpenGL and
+don't appear in [mirrors](mirrors.md).
 
 ## Changes since 1.38
 
