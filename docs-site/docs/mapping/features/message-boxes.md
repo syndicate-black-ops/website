@@ -1,16 +1,16 @@
 ---
-description: "Message boxes open a window in the middle of a player's screen with your text, a Close button and, if you give it one, a title."
+description: "Trigger a game_messagebox to show a message in the center of a player's screen."
 ---
 
 # Message boxes [[ported:featureful]]
 
-Message boxes open a window in the middle of a player's screen with your text, a Close button and, if you give it
-one, a title. A [`game_messagebox`](../entities/game_messagebox.md) opens the box when you trigger it. The box stays
-open until the player closes it, or with an **Autoclose distance** set, until they walk away from it.
+Trigger a [`game_messagebox`](../entities/game_messagebox.md) to show a message in the center of a player's screen.
+The window has a **Close** button and an optional title. Set **Autoclose distance** to close it automatically
+when the player walks away.
 
-The spawn hall of `co_sbo_showcase` has an "about" box like this one.
+You can open the "about" box in the spawn hall on `co_sbo_showcase`.
 
-![The about box of the co_sbo_showcase spawn hall](../../assets/img/screens/message-box.webp)
+![The about box in the spawn hall on co_sbo_showcase](../../assets/img/screens/message-box.webp)
 
 *A message box in-game*
 
