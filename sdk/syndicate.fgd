@@ -2281,6 +2281,17 @@
 	]
 ]
 
+// Particles from an Aurora script (.aur) inside a brush of any shape. Every player sees them, including players who join later.
+@SolidClass base(Targetname, MoveWith) color(255 160 40) = func_particlevolume : "Aurora particles inside the brush: without a name it is always on; with a name, trigger it to toggle"
+[
+	spawnflags(flags) =
+	[
+		1 : "Start On (only with a Name)" : 0
+	]
+	message(string) : "Particle script" : "aurora/fireflies.aur" : "The .aur script file, at most 63 characters. Its particles start at random places inside the brush. Players download it."
+	density(string) : "Density" : "1" : "Multiplies the script's spray rate, which counts for the whole brush. From 0.01 to 100."
+]
+
 // Quake particle effects. Players who join later do not see them.
 @PointClass base(Targetname) size(-16 -16 -16, 16 16 16) iconsprite("sprites/editor/env_quakefx.spr") = env_quakefx : "Quake 1 particle effects"
 [
