@@ -92,7 +92,7 @@ These rules apply to aliases:
 - If aliases point to each other in a loop, the search stops after 16 steps and finds nothing, and with
   `developer 1` set in the console, the console shows a message
 
-A [`multi_alias`](../entities/multi_alias.md) is an alias for several entities at once, or for a random choice among
+A [`multi_alias`](../entities/multi_alias.md) is an alias for several entities, or for a random choice among
 them.
 
 ### One button for a different door each time
