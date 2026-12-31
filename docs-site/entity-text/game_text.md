@@ -16,7 +16,7 @@ player. The text fades in, stays for its **Hold Time** and fades out.
     - If you leave this key empty, it is 0 and the text is at the top
 - **Text Effect** (`effect`) - Picks how the text appears and goes away
     - Fade In/Out (0) - The whole text fades in and out
-    - Credits (1) - The text flashes in like the credits of Half-Life
+    - Credits (1) - The text flashes like Half-Life's credits
     - Scan Out (2) - The text is written one letter at a time, and each letter flashes in **Color2** for the **Scan
       time** before it turns **Color1**
 - **Color1** (`color`) - Sets the color of the text, as red, green and blue from 0 up to 255
