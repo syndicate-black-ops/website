@@ -1,18 +1,17 @@
 ---
-description: "The calc_ entities work out a value the moment another entity's locus key names them, such as a point in front of the player, the direction from one place to another or the player's speed, and you can chain them."
+description: "You can chain calc_ entities to work out where to place an effect or which way to aim it."
 ---
 
 # calc_ entities: working out a value
 
-The `calc_` entities work out a value the moment another entity's [locus key](../mapping/guide/locus.md) names
-them, such as a point in front of the player, the direction from one place to another or the player's speed, and you
-can chain them. Most entities act when you trigger them, but the `calc_` entities work the other way round: they sit
-in the map and do nothing until a key asks them for a value. Because their own keys are locus keys too, each one in a
-chain works on the answer of the one before.
+You can chain `calc_` entities to work out where to place an effect or which way to aim it. For example, one
+entity can find a point in front of the player and another can work out the direction from a fixed point to it.
 
-The first sections explain how a chain is worked out, followed by five setups you can build one step at a time. If
-you haven't used locus keys yet, start with the [Locus guide](locus.md). See
-[Locus system](../mapping/guide/locus.md#calculation-entities) for what each `calc_` entity gives.
+You don't need to trigger a `calc_` entity. When a [locus key](../mapping/guide/locus.md) asks for a value,
+the `calc_` entity reads its own keys and returns the result. Each of those keys can name another `calc_` entity.
+
+If you haven't used locus keys yet, start with the [Locus guide](locus.md). See
+[Locus system](../mapping/guide/locus.md#calculation-entities) for what each `calc_` entity returns.
 
 ## How a chain is worked out
 
@@ -34,7 +33,7 @@ value fails, and the entity that asked does nothing that time.
 
 :::tip
 
-With `developer 1` set in the console, the console shows which value was bad.
+With `developer 1` set in the console, the game shows which value was bad.
 
 :::
 
