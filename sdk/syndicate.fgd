@@ -3093,7 +3093,7 @@
 ]
 
 // An invisible brush that plays a func_breakable's break (sound and gibs) when fired.
-@SolidClass base(Targetname, ZHLT) = func_breakable_effect : "Breakable effect (the break of a func_breakable, nothing to break)"
+@SolidClass base(Targetname, ZHLT) = func_breakable_effect : "Breaking sound and flying debris"
 [
 	material(choices) : "Material type" : 0 =
 	[
