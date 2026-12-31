@@ -1,7 +1,7 @@
 # Waypoints
 
-An [`info_waypoint`](../entities/info_waypoint.md) puts a marker on the players' screens that leads them to a spot,
-with an icon, a label and the distance in meters, and it shows through walls and floors.
+An [`info_waypoint`](../entities/info_waypoint.md) guides players to a location with an on-screen marker.
+Players can see the icon, label and distance in meters through walls and floors.
 
 ![A gold diamond with the label VAULT and 20 m, seen through a wall, and two more markers on the edges of the screen](../../assets/img/screens/waypoint-through-wall.webp)
 
