@@ -42,7 +42,7 @@ belongs to no single entity, and it also holds a number that you can change and 
   next time the same map is played
 - A key that reads the number gets nothing while the global state doesn't exist yet
 - An entity that spawns while the map runs, and whose **Global Entity Name** is the name of a Dead global state, is
-  removed at once
+  removed immediately
 
 ## See also
 
