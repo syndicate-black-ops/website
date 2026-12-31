@@ -1,11 +1,11 @@
 ---
-description: "These pages are for you if you run an SBO server, on the Half-Life Dedicated Server (HLDS) or as a listen server."
+description: "You can run an SBO server with the Half-Life Dedicated Server (HLDS) or start a listen server from the game's menu in the Steam version of Half-Life."
 ---
 
 # Server setup
 
-These pages are for you if you run an SBO server. SBO runs on the Half-Life Dedicated Server (HLDS) and on the
-listen server you start from the game's menu in Steam Half-Life.
+You can run an SBO server with the Half-Life Dedicated Server (HLDS) or start a listen server from the
+game's menu in the Steam version of Half-Life.
 
 | Page | What it covers |
 |---|---|
