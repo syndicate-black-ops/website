@@ -1,14 +1,15 @@
 ---
-description: "Color correction gives your map its own color grade, for the whole map or inside an area."
+description: "You can change the colors of the whole map or just one area."
 ---
 
 # Color correction
 
-Color correction gives your map its own color grade, such as black and white, sepia, a night look or a toxic green,
-for the whole map or inside an area. You set the look with a few simple keys or a lookup table file, as with the
-Source entities of the same names, and you can make your own look in-game with the
-[color correction editor](#making-a-look-in-the-game). Only the 3D view changes: the HUD, the crosshair, messages,
-screen fades, the pictures of an [`env_overlay`](../entities/env_overlay.md) and the menus keep their colors.
+You can change the colors of the whole map or just one area. For example, you can turn the scene black
+and white or give a room a green tint to warn players about toxic gas.
+
+Adjust the colors with the entity's keys or load a lookup table, as you would in Source. You can make your
+own table with the [color correction editor](#making-a-look-in-the-game). Only the 3D view changes. The HUD,
+crosshair, messages, screen fades, [`env_overlay`](../entities/env_overlay.md) images and menus keep their colors.
 
 ![The same test room without color correction and with seven looks: black and white, noir, sepia, night, golden hour, toxic and dream](../../assets/img/screens/cc-looks.webp)
 
@@ -19,8 +20,8 @@ screen fades, the pictures of an [`env_overlay`](../entities/env_overlay.md) and
 | [`color_correction`](../entities/color_correction.md) | A point entity that changes the whole map, or that gets stronger the nearer the view is to it |
 | [`color_correction_volume`](../entities/color_correction_volume.md) | A brush entity that fades in as the view enters the brush and fades out as it leaves |
 
-Each player's game works out the look from where that player's view is, so spectators, the picture-in-picture view
-and demos all follow their own camera.
+The effect depends on the camera's position. This also applies when you spectate, use the picture-in-picture
+view or watch a demo.
 
 ## Simple keys
 
@@ -31,12 +32,17 @@ default, the entity changes nothing.
 
 ## Mixing color corrections {#several-at-once}
 
-Every color correction that has some weight at the position of the view counts. Its weight is its **Maximum
-Weight**, times its fade, times its distance falloff (a point entity) or its fade in and out (a volume). The game
-mixes the four with the most weight. If their weights add up to more than 1, the game scales them down to 1. If they
-add up to less than 1, the rest of the weight shows the normal picture. An **Exclusive** color correction with a
-weight of W leaves the others only 1 − W of their weight, so it can replace a map-wide look inside its area. A map
-can have up to 64 color correction entities, and the game ignores any more than that.
+The game mixes the four strongest effects at the camera's position. To calculate an effect's weight, it
+multiplies **Maximum Weight** by the current fade and by the falloff from the point entity or the fade
+at the edge of the volume.
+
+If the weights add up to more than 1, the game scales them down in proportion to give a total of 1.
+If they add up to less than 1, the original colors make up the difference.
+
+An **Exclusive** effect reduces the weight of every other effect. For example, at a weight of 0.75 it leaves
+each of the others at a quarter of its weight. At 1 it replaces them completely.
+
+The game uses up to 64 color correction entities per map and ignores the rest.
 
 ![A test room seen from outside a toxic color correction volume and from inside it](../../assets/img/screens/cc-volume.webp)
 
