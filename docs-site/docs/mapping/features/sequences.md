@@ -80,7 +80,7 @@ two entries do the same thing:
 ```
 
 A line can go on over several lines of the file, because it only ends where the next `#`, `$`, `@` or `}` starts.
-This line shows text, plays a sound and triggers the lights all at once, and then waits 4 seconds:
+This line shows text, plays a sound and triggers the lights simultaneously. The sequence then waits 4 seconds:
 
 ```text
     #text = "Intruder alert!",
@@ -300,7 +300,7 @@ whose **Trigger State** is Off, and trigger the relay.
 
 When an entry stops, no more of its lines run, but what it already did stays done: triggered entities stay
 triggered, removed entities stay removed and text on the screen stays for its hold time. A sound it plays without
-a speaker stops at once, but a sound a monster says and a sentence of several words play to their end.
+a speaker stops immediately. Monsters finish their lines, and sentences with several words play to the end.
 
 :::note
 
