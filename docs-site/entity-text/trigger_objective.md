@@ -1,9 +1,9 @@
 ---
-description: "A trigger_objective puts a mission objective on every player's HUD, in a panel at the top left of the screen and on the scoreboard."
+description: "A trigger_objective shows a mission objective on every player's HUD."
 ---
-A `trigger_objective` puts a mission objective on every player's HUD. The objectives show in a panel at the top left
-of the screen and in one line at the bottom of the scoreboard, and a short notice slides in when an objective becomes
-active or is completed.
+A `trigger_objective` shows a mission objective on every player's HUD. Players see their objectives in
+the upper left and at the bottom of the scoreboard. A short notice slides in when an objective becomes
+active or players complete it.
 
 ![The objective panel at the top left: the group "Open Door A" with its three parts, one of them a
 counter](../../assets/img/screens/objectives-short.webp)
@@ -56,11 +56,14 @@ monster's **TriggerTarget**.
 
 ## Groups
 
-Objectives whose **Part of** names the same `trigger_objective` are the parts of that group. The group shows its parts
-under it with how many are done, such as `1/3`, and it completes itself, with its notice and its target, once all its
-parts are completed. A group and its parts show together: when the group becomes active, its hidden parts appear,
-and when a part becomes active, its hidden group appears with one NEW OBJECTIVE notice. When a group is active, a
-trigger on the group does nothing, because only its parts complete it.
+To group several objectives, set **Part of** on each one to the name of the same `trigger_objective`.
+The HUD lists them under the group and shows how many are complete, for example `1/3`.
+
+When the group becomes active, its hidden objectives appear. If you activate an objective first, the
+hidden group appears with it and players see one NEW OBJECTIVE notice.
+
+Once the group is active, triggering it does nothing. When players complete the last objective, the group
+shows its own completion notice and fires its target.
 
 A part with the **Stay hidden until triggered** flag stays off the list when its group appears. The first trigger on the
 part shows it, with its own NEW OBJECTIVE notice. Until then, the group's number leaves it out, but the group still
