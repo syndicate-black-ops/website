@@ -59,6 +59,7 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm run build -- --out-dir ../site
+          python3 ../scripts/check_rendered_docs.py ../site
           cp ../CNAME ../site/CNAME
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
@@ -78,6 +79,8 @@ jobs:
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   manual:
+    # The offline manual uses one HTML shell. Check every page in the static site before publishing it.
+    needs: site
     if: github.event_name == 'push'
     runs-on: ubuntu-26.04
     permissions:
