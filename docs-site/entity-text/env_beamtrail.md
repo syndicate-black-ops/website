@@ -1,8 +1,8 @@
-An `env_beamtrail` draws a trail behind a moving entity, made of a sprite that fades out behind it. The trail grows
-only while the entity moves.
+An `env_beamtrail` leaves a fading trail of sprites behind a moving entity. The trail stops growing
+when the entity stops moving.
 
-While the entity is on, each player gets the trail whenever the target comes into their view, so players who join
-later and players who come back to the area see it too.
+While the effect is on, players see the trail whenever the target comes into view. This includes players
+who join later or return to the area.
 
 ## Attributes
 
