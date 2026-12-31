@@ -1,13 +1,14 @@
 ---
-description: "World text puts text right into your map, on a wall, on a floor or floating in the air, without a texture."
+description: "Use point_worldtext to put a sign on a wall, label a spot on the floor or display text in midair."
 ---
 
 # World text
 
-World text puts text right into your map, on a wall, on a floor or floating in the air, without a texture. A
-[`point_worldtext`](../entities/point_worldtext.md) draws it in eight font styles, in any color or in cycling rainbow
-colors, and a trigger can change it while the map runs. Its keys and their defaults are the same as those of the
-Source entity with the same name.
+Use [`point_worldtext`](../entities/point_worldtext.md) to put a sign on a wall, label a spot on the floor
+or display text in midair. You don't need a custom texture. Choose one of eight font styles and a color, or
+cycle through the colors of the rainbow. You can change the text with a trigger.
+
+If you've used `point_worldtext` in Source, the keys and defaults are the same.
 
 `co_sbo_showcase` labels every room with world text.
 
