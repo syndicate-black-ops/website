@@ -9,8 +9,9 @@ between day and night without a new compile. A light style is a pattern of brigh
 of lights. A [`trigger_lightstyle`](../entities/trigger_lightstyle.md) changes the style of named lights, and a
 [`global_light_control`](../entities/global_light_control.md) changes multiple lights together.
 
-In `co_sbo_showcase`, the light styles room demonstrates a flickering light, a candle, a pulsing light and
-a power failure with a red alarm light. You can switch between day and night at the courtyard's west wall.
+The light styles room in [`co_sbo_showcase`](../getting-started/editor-setup.md#the-showcase-map) has a flickering light, a candle, a pulsing light
+and a power failure with a red alarm light. In the courtyard, use the buttons on the west wall to switch
+between day and night.
 
 ![The showcase light styles room: a fluorescent flicker, a candle, a slow pulse, then a power failure where the lights fade out, a red alarm pulses and the lights come back](../../assets/img/clips/light-styles.webp)
 
@@ -128,6 +129,7 @@ than 0, not only to lights. For this reason, `trigger_lightstyle` uses the key `
 
 ## See also
 
+- <SdkFile path="sdk/examples/maps/co_sbo_showcase/" /> - the playable map, its source and a guide to the rooms
 - [`trigger_lightstyle`](../entities/trigger_lightstyle.md) - changes the style of named lights
 - [`global_light_control`](../entities/global_light_control.md) - changes multiple styles together
 - [`light`](../entities/light.md) and [`light_spot`](../entities/light_spot.md) - the lights themselves
