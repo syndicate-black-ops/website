@@ -5,16 +5,13 @@ is over or a **KillTarget** removes it.
 ## Attributes
 
 - **Name** (`targetname`) - Triggering the entity makes a beam. See [Common keys](common-keys.md#targetname)
-- **Start at** (`m_iszStart`) - Sets where the beam starts, as an entity name or a
-  [locus position](../guide/locus.md), as **Start & End are** says. With `!activator`, it is the entity that started
-  the chain of triggers
-    - If you leave this key empty, no beam is made
-- **End at** (`m_iszEnd`) - Sets where the beam ends, as an entity name, a locus position, or with "Position &
-  Direction", a [locus vector](../guide/locus.md) added to the start. With `*locus`, it is the entity that started
-  the chain of triggers
-    - If you leave this key empty, it works like `*locus`
-- **Start & End are** (`impulse`) - Picks what **Start at** and **End at** name, and an end that is an entity follows
-  that entity while it moves
+- **Start at** (`m_iszStart`) - Enter an entity name or a [locus position](../guide/locus.md). Use `!activator`
+  to start the beam at the activator
+    - If you leave this key empty, the beam won't appear
+- **End at** (`m_iszEnd`) - Enter an entity name, a locus position or a [locus vector](../guide/locus.md)
+    - If you leave this key empty, the game uses `*locus`, the activator
+- **Start & End are** (`impulse`) - Choose what to enter in **Start at** and **End at**. An endpoint attached to
+  an entity moves with it
     - Entity & Entity (0) - Two entities
     - Position & Entity (1) - A position and an entity
     - Position & Position (2) - Two positions
