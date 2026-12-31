@@ -25,7 +25,7 @@ that is on sets the map's fog.
 - The fog is off while the player's view is in water, slime or lava
 - Players who join later get the fog as it is at that moment
 - If [`trigger_changevalue`](trigger_changevalue.md) or [`trigger_copyvalue`](trigger_copyvalue.md) changes **Fog
-  color** or **Density** while the fog is on, every player sees the new fog at once. See [Changing
+  color** or **Density** while the fog is on, every player sees the new fog immediately. See [Changing
   keys](../guide/changing-keys.md)
 
 ## See also
