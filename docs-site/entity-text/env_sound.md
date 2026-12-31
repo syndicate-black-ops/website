@@ -1,11 +1,10 @@
-An `env_sound` sets the echo of a room, the sound effect players hear there, for each player who is within its radius
-and in its line of sight.
+An `env_sound` changes the echo players hear in a room. Players must be within the entity's radius
+and have a clear line of sight to it.
 
 ## Attributes
 
-- **Radius** (`radius`) - Sets how close, in units, a player must be for the room type to apply. The player must
-  also be in the line of sight of the entity, and when several `env_sound` entities are in range, the nearest one
-  sets the echo
+- **Radius** (`radius`) - Sets the range in units. If a player can see several `env_sound` entities within
+  range, the closest one sets the echo
     - If you leave this key empty, it is 0 and the room type never applies
 - **Room Type** (`roomtype`) - Picks the echo players hear. It stays until they come into range of another
   `env_sound`
