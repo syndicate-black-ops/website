@@ -1,16 +1,16 @@
 ---
-description: "The start of a map's file name sets its game mode, and its spawn points decide where players spawn."
+description: "The prefix you give your map sets the game mode."
 ---
 
 # Map names and spawns
 
-The start of a map's file name sets its game mode, and its spawn points decide where players spawn. As players make
-progress, a Co-op map can move the spawn forward through up to five spawn zones, or switch between named spawn sets
-in any order.
+The prefix you give your map sets the game mode. In Co-op, you can move players' starting points forward
+as they progress through the map. Use up to five spawn zones in order or switch between named sets of spawn
+points in any order.
 
 ## Map name prefixes
 
-The game reads the map name when the map loads, no key sets the mode.
+The game reads the prefix when it loads the map. You don't need to set a key in the editor.
 
 | Prefix | Game mode |
 |---|---|
