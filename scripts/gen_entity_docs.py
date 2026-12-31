@@ -680,15 +680,22 @@ def autolink(s, own=None, prefix=""):
 def autolink_block(text_block, own, prefix=""):
     """autolink() on the prose lines of a Markdown block (not headings, tables or fenced code)."""
     out = []
+    prose = []
     fence = False
     for line in text_block.split("\n"):
-        if line.lstrip().startswith("```"):
+        marker = line.lstrip().startswith("```")
+        if not (marker or fence or not line.strip() or line.startswith("#") or line.lstrip().startswith("|")):
+            # Keep wrapped link labels intact so autolink never links the words inside them.
+            prose.append(line)
+            continue
+        if prose:
+            out.append(autolink("\n".join(prose), own, prefix))
+            prose.clear()
+        if marker:
             fence = not fence
-            out.append(line)
-        elif fence or line.startswith("#") or line.lstrip().startswith("|"):
-            out.append(line)
-        else:
-            out.append(autolink(line, own, prefix))
+        out.append(line)
+    if prose:
+        out.append(autolink("\n".join(prose), own, prefix))
     return "\n".join(out)
 
 
