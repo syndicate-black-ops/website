@@ -61,7 +61,7 @@ when it changes. Triggers switch it like this:
 While it turns on, an On does nothing and an Off turns it off again, and while it turns off, an Off does nothing and
 an On turns it on again.
 
-![An env_state timeline: after an On it is turning on for its Turn on time and still counts as off as a master, then it is on and its target gets On. After an Off it counts as off at once and its target gets Off when the Turn off time is over. An On while it turns off starts the full Turn on time again, and the target gets no Off | 480](../../assets/img/diagram-env-state.webp)
+![An env_state timeline: after an On it is turning on for its Turn on time and still counts as off as a master, then it is on and its target gets On. After an Off it counts as off immediately and its target gets Off when the Turn off time is over. An On while it turns off starts the full Turn on time again, and the target gets no Off | 480](../../assets/img/diagram-env-state.webp)
 
 *How an env_state turns on and off over time*
 
@@ -98,7 +98,7 @@ target can switch an `env_state`, or count with a [`game_counter`](../entities/g
 
 By default it reacts to players. Its flags add monsters (1), pushables (4) and everything else (8), and **No
 Clients** (2) leaves players out. It checks which entities have left every 0.1 seconds, and keeps track of up to 64
-entities at once. A player only counts while they are alive, so a player inside who dies, becomes a spectator or
+entities at the same time. A player only counts while they are alive, so a player inside who dies, becomes a spectator or
 leaves the server counts as having left. While its master is off, nothing fires, but it still keeps track of the
 entities that enter and leave.
 
