@@ -8,7 +8,7 @@ sets the amount of snow with the weather option, the client setting
 
 - **Name** (`targetname`) - Without a name, the snow is always on. With a name, it is a snow of its own that starts
   off unless you set **Start Active**, and triggering the entity switches it on or off, as the
-  [use type](../guide/trigger-modes.md) says, so every player sees the change at once. See
+  [use type](../guide/trigger-modes.md) says, so every player sees the change immediately. See
   [Common keys](common-keys.md#targetname)
 - **Snowflakes per update** (`intensity`) [[ported:featureful]] - Sets how many snowflakes each update makes, spread
   within 1024 units around each player's view, up to 1000, and anything above 1000 works like 1000. Default 512
@@ -61,7 +61,7 @@ sets the amount of snow with the weather option, the client setting
 - The wind keys work like the keys **Wind X**, **Wind Y**, **Rand X** and **Rand Y** of Spirit of Half-Life's
   `rain_modify`, and SBO also accepts their key names `m_flWindX`, `m_flWindY`, `m_flRandX` and `m_flRandY`
 - You can change every key and flag while the map runs with a [`trigger_changevalue`](trigger_changevalue.md) or a
-  [`trigger_copyvalue`](trigger_copyvalue.md), and every player sees the change at once. Setting **Start Active**
+  [`trigger_copyvalue`](trigger_copyvalue.md), and every player sees the change immediately. Setting **Start Active**
   this way switches a snow with a **Name** on, and clearing it switches the snow off
 - Only the first `env_snow` without a name counts, and more of them do nothing. If a map has an
   [`env_rain`](env_rain.md) and an `env_snow` without names, it gets the rain and no snow
