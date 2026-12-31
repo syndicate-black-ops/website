@@ -13,6 +13,9 @@ the `calc_` entity reads its own keys and returns the result. Each of those keys
 If you haven't used locus keys yet, start with the [Locus guide](locus.md). See
 [Locus system](../mapping/guide/locus.md#calculation-entities) for what each `calc_` entity returns.
 
+To see all five setups in J.A.C.K., open
+<SdkFile path="sdk/examples/maps/co_example_calc/co_example_calc.map" />.
+
 ## How a chain is worked out
 
 When an entity needs a locus key's value, it asks the entity named there, which asks the entities named in its own
