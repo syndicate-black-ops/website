@@ -35,7 +35,7 @@ up.
   times per second, even if their **Framerate** is higher
 - The picture updates less often on a screen that looks small to the player
 - A [`trigger_changevalue`](trigger_changevalue.md) can change **Framerate** while the map is running
-- Cameras can show a player about 230 entities at once, such as monsters and doors. Entities near the player count
+- Cameras can show a player about 230 entities at the same time, such as monsters and doors. Entities near the player count
   toward this limit and always come first. If there are too many, cameras show other players first, and some of the other
   entities are missing from the picture
 - The picture shows the fog where the camera is, for example inside an [`env_fogzone`](env_fogzone.md), instead of the
