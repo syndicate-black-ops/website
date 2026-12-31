@@ -17,6 +17,9 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Added `Start Off` flag to `func_playerclip` and `func_monsterclip`
 - Added `movewith` support to `func_playerclip` and `func_monsterclip`
 - Added `All monsters` flag to `func_monsterclip`
+- New entity `func_particlevolume`: fills a brush of any shape with Aurora particles
+- Added `facepitch` and `faceyaw` to Aurora particle scripts for particles that lie flat or face a fixed direction
+- Improved look of `mist.aur` and `steamvent.aur`
 
 ## [2.4.2]
 

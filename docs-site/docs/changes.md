@@ -403,6 +403,11 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
     player's screen
   - New entity [`func_prop_zone`](mapping/entities/func_prop_zone.md): a special brush entity used with `env_static`,
     `env_model` and `env_sky` to show only to players inside the area
+  - New entity [`func_particlevolume`](mapping/entities/func_particlevolume.md): fills a brush of any shape with Aurora
+    particles
+  - Added `facepitch` and `faceyaw` to [Aurora particle scripts](mapping/features/particles.md) for particles that lie
+    flat or face a fixed direction
+  - Improved look of `mist.aur` and `steamvent.aur`
   - [`env_elight`](mapping/entities/env_elight.md): a dynamic light that lights models only
   - [`env_entity_glow`](mapping/entities/env_entity_glow.md) draws an outline or a soft halo around models and brush
     entities, also through walls and floors, to mark an objective or anything else players should find
