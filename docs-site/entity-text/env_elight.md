@@ -68,8 +68,9 @@ light reaches every model in its range, players and monsters passing by too, and
 ## Notes
 
 - A light inside a model only lights the inner faces of the model, so the model looks dark
-- Each player's game has 64 entity lights, and muzzle flashes and other effects use them too. At most 32 of them can
-  be `env_elight` lights at the same time, and a light whose place an effect took comes back within half a second
+- Each player can see up to 64 entity lights, including muzzle flashes and other effects. Up to 32 can
+  come from `env_elight` entities. If an effect temporarily replaces one of these lights, the light
+  returns within half a second
 - If **Entity to follow** names an entity that doesn't exist, the light stays off, and with `developer 1` set in the
   console, the console reports it
 - If [`trigger_changevalue`](trigger_changevalue.md) or [`trigger_copyvalue`](trigger_copyvalue.md) changes
