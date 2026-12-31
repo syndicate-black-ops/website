@@ -1,5 +1,5 @@
 ---
-description: "Your loadout is what you spawn with in Co-op and Bounty Killer: a blade, a light weapon, a heavy weapon, a cyberware, an equipment item, your armor and your agent."
+description: "Your loadout is what you spawn with in Co-op and Bounty Killer: a blade, a light weapon, a heavy weapon, a cyberware, an equipment item, your armor choice, and your agent choice (male or female)."
 ---
 
 # Loadout
@@ -95,7 +95,7 @@ spectator. A spectator who comes back keeps their launcher only if one is still 
 | Medikit | Gives you the [medikit](weapons-and-items.md#medikit) |
 | Adrenaline surge | +75 health when you spawn |
 | Assassin | A full kit, described [below](#assassin) |
-| Cyber eyes | Night vision, which you turn on and off with the night vision key (Default: <kbd>J</kbd>) |
+| Cyber eyes | Press the night vision key (Default: <kbd>J</kbd>) to turn night vision on or off |
 
 ![The courtyard at night, then the same view with night vision on: a green tint and a red light on the wall ahead](../assets/img/cyber-eyes.webp)
 
@@ -112,10 +112,12 @@ Assassin gives you:
 - the .444k Bear killer, with one magazine and 3 spare rounds
 - the medikit, grenades and satchels
 - the armor skin, with 50 armor and its speed penalty of −30
-- the cloak, which you turn on and off with the cloak key (Default: <kbd>P</kbd>)
+- the cloak
 - the [Cyber eyes](#cyberware) and the [Targeting system](#cyberware)
 - in Co-op, speed +25 and +50 health when you spawn
 - in Bounty Killer, speed +300 and 150 health when you spawn
+
+Press the cloak key (Default: <kbd>P</kbd>) to turn the cloak on or off.
 
 How well the cloak hides you depends on what you are doing, and your weapon fades with you so you can see how hidden
 you are. Monsters see a cloaked player within these ranges:
