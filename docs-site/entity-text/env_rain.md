@@ -8,7 +8,7 @@ sets the amount of rain with the weather option, the client setting
 
 - **Name** (`targetname`) - Without a name, the rain is always on. With a name, it is a rain of its own that starts
   off unless you set **Start Active**, and triggering the entity switches it on or off, as the
-  [use type](../guide/trigger-modes.md) says, so every player sees the change at once. See
+  [use type](../guide/trigger-modes.md) says, so every player sees the change immediately. See
   [Common keys](common-keys.md#targetname)
 - **Raindrops per update** (`intensity`) [[ported:featureful]] - Sets how many raindrops each update makes, spread
   within 400 units around each player's view, up to 1000, and anything above 1000 works like 1000. Default 150
@@ -65,7 +65,7 @@ sets the amount of rain with the weather option, the client setting
   `rain_modify`, and SBO also accepts their key names `m_flWindX`, `m_flWindY`, `m_flRandX` and `m_flRandY`. The
   slant also depends on the falling speed, so a fast raindrop slants less than a slow one with the same wind
 - You can change every key and flag while the map runs with a [`trigger_changevalue`](trigger_changevalue.md) or a
-  [`trigger_copyvalue`](trigger_copyvalue.md), and every player sees the change at once. Setting **Start Active**
+  [`trigger_copyvalue`](trigger_copyvalue.md), and every player sees the change immediately. Setting **Start Active**
   this way switches a rain with a **Name** on, and clearing it switches the rain off
 - Only the first `env_rain` without a name counts, and more of them do nothing. If a map has an `env_rain` and an
   [`env_snow`](env_snow.md) without names, it gets the rain and no snow
