@@ -1,7 +1,7 @@
 ---
-description: "A multi_alias is one name for several entities at once, or for a random choice among them, used as *name in a Target."
+description: "A multi_alias is one name for several entities, or for a random choice among them, used as *name in a Target."
 ---
-A `multi_alias` is one name for several entities at once, or for a random choice among them. If you write `*` and its
+A `multi_alias` is one name for several entities, or for a random choice among them. If you write `*` and its
 name in a **Target**, such as `*all_lights`, the game uses every entity it names. See [Entity
 triggering](../guide/entity-triggering.md#aliases) for more details.
 
