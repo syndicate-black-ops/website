@@ -1,13 +1,15 @@
-A `game_timer` shows a countdown timer on the HUD, with a caption and a progress bar if you set them. It fires targets
-when the time is up, when the warn time is reached, and when it pauses or resumes.
+A `game_timer` counts down on the HUD and fires a target when time runs out. You can add a caption and a
+progress bar, or fire other targets when the timer warns players, pauses or resumes.
 
-![A game_timer counting down, and in its warning time in red](../../assets/img/screens/game-timer.webp)
+![The HUD timer before and after it turns red](../../assets/img/screens/game-timer.webp)
 
-*A countdown, and the same countdown in red in its warning time*
+*The timer turns red to warn players that time is running out*
 
-A trigger with the [use type](../guide/trigger-modes.md) On turns the timer on and starts it, Off turns it off and hides
-it, and Toggle does one or the other. Only one timer shows on the HUD at a time, the first one in the map's entity list
-that is on. A [`game_counter_set`](game_counter_set.md) sets its time, with its **New Value** as the seconds left.
+Use the [use type](../guide/trigger-modes.md) On to start the timer and Off to stop and hide it. Toggle switches
+it on or off. If several timers are on, the HUD shows the first one in the map's entity list.
+
+To set the time left, trigger a [`game_counter_set`](game_counter_set.md) that targets the timer. Set
+**New Value** to the number of seconds left.
 
 ## Attributes
 
@@ -42,8 +44,8 @@ that is on. A [`game_counter_set`](game_counter_set.md) sets its time, with its 
   edge, and -1 centers it
 - **HUD Y Override** (`y`) - Sets where the timer is down the screen, from 0 for the top up to 1 for the bottom, and -1
   puts it near the top
-- **Timer Caption** (`timer_caption`) - Sets a text under the time, where `\n` starts a new line and `#Token` is a
-  text from the game's language files
+- **Timer Caption** (`timer_caption`) - Sets the caption above the time. Use `\n` to start a new line or `#Token`
+  to look up the caption in the game's language files
 - **Caption Width** (`caption_width`) - Sets how wide the caption gets before it wraps to a new line, in pixels on a
   screen 1080 pixels high, scaled for other screens, and 0 means it never wraps
 - **Caption Lines** (`caption_lines`) - Sets the most lines of caption shown, from 1 up to 4, and text beyond them
