@@ -95,7 +95,7 @@ With a fade time, the model grows or shrinks smoothly, and its box and hitboxes 
 ## See also
 
 - [`env_render`](../entities/env_render.md) - changes the scale, with or without a fade
-- [`trigger_changevalue`](../entities/trigger_changevalue.md) - changes the `scale` key at once
+- [`trigger_changevalue`](../entities/trigger_changevalue.md) - changes the `scale` key immediately
 - [`env_sprite`](../entities/env_sprite.md) - shows a sprite or a model
 - [Props, models and fades](props-and-fades.md) - models as scenery and fades
 - [Entity keyvalues](../guide/entity-keyvalues.md) - the keys many entities share
