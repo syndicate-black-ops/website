@@ -1,9 +1,9 @@
-An `env_particle` shows a particle effect of the Aurora particle system, such as smoke, steam, sparks or fire. The
-effect is a script file, `aurora/<name>.aur`, and each player's game draws it, but only with the OpenGL renderer.
+An `env_particle` emits particles from one point to create effects such as smoke, steam, sparks or fire.
+Choose an Aurora script in `aurora/<name>.aur` to set how the effect looks. Players need OpenGL to see it.
+Spectators, players who join later and anyone watching a demo see the current effect.
 
-Players who join later, spectators and demos see the effects as they are at that moment.
-
-An effect in the sky room of a 3D sky shows in the sky. See [`env_sky`](env_sky.md#how-it-works) for more details.
+To show the effect in a 3D sky, place the entity in the sky room.
+See [`env_sky`](env_sky.md#how-it-works) for more details.
 
 ## Attributes
 
@@ -35,7 +35,7 @@ An effect in the sky room of a 3D sky shows in the sky. See [`env_sky`](env_sky.
 
 ## See also
 
-- [`func_particlevolume`](func_particlevolume.md) - fills a brush with the particles of a script
+- [`func_particlevolume`](func_particlevolume.md) - emits particles throughout a brush
 - [Particles](../features/particles.md) - Aurora scripts and how to make them
 
 ## Changes since 1.38
