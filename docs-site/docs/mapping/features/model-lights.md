@@ -1,18 +1,17 @@
 ---
-description: "Three entities change how models are lit while the map runs."
+description: "By default, the game lights players, monsters and props using the lightmap on the floor beneath them."
 ---
 
 # Lights on models
 
-Three entities change how models are lit while the map runs: a dynamic light, a light for models only, and a marker
-that a model takes its lighting from. Without them, a model such as a monster, a player or a prop takes its light from
-the compiled lightmap of the floor under it.
+By default, the game lights players, monsters and props using the lightmap on the floor beneath them.
+You can add a light that moves with an entity or choose a different spot to sample the lighting.
 
 | Entity | What it lights |
 |---|---|
-| [`env_dlight`](../entities/env_dlight.md) | A dynamic light, which lights the walls, the floor and the models around it |
-| [`env_elight`](../entities/env_elight.md) [[ported:spirit]] | An entity light, which lights only the models around it |
-| [`info_light_origin`](../entities/info_light_origin.md) | A marker, not a light: a model can take its lighting from this marker instead of the floor under it |
+| [`env_dlight`](../entities/env_dlight.md) | Lights nearby walls, floors and models |
+| [`env_elight`](../entities/env_elight.md) [[ported:spirit]] | Lights only nearby models |
+| [`info_light_origin`](../entities/info_light_origin.md) | Marks where the game samples the lighting for a model |
 
 ## env_dlight or env_elight?
 
@@ -35,8 +34,8 @@ attachments of a model come from its QC file. See
 If you leave **Radius** empty, it is 80 units for an `env_dlight` and 64 units for an `env_elight`. If you leave
 **Light color** empty, it is white for both.
 
-Each player's game has 32 dynamic lights and 64 entity lights, and it shares them with muzzle flashes, rockets and
-other effects.
+Each player can see up to 32 dynamic lights and 64 entity lights at a time. Muzzle flashes, rockets and other
+effects count toward these limits.
 
 ![Scientists lit red, green and blue by three env_elight; the floor and the walls stay dark](../../assets/img/screens/elight-colors.webp)
 
