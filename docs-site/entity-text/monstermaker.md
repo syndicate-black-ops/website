@@ -29,12 +29,12 @@ its **Number of Monsters**. It can pass names, paths, weapons, flags and any oth
   monster for good, and the children keys don't reach the Fed
     - If you leave this key empty, the game removes the maker when the map starts and writes a line in the server
       console
-- **Number of Monsters** (`monstercount`) - Sets how many monsters the maker makes in all, where -1 means no limit.
+- **Number of Monsters** (`monstercount`) - Sets the total number of monsters to spawn. Set it to -1 for no limit.
   The server setting [`mp_makermon`](../../server/settings.md#monsters) changes this number and **Max live
   children**, and [`mp_speedmon`](../../server/settings.md#monsters) changes the **Frequency**. You set both in
   `server.cfg` or in the server console
     - If you leave this key empty, there is no limit
-- **Children's body** (`body`) - Gives every monster the maker makes this body, such as the head of a Scientist or
+- **Children's body** (`body`) - Sets the body for each monster it spawns, such as the head of a Scientist or
   the look of a Sectum. Feds and Zombie Grunts keep their own body, because their body also sets their gun
     - If you leave this key empty or set 0, each monster keeps its own body
 - **Children's scale** (`scale`) - Gives every monster the maker makes this [model scale](../features/model-scale.md)
@@ -54,7 +54,7 @@ its **Number of Monsters**. It can pass names, paths, weapons, flags and any oth
 - **Warpball** (`warpball`) - Names an [`env_warpball`](env_warpball.md) that plays where each monster appears
 - **Warp at monster's...** (`impulse`) - Sets where on the new monster the warpball plays
 - **Delay before spawn** (`spawndelay`) - Sets how many seconds pass between the warpball and the monster appearing
-    - If you leave this key empty or set 0, the monster appears at once
+    - If you leave this key empty or set 0, the monster appears immediately
 - **Delay after blocked** (`delay_after_blocked`) - Sets how many seconds the maker waits before it tries again when
   something stood on the spot
     - If you leave this key empty, it waits the **Frequency**
@@ -122,9 +122,10 @@ because a new value could need a file that the map hasn't loaded.
   monster as soon as one is free again, and only then fires **Target On Release**. With **Cyclic**, it keeps its
   triggers until then, up to **Number of Monsters** and **Max live children**
 - The corpses of the maker's monsters fade out, except when **Number of Monsters** is 1
-- The server can make **Number of Monsters** and **Max live children** half as large, but never below 1, twice or
-  three times as large, and it can make the **Frequency** delay twice as long, half or a third as long, or turn every
-  maker off. A maker that is turned off this way makes nothing, and it starts again when the setting changes back
+- `mp_makermon` can halve, double or triple **Number of Monsters** and **Max live children**. Halving a positive
+  limit never reduces it below 1
+- `mp_speedmon` changes the delay between spawns. Double speed halves the delay and triple speed cuts it to a third.
+  Half speed doubles the delay. Setting it to -1 stops spawning until you change the setting again
 - Once the map runs, [`trigger_changevalue`](trigger_changevalue.md) and [`trigger_copyvalue`](trigger_copyvalue.md)
   can only set **Monster Type** to a class that the map already loads, which is a class the map places, one that
   another maker makes, or a morph monster, and on a maker with `#` keys they can't change it at all. A refused change
