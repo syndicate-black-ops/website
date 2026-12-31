@@ -214,8 +214,8 @@ Grass grows on textures with the material A, such as the SBO texture `666GRASS2`
 | `grassMinHeight` | Grass: minimum height | 4 to 256 | `16` |
 | `grassMaxHeight` | Grass: maximum height | 4 to 256 | `32` |
 
-Each player's game grows the grass around that player, with up to 3000 pieces at a time. The grass fades out
-toward the fade distance.
+The game draws up to 3000 clumps of grass around each player. The grass fades out as it approaches the distance
+you set in `grassFadeDist`.
 
 ![Grass pieces on a 666GRASS2 floor, with grassDensity 1000 and grassFadeDist 800: the pieces thin out toward the back wall](../../assets/img/grass.webp)
 
