@@ -1,9 +1,9 @@
-A `color_correction` changes the colors of the 3D view, like the entity of the same name in Source games. It can make
-the view black and white, noir, sepia, night, a warm sunset or a toxic green, or apply any color grade you make in an
-image editor and save as a lookup table file.
+Use a `color_correction` to change the colors of the scene. For example, you can give the scene a green tint
+or turn the whole scene black and white. As in Source, you can also load a lookup table you made in
+an image editor.
 
-The look covers the whole map, or it gets stronger the nearer the player's view is to the entity. The HUD, the
-crosshair, messages, screen fades, [`env_overlay`](env_overlay.md) pictures and menus keep their own colors.
+The effect can cover the whole map or get stronger as the camera approaches the entity. The HUD, crosshair,
+messages, screen fades, [`env_overlay`](env_overlay.md) images and menus keep their original colors.
 
 ![The same test room without color correction and with the seven looks of the table below: black and white, noir, sepia, night, golden hour, toxic and dream](../../assets/img/screens/cc-looks.webp)
 
