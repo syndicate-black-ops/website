@@ -1,12 +1,12 @@
 ---
-description: "A game_messagebox opens a box with text in the middle of the screen when you trigger it, for one player or for every player."
+description: "Trigger a game_messagebox to show a message to one player or everyone."
 ---
-A `game_messagebox` opens a box with text in the middle of the screen when you trigger it, for the player who started
-the chain of triggers or for every player.
+Trigger a `game_messagebox` to show a message to one player or everyone. If you show it to one player,
+only the player who started the trigger chain sees it.
 
-While a box is open, the player has a mouse cursor, so they can't aim, fire or change weapons, but they can still
-walk. They close the box with its **Close** button, ++enter++ or their primary attack key, and a long text gets a
-scroll bar, which the mouse wheel, ++page-up++ and ++page-down++ also scroll.
+While the box is open, players can walk and use the mouse cursor, but can't aim, fire or change weapons.
+They can scroll long messages with the mouse wheel, ++page-up++ or ++page-down++. To close the box,
+they can click **Close**, press ++enter++ or use primary attack.
 
 ![A message box in game: the about box of co_sbo_showcase](../../assets/img/screens/message-box.webp)
 
