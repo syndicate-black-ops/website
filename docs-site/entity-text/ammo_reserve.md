@@ -1,4 +1,4 @@
-An `ammo_reserve` is an ammo box that gives a player ammo of every SBO ammo type at once when they touch it. The box
+An `ammo_reserve` is an ammo box that gives players every type of ammo when they touch it. The box
 is used up when a player picks it up, and it doesn't come back.
 
 How much ammo it gives depends on whether the map has a [`Limitator`](Limitator.md):
