@@ -37,7 +37,7 @@ after it.
 - **Starting Frame** (`framestart`) - Sets the frame of the sprite the beam starts with
 - **Strike again time** (`StrikeTime`) - With a **Life** above 0, sets how many seconds pass between the end of one
   strike and the start of the next. With **Random Strike**, it is the longest time, and each wait is random
-    - If you leave this key empty, it is 0 and each strike follows the last one at once
+    - If you leave this key empty, there is no delay between strikes
 - **Damage / second** (`damage`) - Sets how much damage the beam deals per second to what it touches. A beam with a
   **Life** above 0 deals this amount once at each strike
 
