@@ -31,13 +31,13 @@ on.
 
 ## Not every key changes what you see
 
-A key the entity reads each time it uses it changes the entity at once, which is true for `health`, `rendercolor`,
-`renderamt`, `target`, `message`, `speed` and many more. For example, if you change a door's `target`, the door fires
-the new target the next time it opens. If an entity only reads a key when it spawns, such as a door's `lip`, a change
-sets the stored value but doesn't change what the entity does.
+Changes to keys such as `health`, `rendercolor` and `renderamt` take effect immediately. If you change a door's
+`target`, the door fires the new target the next time it opens. A door only reads `lip` when it spawns, so changing
+it later has no effect on how far the door moves.
 
-The entities refuse the `model` key and the sound keys, because the game can't load a new file while the map runs,
-and they also refuse `classname`. See [What can change](../mapping/guide/changing-keys.md#what-can-change) for the
+You can't change `model` or `classname` or load a new sound while the map runs. You can switch an
+[`ambient_generic`](../mapping/entities/ambient_generic.md) to a WAV file the map has already loaded. You can't
+switch to or from an MP3. See [What can change](../mapping/guide/changing-keys.md#what-can-change) for the
 full list.
 
 ## Setup 1: a sign that counts button presses
@@ -71,7 +71,7 @@ A sign above a button shows how often players have pressed it, for example "Pres
 </Flow>
 
 Each press adds 1 to `$i_presses`, then `label` writes "Presses: " back onto the sign (with the space from **Append
-spaces**), and `show` adds the count to the end of the text. Every player sees the new text at once.
+spaces**), and `show` adds the count to the end of the text. Every player sees the new text immediately.
 
 ![The sign above the button counts each press: Presses: 0, 1, 2, 3](../assets/img/clips/press-counter.webp)
 
@@ -124,9 +124,9 @@ the map starts, and with a **Copy interval** of 0, it copies every frame.
 - If the monitored entity or the monitored key of a `trigger_condition` is empty, it removes itself at its first
   check, and with `developer 1` set in the console, the console shows a message
 - A `trigger_condition` passes itself on as the activator, unless you set its flag **Keep activator**
-- In constant mode with "Result has changed", the first check counts the last result as true, so a first result that
-  is true fires nothing, and a first result that is false fires the false target at once. Set **Ignore initial
-  result** if you don't want the first check to fire
+- In constant mode with "Result has changed", the game assumes the previous result was true. If the first check
+  returns false, the false target fires immediately. If it returns true, nothing fires. Set **Ignore initial result**
+  to skip firing either target on the first check
 - A division by zero leaves the key as it was, and with `developer 1` set in the console, the console shows a message
 - A `trigger_copyvalue` without **Multiple destinations** only writes to the first entity with the destination name
 
