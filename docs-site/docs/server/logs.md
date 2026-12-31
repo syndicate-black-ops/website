@@ -1,9 +1,10 @@
 # Server logs
 
-When you turn logging on with `log on` in the server console or `server.cfg`, the server writes the game's events to
-its log files in `syndicate/logs/` and to the console. Each line starts with the date and time, such as
-`L 11/02/2026 - 20:15:03: `, and a player appears as `"<name><<user id>><<Steam ID>><<user id>>"`, for example
-`"Fed<12><STEAM_0:1:23456><12>"`.
+Type `log on` in the server console or add it to `server.cfg` to log game events. The server writes each
+event to the console and to a file in `syndicate/logs/`.
+
+Each line starts with the date and time, such as `L 11/02/2026 - 20:15:03: `. The log identifies players
+as `"<name><<user id>><<Steam ID>><<user id>>"`, for example `"Fed<12><STEAM_0:1:23456><12>"`.
 
 ## Players
 
