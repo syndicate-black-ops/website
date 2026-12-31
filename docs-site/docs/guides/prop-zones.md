@@ -59,7 +59,7 @@ Players in the canyon see its props, and when they walk onto the glacier, the ca
 A jumping player's eyes reach about 110 units above the floor, so make each zone taller than that, or players can jump
 out of it.
 
-## Setup 2: seeing two areas at once
+## Setup 2: seeing two areas at the same time {#setup-2-seeing-two-areas-at-once}
 
 Players in the cave passage between the canyon and the glacier see the props from both.
 
