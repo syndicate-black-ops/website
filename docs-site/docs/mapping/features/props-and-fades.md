@@ -1,14 +1,12 @@
 ---
-description: "Props, models and fades fill your map with scenery models and let you fade any entity in or out."
+description: "Use env_static for scenery and env_model for props that switch between two animations."
 ---
 
 # Props, models and fades
 
-Props, models and fades fill your map with scenery models and let you fade any entity in or out. An
-[`env_static`](../entities/env_static.md) shows a model at almost no cost to the server, and an
-[`env_model`](../entities/env_model.md) gives a model two animated states that a trigger switches between. An
-[`env_render`](../entities/env_render.md) changes how the game draws other entities, immediately or with a smooth
-fade.
+Use [`env_static`](../entities/env_static.md) for scenery and [`env_model`](../entities/env_model.md) for props
+that switch between two animations. To fade an entity in or out, target it with an
+[`env_render`](../entities/env_render.md).
 
 | Entity | What it is |
 |---|---|
@@ -18,15 +16,14 @@ fade.
 
 ## `env_static`
 
-An `env_static` is a model that costs the server almost nothing. It doesn't count toward the engine's limit on
-models in a map, because players download the model file as a plain file. It uses no network traffic while the map
-runs, and a prop without a name doesn't count toward the engine's limit on entities in a map. An `env_static` isn't
-solid, so players, monsters and bullets go through it.
+The game downloads an `env_static` model as a regular file, so it doesn't use a model slot. Each player's game
+draws the prop locally, without network traffic during play. An unnamed prop doesn't use an entity slot on
+the server either. Players, monsters and bullets pass through it.
 
-When you trigger a named prop, it shows or hides for every player, and the [use types](../guide/trigger-modes.md) On
-and Off set that state. The flag **Start invisible** (2) makes it start hidden, and players who join later see each
-prop in its current state. With the flag **In the 3D sky** (4), the prop shows in the sky room of an `env_sky`. See
-[3D sky](sky.md) for more details.
+Give the prop a name to show or hide it for everyone with a [trigger](../guide/trigger-modes.md). Set
+**Start invisible** (2) to hide it when the map loads. Players joining later see its current state.
+
+Set **In the 3D sky** (4) to display the prop in the sky room. See [3D sky](sky.md) for more details.
 
 | Key | Description | Default |
 |---|---|---|
