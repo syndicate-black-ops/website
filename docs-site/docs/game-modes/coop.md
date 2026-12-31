@@ -41,7 +41,7 @@ they join the next round once they choose a loadout. A server can also make ever
 
 At the start of a round:
 
-- Every player with a loadout spawns at a spawn point of the active spawn zone, with the weapons of their loadout
+- Players who chose a loadout spawn in the active zone with their chosen weapons
 - The screen shows **ROUND START**
 - Players can walk through each other for 15 seconds by default
 
@@ -51,14 +51,12 @@ in the spawn zone the map last moved them to. A map can put some of its entities
 
 ### Losing a round
 
-A player who dies spectates until the next round. The team loses the round when one of these happens:
+If you die, you spectate until the next round. By default, the team loses when everyone is dead.
 
-- Nobody is alive anymore
-- The number of players who died reaches the server's share of the players who started the round, rounded down
-
-By default the share is all of them, so the round is lost when every player of the round is dead. A server can set a
-smaller share, such as half, which with 5 players means the round is lost after 2 deaths, and with a share of 0, the
-round is lost when the first player dies.
+The server can lower the percentage of players who have to die for the team to lose (`mp_hardcore`).
+The game counts the players who started the round, applies the percentage and rounds down. For example,
+with 5 players and `mp_hardcore` set to 50 in the server console, the second death ends the round.
+Even at 0, someone has to die first.
 
 After a lost round, the screen shows **FAILED ROUND** and the next round starts 5 seconds later. A player who goes to
 spectator mode, leaves the server or becomes the [Game Master](#game-master) during a round stops counting for that
