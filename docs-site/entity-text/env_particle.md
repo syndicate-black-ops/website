@@ -35,6 +35,7 @@ An effect in the sky room of a 3D sky shows in the sky. See [`env_sky`](env_sky.
 
 ## See also
 
+- [`func_particlevolume`](func_particlevolume.md) - fills a brush with the particles of a script
 - [Particles](../features/particles.md) - Aurora scripts and how to make them
 
 ## Changes since 1.38
