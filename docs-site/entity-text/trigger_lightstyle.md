@@ -12,8 +12,8 @@ See [Light styles](../features/light-styles.md) for how light styles work.
 - **Custom appearance** (`pattern`) - Sets your own appearance as letters from `a` for dark to `z` for bright, and `m`
   is normal. The pattern plays at 10 letters a second, and if you set one, the entity ignores **New appearance**
     - The entity drops other characters, reads capitals as small letters and keeps only the first 63 letters
-- **Fade time** (`m_iFade`) - Sets how many seconds the light takes to reach the new appearance, and 0 changes it at
-  once
+- **Fade time** (`m_iFade`) - Sets how many seconds the light takes to reach the new appearance.
+  Setting it to 0 changes the appearance immediately
 - **Hold time** (`m_iWait`) - Sets how many seconds the new appearance lasts before the light goes back to its own.
   Decimals such as 0.6 work
     - If you leave this key empty or set -1, the new appearance stays
@@ -37,7 +37,7 @@ See [Light styles](../features/light-styles.md) for how light styles work.
 
 ## See also
 
-- [`global_light_control`](global_light_control.md) - sets a pattern on many lights at once
+- [`global_light_control`](global_light_control.md) - sets a pattern on multiple lights together
 - [Light styles](../features/light-styles.md) - how light styles and patterns work
 
 ## Changes since 1.38
