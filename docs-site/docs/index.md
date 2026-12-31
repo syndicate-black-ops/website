@@ -1,13 +1,14 @@
 ---
-description: "Syndicate Black Ops (SBO) is a multiplayer mod for Half-Life, and these pages cover how to play it, how to run a server for it and how to make your own maps for it."
+description: "Syndicate Black Ops (SBO) is a multiplayer mod for Half-Life."
 ---
 
 # Welcome
 
-Syndicate Black Ops (SBO) is a multiplayer mod for Half-Life, and these pages cover how to play it, how to run a
-server for it and how to make your own maps for it. SBO 2.0.0 rebuilt large parts of the game, with completely
-revamped menus, a chat reimplemented in VGUI2, native Linux support, an in-game updater, a long list of bug fixes,
-and many new entities and features for level designers.
+Syndicate Black Ops (SBO) is a multiplayer mod for Half-Life. Here you can learn how to play, run a server
+or make your own maps.
+
+SBO 2.0.0 introduced new menus, a VGUI2 chat window, native Linux support and an in-game updater. It also
+fixed many bugs and added new entities and features for level designers.
 
 ## What is Syndicate Black Ops?
 
