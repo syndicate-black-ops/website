@@ -1,12 +1,12 @@
 ---
-description: "A locus key can hold the name of another entity instead of a fixed value, and the game asks that entity for the value each time it needs one, so a position, direction or number can follow a player, a monster or a calculation while the map runs."
+description: "A locus key lets you use another entity's position, direction or a number it supplies."
 ---
 
 # Locus system [[ported:featureful spirit]]
 
-A locus key can hold the name of another entity instead of a fixed value, and the game asks that entity for the value
-each time it needs one, so a position, direction or number can follow a player, a monster or a calculation while the
-map runs. See the [Locus guide](../../guides/locus.md) for small setups you can build step by step.
+A locus key lets you use another entity's position, direction or a number it supplies. Put the entity's name
+in the key. The game looks up the value each time it needs it, so an explosion can follow a moving player.
+See the [Locus guide](../../guides/locus.md) for examples.
 
 ![The Object Properties window of an env_explosion: the key Position [LP] (blank = here) is set to overhead, the name of a calc_position](../../assets/img/editor/locus-position-key.webp)
 
@@ -71,7 +71,7 @@ of 0 0 0, or the number 0. The value doesn't fail, so this mistake is hard to sp
 
 A value fails when the key names an entity that doesn't exist, when `*player` names no player, or when a `calc_`
 entity can't work out its value, such as after a division by zero or with a result that is too large. If a value
-fails, the entity that asked does nothing that time. With `developer 1` set in the console, the console shows a line
+fails, the entity that asked does nothing that time. With `developer 1` set in the console, the game shows a line
 such as `env_explosion "boom" has bad or missing [LP] value "spot"`.
 
 ## Calculation entities
