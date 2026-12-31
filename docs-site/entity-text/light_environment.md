@@ -1,5 +1,5 @@
-A `light_environment` is the sun, which the map compiler uses to light every face that sees the sky. Its color, its
-brightness and its angle also light the models in the game.
+A `light_environment` sets the angle, color and brightness of sunlight. The map compiler lights surfaces
+that face the sky. The game uses the same settings to light models.
 
 ## Attributes
 
@@ -8,18 +8,15 @@ brightness and its angle also light the models in the game.
 - **Pitch** (`pitch`) - Sets the up and down angle of the sun, where a negative number points the sun down, and -90
   points straight down
     - If you leave this key empty, it is the pitch of **Pitch Yaw Roll**, and 0 puts the sun level with the horizon
-- **Brightness** (`_light`) - Sets the color of the sun, as R G B, and its brightness. It also sets the light of the
-  models in the game, the engine setting `sv_skycolor`, which the map sets from this key and which stays on when a
-  sun with a name is dark
-- **Sun Spread Angle** (`_spread`) - Sets the angle in degrees over which the map compiler spreads the sunlight for
-  soft sun shadows, where 0 gives hard shadows. ZHLT doesn't read it
-- **Ambient Color** (`_diffuse_light`) - Sets the color and the brightness the map compiler gives the light of the
-  sky around the sun
-    - If you leave this key empty, it is the light of the sun
-- **Sun Diffuse** (`_diffuse_light2`) - Sets the color and the brightness of the light from the part of the sky
-  opposite the sun. The map compiler blends the sky light from **Ambient Color** near the sun into this color on the
-  other side. ZHLT doesn't read it
-    - If you leave this key empty, it is **Ambient Color**
+- **Brightness** (`_light`) - Sets the sun's color as R G B and its brightness. The game uses this color
+  for `sv_skycolor`, so models stay lit even when you switch off a named sun
+- **Sun Spread Angle** (`_spread`) - Sets how far the compiler spreads the sunlight, in degrees. Increase the
+  angle for softer shadows or use 0 for sharp shadows. ZHLT ignores this key
+- **Ambient Color** (`_diffuse_light`) - Sets the color and brightness of the sky around the sun
+    - If you leave this key empty, the compiler uses the sunlight settings
+- **Sun Diffuse** (`_diffuse_light2`) - Sets the sky color and brightness opposite the sun. The compiler
+  blends from **Ambient Color** near the sun to this color on the opposite side. ZHLT ignores this key
+    - If you leave this key empty, the compiler uses **Ambient Color**
 - **Only Dynamic** (`_fake`) - Sets whether the map compiler lets the sun light the map's faces. ZHLT doesn't read it
     - No (empty) - The sun lights the faces and the models
     - Yes (1) - The sun only sets the light of the models
