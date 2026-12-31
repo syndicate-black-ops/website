@@ -19,7 +19,7 @@ Use the `CLIP` texture on every side of the brush. With any other texture, the b
 ## Examples
 
 - To close a passage until players finish an objective, put a `func_playerclip` named `passage_clip` across it, and
-  trigger `passage_clip` when the objective is done. Monsters can use the passage all the time
+  trigger `passage_clip` with the use type Off when the objective is done. Monsters can use the passage all the time
 - To put an invisible railing on a moving train, place `func_playerclip` brushes along the train's edge, and set
   **Move with** to the train's name. The railing stops players who walk against it, and shots pass through it
 
