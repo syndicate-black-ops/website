@@ -4,17 +4,19 @@ description: "A game_timer shows a countdown on every player's HUD."
 
 # HUD timer
 
-A [`game_timer`](../entities/game_timer.md) shows a countdown on every player's HUD. It triggers its targets when the
-warning time comes and when the time is up. It has the same keys,
-defaults and look as the `game_timer` of the Source version of SBO. GoldSrc has no inputs and outputs, so you control
-the timer with triggers and target keys instead.
+A [`game_timer`](../entities/game_timer.md) shows a countdown on every player's HUD. You can trigger one target
+when the warning starts and another when time runs out.
 
-On `co_sbo_showcase`, the tower has a 10-second countdown to the end of the mission. By default, the timer sits at the
-top center of the HUD with its caption above the time and the bar under it, and it turns red in its warning time.
+The timer looks and works like the one in the Source version of SBO. It uses the same keys and defaults.
+In GoldSrc, you control it with triggers and targets in place of Source's inputs and outputs.
 
-![The co_sbo_showcase tower countdown at 0:07 and, in its warning time, at 0:03 in red](../../assets/img/screens/game-timer.webp)
+By default, the timer appears at the top center of the HUD, with a caption above the time and a bar below it.
+The countdown turns red when the warning starts. In `co_sbo_showcase`, the tower timer counts down the last
+10 seconds of the mission.
 
-*A countdown, and the same countdown in red in its warning time*
+![The tower timer shows 0:07, then turns red with 0:03 left](../../assets/img/screens/game-timer.webp)
+
+*The countdown before and after the warning starts*
 
 ## Turning it on and off
 
