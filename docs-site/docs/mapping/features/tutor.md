@@ -1,15 +1,16 @@
 ---
-description: "Tutor messages are short hints in a small window on the player's screen."
+description: "Use env_tutor to show players a short hint with an icon and a sound."
 ---
 
 # Tutor messages [[ported:cs]]
 
-Tutor messages are short hints in a small window on the player's screen, with an icon, text and a sound, like the
-tutor of Counter-Strike: Condition Zero. An [`env_tutor`](../entities/env_tutor.md) shows them at the top right by
-default, or at any other position you choose. Each player has one window and a queue of waiting messages, so two hints
-never cover each other.
+Use [`env_tutor`](../entities/env_tutor.md) to show players a short hint with an icon and a sound.
+The message appears in the top right corner by default. You can move it anywhere on the screen.
 
-The spawn hall of `co_sbo_showcase` shows a centered tutor message each time you spawn.
+SBO uses the tutor window from Counter-Strike: Condition Zero. Each player sees one hint at a time.
+If you send another hint while one is still visible, the game can queue it for that player.
+
+In `co_sbo_showcase`, a hint appears in the center of your screen each time you spawn.
 
 ![A centered tutor message in the showcase spawn hall](../../assets/img/showcase-tutor.webp)
 
@@ -34,7 +35,7 @@ don't trigger them.
 
 ## Text
 
-The text can have a few placeholders, which the game of each player fills in:
+The game replaces these placeholders separately for each player:
 
 | You write | It shows |
 |---|---|
