@@ -1,13 +1,13 @@
 ---
-description: "An ambient_music plays MP3 music that every player hears anywhere on the map."
+description: "Use ambient_music to play an MP3 for everyone on the map."
 ---
 
 # Music and sound [[ported:sevenkewp svencoop]]
 
-An [`ambient_music`](../entities/ambient_music.md) plays MP3 music that every player hears anywhere on the map. An
-[`ambient_generic`](../entities/ambient_generic.md) has play modes that make a sound play once or loop, even against
-the loop points of its WAV file. Two of these modes add a linear falloff, so the sound gets quieter the farther each
-player is from it.
+Use [`ambient_music`](../entities/ambient_music.md) to play an MP3 for everyone on the map.
+For a sound that gets quieter as players move away, use [`ambient_generic`](../entities/ambient_generic.md)
+with one of the two linear falloff modes. You can also play a WAV file once or loop it regardless of the
+loop points in the file.
 
 ## `ambient_music`
 
@@ -20,17 +20,18 @@ It has these flags:
 - **Start Silent** (1) - The music doesn't start when the map loads
 - **Loop** (2) - The music starts again when it ends
 
-The game of each player plays the file with the MP3 player of the engine, at the MP3 volume that the player set in
-their options. Without **Start Silent**, the music starts when the map loads. A trigger starts the music when it is
-off, and stops it when it is on. Only one track plays at a time, so a second `ambient_music` that starts replaces
-the track. An `ambient_music` that stops ends the music only if its own track is playing. A player who joins hears
-the current track from its start. The file goes on the download list automatically.
+Players control the volume with the MP3 volume setting in their options. Music starts when the map loads unless
+you set **Start Silent**. Trigger the entity to start or stop playback.
+
+Only one track can play at a time. Starting a second `ambient_music` replaces the current track. Stopping the
+first entity won't interrupt the second track. Players who join later hear the current track from the beginning.
+The game adds the MP3 to the download list automatically.
 
 An `ambient_generic` with an `.mp3` file plays it in the same way, as music for every player. If you set its **Play
 Mode** to "Loop", it loops.
 
-The path must obey these rules. If it doesn't, the game removes the entity when the map loads, and with
-`developer 1` set in the console, the console shows an error:
+If the path is invalid, the game removes the entity when the map loads. Set `developer 1` in the console to see
+the error. Check the following before loading the map:
 
 - It is a path inside `sound/`, and it ends in `.mp3`
 - It has only letters, digits and `/ _ - .`, and no `..`
@@ -57,19 +58,20 @@ These keys of `ambient_generic` choose how a sound plays:
 A linear falloff sets the volume for each player by their distance to the entity. The sound is at full volume up to
 **Linear Min** and silent from **Linear Max**, and the entity ignores its radius flags. With **Play Everywhere**, the
 two falloff modes, "Play once, linear falloff" and "Loop, linear falloff", play like "Play once" and "Loop", without
-a falloff. For example, the lounge of `co_sbo_showcase` plays music in the mode "Loop, linear falloff" with **Linear Min** 1
+a falloff. For example, the music in the lounge on `co_sbo_showcase` uses "Loop, linear falloff" with **Linear Min** 1
 and **Linear Max** 3, so the music is at full volume within 256 units and silent at 768 units.
 
 ![A top view of the lounge music with Linear Min 1 and Linear Max 3: full volume up to 256 units from the ambient_generic, half volume at 512 units and silent from 768 units | 480](../../assets/img/diagram-music-falloff.webp)
 
 *How the music volume falls off with distance, seen from above*
 
-In the modes 1 to 6, the server starts the sound for each player. A player who joins gets the sound one second after
-joining. If you make a WAV file without loop points loop, it starts again when a player comes into range. With
-`developer 1` set in the console, the console shows a line about such a file. If the game can't read the length of a
-WAV file, the file plays in the mode "Default", and with `developer 1` set in the console, the console shows an
-error. A WAV file loops smoothly only if it has loop points. See
-[Looping a sound](https://developer.valvesoftware.com/wiki/Looping_a_sound) for more details.
+In modes 1 to 6, the server starts playback for each player separately. Players who join later hear the sound
+one second after joining.
+
+For a smooth loop, use a WAV file with loop points. Without them, the sound restarts each time a player comes
+into range. If the game can't read the file's duration, it uses the **Default** play mode. Set `developer 1`
+in the console to see warnings about missing loop points or an unreadable duration.
+See [Looping a sound](https://developer.valvesoftware.com/wiki/Looping_a_sound) for more details.
 
 ## Changes since 1.38
 
