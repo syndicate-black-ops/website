@@ -1,7 +1,7 @@
 # Server files
 
-You set up the server, choose its maps and write the texts players see with these files in the server's `syndicate`
-folder.
+Use the files in your server's `syndicate` folder to change settings, choose the map cycle and write
+messages for players.
 
 ## Config files
 
@@ -13,10 +13,15 @@ folder.
 
 `server.cfg` and `listenserver.cfg` list the game's settings with their default values and a comment for each. See
 [Server settings](settings.md) for more details. They also set engine settings such as `sv_aim 0`,
-`sv_maxspeed 2000`, `sv_spectatormaxspeed 500`, `pausable 0` and the rates. To name your server, remove the `//` in
-front of the `hostname` line of `server.cfg`, or add a `hostname "My Server"` line to `listenserver.cfg`. A server
-without a name is called "Syndicate Black Ops Server". To make the server run other files instead, name them in the
-engine cvars `servercfgfile` and `lservercfgfile`.
+`sv_maxspeed 2000`, `sv_spectatormaxspeed 500`, `pausable 0` and the rates.
+
+To name your server, edit the file for your server type.
+
+- On a dedicated server, remove the `//` before `hostname` in `server.cfg` and enter your server name
+- On a listen server, add a line such as `hostname "My Server"` to `listenserver.cfg`
+
+The default name is "Syndicate Black Ops Server". To run a different config file, set `servercfgfile`
+for a dedicated server or `lservercfgfile` for a listen server in the server console.
 
 On a listen server, a value that `listenserver.cfg` sets replaces the value you chose in **Create server**. To choose a
 setting in the menu, leave its line commented out in the file.
