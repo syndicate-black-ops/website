@@ -1,12 +1,11 @@
 ---
-description: "A map's briefing is the text or web page players read in the map briefing window when they join, before they choose their loadout."
+description: "Players see your map's briefing when they join, before they choose a loadout."
 ---
 
 # Briefing
 
-A map's briefing is the text or web page players read in the map briefing window when they join, before they choose
-their loadout. It is a text file in `maps/` with the same name as the map, or a web page with its own pictures and
-styles.
+Players see your map's briefing when they join, before they choose a loadout. Save it as a text file in
+`maps/` with the same name as your map, or use a web page with your own pictures and styles.
 
 ## The file
 
