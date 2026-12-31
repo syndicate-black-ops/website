@@ -5,7 +5,7 @@ description: "Battle Royale maps (br_*) put every player against every other pla
 # Battle Royale
 
 Battle Royale maps (`br_*`) put every player against every other player in rounds, and the last player alive wins the
-round. Players do not choose a loadout in Battle Royale, each round you spawn as a random agent with one random
+round. You don't choose a loadout in Battle Royale. Each round you spawn as a random agent with one random
 weapon, item or bonus. Every kill awards you a point, the last kill of a round awards 5 instead, and the player who
 wins the round gets 3 additional points.
 
@@ -23,7 +23,7 @@ items.
 
 ### Round start
 
-A round needs at least two players who chose **go**. A player who hasn't selected **go** yet can hold up the round start
+A round needs at least two players who chose **go**. A player who hasn't chosen **go** yet can hold up the round start
 for up to 45 seconds by default, counted from when they joined or last used the menus. The game checks every 10
 seconds whether a round can start, and again right away when a player chooses **go** or leaves.
 
