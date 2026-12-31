@@ -29,7 +29,7 @@ Both entities have the same look keys: **Saturation**, **Contrast**, **Brightnes
 the [`color_correction`](../entities/color_correction.md#looks) page. Without a file, and with every look key at its
 default, the entity changes nothing.
 
-## Several at once
+## Mixing color corrections {#several-at-once}
 
 Every color correction that has some weight at the position of the view counts. Its weight is its **Maximum
 Weight**, times its fade, times its distance falloff (a point entity) or its fade in and out (a volume). The game
@@ -117,7 +117,7 @@ The main window has these parts:
 
 - **Enable** - shows your look on the view
 - **Enable Entities** - also shows the map's `color_correction` and `color_correction_volume` entities, mixed with your
-  look by weight as [Several at once](#several-at-once) describes. Turn it off to see only your look
+  look by weight. Turn it off to see only your look. See [Mixing color corrections](#several-at-once) for more details
 - **Lookup View** - shows the lookup table that your look makes, as 32 squares. In each square, red increases to the
   right and green increases downward, and blue increases from one square to the next
 - **Blend** - how strongly the view shows your look, from 0 for not at all up to 255 for fully
