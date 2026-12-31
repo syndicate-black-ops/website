@@ -91,7 +91,7 @@ disappears when that player dies or becomes a spectator. A Game Master sees no o
 ## See also
 
 - [`env_fade`](env_fade.md) - the engine's screen fade, which is drawn over the HUD
-- [`game_text`](game_text.md) - shows a text on the screen
+- [`game_text`](game_text.md) - shows a message on the HUD
 
 ## Changes since 1.38
 
