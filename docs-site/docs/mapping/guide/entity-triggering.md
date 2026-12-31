@@ -1,18 +1,17 @@
 ---
-description: "When an entity fires, it triggers the entities named in its Target and removes the entities named in its KillTarget, and besides a plain name, these keys accept wildcards, target selectors and aliases."
+description: "To open a door with a button, put the door's name in the button's Target."
 ---
 
 # Entity triggering [[ported:hlunified]]
 
-When an entity fires, it triggers the entities named in its **Target** and removes the entities named in its
-**KillTarget**, and besides a plain name, these keys accept wildcards, target selectors and aliases. With them, one
-button can trigger a whole group of entities, the player who pressed it, or a different door each time:
+To open a door with a button, put the door's name in the button's **Target**. When the button fires, it
+triggers every entity with that name. **KillTarget** removes the entities it names.
 
-- a wildcard matches every name that starts the same way
-- a target selector stands for an entity in the chain of triggers that is firing
-- an alias stands for the entity the alias points to at that moment
+Both keys also accept wildcards, target selectors and aliases.
 
-These forms work in the keys every entity already has, so you don't need any new keys for them.
+- Use a wildcard to trigger a group of doors whose names start the same way
+- Use a target selector to refer to the player who pressed the button or another entity in the trigger chain
+- Use an alias to change which door the button opens while the map runs
 
 ## Wildcards
 
@@ -31,7 +30,7 @@ way, as in `monster_*`.
 A wildcard never matches the entity that is firing, even when its own name starts the same way. A
 [`trigger_relay`](../entities/trigger_relay.md) named `room1_relay` with the target `room1_*` triggers the other
 `room1_` entities once and skips itself, and its **KillTarget** of `room1_*` doesn't remove the relay itself. With
-`developer 2` set in the console, the console shows each entity it skips.
+`developer 2` set in the console, the game shows each entity it skips.
 
 ## Target selectors
 
@@ -55,7 +54,7 @@ These rules apply to the selectors:
   on the entity that fired it
 - If the entity has a **Delay**, the delayed trigger keeps the activator, and `!caller` is then the delayed trigger
   itself, not the entity
-- Any other name that starts with `!` finds nothing, and with `developer 2` set in the console, the console shows a
+- Any other name that starts with `!` finds nothing, and with `developer 2` set in the console, the game shows a
   message
 - Entities that find their target with the [locus](locus.md) rules, such as
   [`env_explosion`](../entities/env_explosion.md), [`trigger_hurt_remote`](../entities/trigger_hurt_remote.md) and
@@ -90,7 +89,7 @@ These rules apply to aliases:
   fired, so every target of one firing gets the same entity
 - An alias never makes an entity trigger or remove itself, the same as a wildcard
 - If aliases point to each other in a loop, the search stops after 16 steps and finds nothing, and with
-  `developer 1` set in the console, the console shows a message
+  `developer 1` set in the console, the game shows a message
 
 A [`multi_alias`](../entities/multi_alias.md) is an alias for several entities, or for a random choice among
 them.
@@ -132,11 +131,11 @@ never in the name you give an entity:
 | `*exit` | A `*` at the start is an alias: the entity the [`info_alias`](../entities/info_alias.md) named `exit` points to |
 | `*locus`, `*player` | Built-in names that some keys accept: the entity that started the chain of triggers, and that entity if it is a player ([Locus system](locus.md)) |
 | `*` | A `*` on its own is a wildcard for every named entity, so the entity triggers everything in the map that has a name, except itself |
-| `*room*` | Not allowed: it finds nothing, and with `developer 1` set in the console, the console says so. To use a wildcard through an alias, point the alias at `room*` and write `*alias` |
+| `*room*` | Not allowed: it finds nothing, and with `developer 1` set in the console, the game says so. To use a wildcard through an alias, point the alias at `room*` and write `*alias` |
 
 Because `*locus` and `*player` are built-in names, the game refuses an alias named `locus` or `player`, and also an
 alias or a group whose own name starts with `*`. A refused entity is removed when the map starts, and with
-`developer 1` set in the console, the console reports each one.
+`developer 1` set in the console, the game reports each one.
 
 ## Notes
 
