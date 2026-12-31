@@ -7,7 +7,7 @@ them. Each key name you add is the name of a target, and its value is the delay 
   while without this flag, the entity ignores triggers until it has fired all its targets
 - **Once only** (8) - The entity removes itself once it has fired all its targets, but with **multithreaded**, it
   stays and fires on every trigger
-- **Instant** (1024) - Targets with a delay of 0 fire at once, in the same server frame as the trigger, while without
+- **Instant** (1024) - Targets with a delay of 0 fire immediately, in the same server frame as the trigger, while without
   this flag, they fire in the next frame
 
 ## Notes
