@@ -1,3 +1,7 @@
+---
+description: "SBO 2.0.0 and newer require the Half-Life 25th Anniversary update on Steam."
+---
+
 # Downloading & Installing
 
 SBO 2.0.0 and newer require the Half-Life 25th Anniversary update on Steam. Using `steam_legacy` or any other Steam
@@ -11,7 +15,7 @@ The zip holds two folders:
 | Folder | What it is |
 |---|---|
 | `syndicate/` | The game folder, with the Windows and Linux game libraries, the FGD, the editor models and sprites, and an offline copy of these docs in `manual/` (open `index.html`) |
-| `syndicate_addon/` | An empty folder with a short readme that tells you how to add your own content, which [Other game folders](#other-game-folders) explains |
+| `syndicate_addon/` | A folder with a short readme explaining how to add your own content. See [Other game folders](#other-game-folders) for more details |
 
 Each GitHub release also has these files. You don't need them to play, so if you don't know what they are, you can skip
 them:
