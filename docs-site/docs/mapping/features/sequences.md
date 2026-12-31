@@ -370,8 +370,10 @@ Condition Zero format that a file can't use.
 
 ## A full example
 
-In `co_sbo_showcase`, the courtyard lightning sequence runs from `sequences/co_sbo_showcase.seq`. It triggers a light flash, a screen
-flash, a laser beam that flickers, an explosion and the thunder, with short pauses between them:
+You can find the courtyard lightning sequence in
+<SdkFile path="sdk/examples/maps/co_sbo_showcase/syndicate/sequences/co_sbo_showcase.seq" />.
+It triggers a flash of light, a screen flash, a flickering laser beam, an explosion and thunder, with
+short pauses between them.
 
 ```text
 %lightning
