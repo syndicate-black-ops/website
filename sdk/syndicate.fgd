@@ -3233,7 +3233,13 @@
 
 @SolidClass base(Targetname, MoveWith) = func_ladder : "Ladder" []
 
-@SolidClass base(Targetname) = func_monsterclip : "Monster clip brush: blocks only monsters with the MonsterClip flag" []
+@SolidClass base(Targetname, MoveWith) = func_monsterclip : "Monster clip brush: blocks only monsters with the MonsterClip flag"
+[
+	spawnflags(flags) =
+	[
+		1 : "Start Off" : 0
+	]
+]
 
 @SolidClass base(Targetname) = func_mortar_field : "Mortar Field"
 [
@@ -3345,7 +3351,13 @@
 	]
 ]
 
-@SolidClass base(Targetname) = func_playerclip : "Player clip brush: only blocks players. Use the CLIP texture" []
+@SolidClass base(Targetname, MoveWith) = func_playerclip : "Player clip brush: only blocks players. Use the CLIP texture"
+[
+	spawnflags(flags) =
+	[
+		1 : "Start Off" : 0
+	]
+]
 
 @SolidClass base(Breakable) = func_pushable : "Pushable object: the breakable keys work only with the Breakable flag"
 [

@@ -124,6 +124,7 @@ lets everything through.
 | `func_pendulum` | Swinging | Standing | | Swinging back to its start to stop | |
 | `func_wall` | Showing its second texture | Showing its first texture | | | |
 | `func_wall_toggle`, `func_illusionary_toggle` | There | Gone | | | |
+| `func_playerclip`, `func_monsterclip` | On | Off | | | |
 | `func_breakable`, `func_pushable` | Whole | Broken | | | |
 | `light`, `light_spot` | Lit | Switched off | | | |
 | Tanks (`func_tank` and the others) | Active, aiming by itself | Inactive | | | A player controls it |
