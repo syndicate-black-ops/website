@@ -1,5 +1,5 @@
 ---
-description: "A 3D sky gives your map scenery with real depth instead of a flat picture."
+description: "A 3D sky lets you put mountains, models and moving clouds beyond the playable area."
 ---
 
 # 3D sky [[ported:spirit]]
@@ -13,9 +13,9 @@ removed. ZHLT, VHLT and SDHLT are not affected. See
 
 :::
 
-A 3D sky gives your map scenery with real depth instead of a flat picture, such as mountains, models, and moving clouds
-behind the playable area. You build this scenery in a closed room that players never reach, called the sky room, and an
-[`env_sky`](../entities/env_sky.md) in that room is the camera the game shows it from.
+A 3D sky lets you put mountains, models and moving clouds beyond the playable area. Build the scenery in
+a closed room that players can't reach. Place an [`env_sky`](../entities/env_sky.md) in this sky room to
+set the camera position.
 
 ## Building a 3D sky
 
