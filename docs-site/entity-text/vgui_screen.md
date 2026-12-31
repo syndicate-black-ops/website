@@ -65,10 +65,9 @@ animations.
 - If a **KillTarget** removes the entity, the screen disappears for every player, along with its video and sound
 - A video plays as soon as the map starts, or from its beginning each time the screen turns on, and it stops when the
   screen turns off. Players who join later see it at the same point as the others
-- With **Move with**, a screen without a **Surface** rides along and turns with its parent, and each player's game
-  draws it there. A screen with a **Surface** moves with its brush, so to put it on a moving object, give the brush
-  **Move with**.
-  See [Moving objects](../features/moving-objects.md#cameras-world-text-and-screens)
+- For a screen without a **Surface**, set **Move with** on the screen so it follows its parent as it
+  moves and turns. If you set **Surface**, the screen follows the brush. Set **Move with** on the brush
+  in that case. See [Moving objects](../features/moving-objects.md#cameras-world-text-and-screens)
 
 ## See also
 
