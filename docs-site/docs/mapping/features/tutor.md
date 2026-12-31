@@ -1,14 +1,14 @@
 ---
-description: "Use env_tutor to show players a short hint with an icon and a sound."
+description: "Use env_tutor to show a hint without interrupting a player's aim."
 ---
 
 # Tutor messages [[ported:cs]]
 
-Use [`env_tutor`](../entities/env_tutor.md) to show players a short hint with an icon and a sound.
-The message appears in the top right corner by default. You can move it anywhere on the screen.
+Use [`env_tutor`](../entities/env_tutor.md) to show a hint without interrupting a player's aim.
+The hint appears in the top right corner by default. You can move it anywhere on the screen and choose
+an icon, a border color and a sound.
 
-SBO uses the tutor window from Counter-Strike: Condition Zero. Each player sees one hint at a time.
-If you send another hint while one is still visible, the game can queue it for that player.
+SBO uses the tutor window from Counter-Strike: Condition Zero. The window shows one hint at a time.
 
 Each time you spawn in [`co_sbo_showcase`](../getting-started/editor-setup.md#the-showcase-map), a hint appears in the middle of your screen.
 
@@ -18,20 +18,23 @@ Each time you spawn in [`co_sbo_showcase`](../getting-started/editor-setup.md#th
 
 ## Showing and closing
 
-| Trigger | What happens |
+| [Use type](../guide/trigger-modes.md) | What happens |
 |---|---|
-| On or Toggle | The message shows, or it waits in the queue |
-| Off | The message closes, or it leaves the queue |
+| On, Toggle or Set | Shows the hint or adds it to the player's queue |
+| Off | Closes the hint or removes it from the queue |
 
-By default, the message is for every player, also for dead players, players who wait for the next round and
-spectators. A player who is still in the join menus and a Game Master don't get it. With the flag **Activator only**
-(1), it is only for the player who triggered it, if they are alive. With **Show on player spawn** (4), it shows each
-time a player spawns. With a **Master**, the message shows only while the master is on.
+By default, hints go to all players, including spectators, dead players and players waiting for the next
+round. Game Masters and players still in the join menus don't see them.
 
-A player sees each message one time for each map. With the flag **Repeatable** (8), a player sees it again, up to
-**Max shows per player** times. The entity triggers **Target** when the message shows to a player, and **Target when
-closed** when the message closes for a player, each time with that player as the activator. Dead players and spectators
-don't trigger them.
+- Set **Activator only** (1) to show the hint only to the player who triggered it. The player must be alive
+- Set **Show on player spawn** (4) to show the hint when a player spawns. This bypasses the **Master** check.
+  While the master is off, the entity ignores triggers
+- Set **Repeatable** (8) to let each player see the hint more than once per map. **Max shows per player**
+  sets the limit
+
+When a living player sees the hint, the entity fires **Target**. When the hint closes, it fires **Target
+when closed**. In both cases that player is the activator. Dead players and spectators don't fire either
+target.
 
 ## Text
 
@@ -86,11 +89,15 @@ The text can have up to 1023 bytes.
 
 ## The queue
 
-A message that can't show immediately waits in the queue of the player, which holds 16 messages. When the window
-closes, the waiting message with the highest priority shows next. If several messages have the same priority, the
-oldest shows first. A waiting message doesn't end a message on the screen early, unless it has **Interrupt** and at
-least the same priority. A player who dies or goes to spectator mode keeps the window and the queue, but loses the
-messages with **Activator only**, and **Target when closed** doesn't fire then.
+Each player can have up to 16 hints waiting in their queue. If the queue is full, a new hint replaces
+the oldest waiting hint. When the current hint closes, the one with the highest priority appears next.
+If priorities match, the oldest hint goes first.
+
+To replace a hint that's still on screen, set **Interrupt** and give the new hint at least the same
+priority. Set **Queue lifetime** to -1 to discard a hint if it can't appear immediately.
+
+When players die or start spectating, they keep the current hint and any queued hints, except those
+marked **Activator only**. Removing those hints doesn't fire **Target when closed**.
 
 ## Downloads
 
@@ -103,7 +110,7 @@ A custom icon and a custom sound go on the download list automatically.
 ## See also
 
 - <SdkFile path="sdk/examples/maps/co_sbo_showcase/" /> - the playable map, its source and a guide to the rooms
-- [`env_tutor`](../entities/env_tutor.md) - the entity page
+- [`env_tutor`](../entities/env_tutor.md) - shows a hint while players keep moving and aiming
 - [`env_hudhint`](../entities/env_hudhint.md) - a one-line key hint at the right of the screen, such as "E  Use item"
 - [`game_text`](../entities/game_text.md) - text on the HUD
 - [Message boxes](message-boxes.md) - a box in the middle of the screen with a Close button
