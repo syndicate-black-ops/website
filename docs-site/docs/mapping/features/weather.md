@@ -5,7 +5,7 @@ description: "You can add rain, snow or fog to the whole map or limit it to a sp
 # Weather and fog
 
 You can add rain, snow or fog to the whole map or limit it to a specific area. For example, you can make it
-rain in a courtyard and fill a tunnel with fog while the rest of the map stays dry and clear.
+rain in a courtyard and fill a tunnel with fog without affecting nearby streets.
 
 In `co_sbo_showcase`, you can see rain and snow in the courtyard. Use the buttons on the west wall to switch
 the map's fog and a fog zone on and off.
@@ -17,8 +17,8 @@ the map's fog and a fog zone on and off.
 ## Rain and snow
 
 Place an [`env_rain`](../entities/env_rain.md) or [`env_snow`](../entities/env_snow.md) anywhere in your map
-and leave **Name** empty. The defaults match the rain and snow settings in Counter-Strike 1.6. You can change how many raindrops or
-snowflakes fall, their size, how fast they fall and how long they last.
+and leave **Name** empty. The defaults match the rain and snow settings in Counter-Strike 1.6. You can adjust
+the number of raindrops or snowflakes, their size, how fast they fall and how long they last.
 
 By default, rain and snow only fall under a sky texture. The game checks for a texture whose name starts with
 `sky` or the [`env_sky`](sky.md) texture. Rooms, tunnels and areas under overhangs stay dry unless you set
