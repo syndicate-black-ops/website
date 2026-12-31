@@ -37,7 +37,7 @@ Several hints stack down from the middle of the screen.
   players
 - Triggering a hint that is already shown keeps it on the screen for another **Hold Time**
 - Only alive players get hints. A player who dies or goes into spectator mode loses their hints
-- A player sees at most 4 hints at once, and a fifth one replaces the oldest
+- A player sees at most 4 hints at the same time, and a fifth one replaces the oldest
 - Bots get no hints
 
 ## See also
