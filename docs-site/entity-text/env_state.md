@@ -2,24 +2,23 @@ An `env_state` has an on and an off state, and it can take a set time to turn on
 [master](../guide/masters-and-states.md#masters) that is only on while the state is on, not while it is turning on or
 off.
 
-A trigger with the [use type](../guide/trigger-modes.md) On turns it on, Off turns it off and Toggle switches it,
-but On does nothing when it is already on, and Off does nothing when it is already off. If you trigger it with
-Toggle while it is still turning on or off, it turns back the other way.
+If you trigger it with the [use type](../guide/trigger-modes.md) Toggle while it's turning on or off, it reverses
+direction.
 
 ## Attributes
 
 - **Name** (`targetname`) - Sets the name you put in another entity's **Master** key, and triggering the entity by
   this name changes its state. See [Common keys](common-keys.md#targetname)
 - **Fire on state change** (`target`) - Names the entities to trigger with the use type On when the entity turns on, and with Off
-  when it turns off. Targets fired at once get the
+  when it turns off. Targets fired immediately get the
   [activator](../guide/entity-triggering.md#target-selectors) of the trigger, and targets fired after a turn-on or
   turn-off time get the `env_state` as the activator
 - **Fire when turned on** (`noise1`) - Names the entities to trigger with the use type Toggle when the entity turns on
 - **Fire when turned off** (`noise2`) - Names the entities to trigger with the use type Toggle when the entity turns off
 - **Time taken to turn on** (`turnontime`) - Sets how many seconds pass between the trigger and the state On, and as
-  a master, the entity stays off until the time is over. With 0, it turns on at once
+  a master, the entity stays off until the time is over. With 0, it turns on immediately
 - **Time taken to turn off** (`turnofftime`) - Sets how many seconds pass between the trigger and the state Off, and
-  as a master, the entity is off for the whole time. With 0, it turns off at once
+  as a master, the entity is off for the whole time. With 0, it turns off immediately
 - **Master** (`master`) - Names a master, and while that master is off, the entity ignores every trigger
 - **Reset at round start** (`round_reset`) - Sets whether the entity goes back to the state it had when the map started
   at each new round of Co-op, Battle Royale and Bounty Killer, before the players spawn
