@@ -51,7 +51,7 @@ name or entity.
 - [Entity triggering](../guide/entity-triggering.md#aliases) - how `*name` mixes with wildcards and selectors, with
   small setups
 - [`trigger_changealias`](trigger_changealias.md) - points an alias at a new name or entity
-- [`multi_alias`](multi_alias.md) - an alias for several entities at once
+- [`multi_alias`](multi_alias.md) - an alias for several entities
 - [`info_group`](info_group.md) - a set of names that you reach with `group.member`
 - [`trigger_changetarget`](trigger_changetarget.md) - changes the **Target** of one entity instead
 
