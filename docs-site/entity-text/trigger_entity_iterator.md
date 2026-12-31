@@ -18,7 +18,7 @@ A `trigger_entity_iterator` fires its target once for each entity that passes it
     - Toggle on/off (2) - A trigger starts passes that repeat until you trigger it again
 - **Maximum runs** (`maximum_runs`) - With "Toggle on/off", sets how many passes it makes, and 0 means no limit
 - **Delay between entities** (`delay_between_triggers`) - Sets how many seconds pass between two entities of one pass.
-  With 0, it does the whole pass at once
+  With 0, there is no delay between entities
 - **Delay between runs** (`delay_between_runs`) - With "Toggle on/off", sets how many seconds pass between two passes
 - **Trigger after each run** (`trigger_after_run`) - Fires this target at the end of each pass. If the activator is
   gone by then, the iterator itself is the activator
