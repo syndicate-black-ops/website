@@ -8,8 +8,8 @@ play a sound while it turns and hurt what touches it.
 - **Rotation Speed** (`speed`) - Sets how fast it turns, in degrees per second, and 0 means it doesn't turn
 - **Volume** (`volume`) - Sets how loud its sound is, from 0 for silent up to 10 for full volume
 - **Friction** (`fanfriction`) - With **Spin up with acceleration**, sets how fast it speeds up and slows down:
-  every 0.1 seconds, it gains or loses this percent of its **Rotation Speed**, so 100 is at once and low values
-  take longer. With 0, it is 100
+  every 0.1 seconds, it gains or loses this percent of its **Rotation Speed**, so 100 takes one step and lower values
+  take longer. Setting it to 0 has the same effect as 100
 - **Fan Sounds** (`sounds`) - Picks the sound it loops while it turns, and the pitch goes up and down as it speeds up
   and slows down. A sound file in **WAV Name** replaces it
     - No Sound (0)
@@ -37,7 +37,7 @@ play a sound while it turns and hurt what touches it.
 - **X Axis** (4) - It turns around the X axis instead of the vertical axis
 - **Y Axis** (8) - It turns around the Y axis instead of the vertical axis
 - **Spin up with acceleration** (16) - It speeds up and slows down step by step when it starts or stops, at the rate
-  that **Friction** sets, instead of starting and stopping at once
+  that **Friction** sets, instead of starting and stopping immediately
 - **Fan Pain** (32) - Touching it hurts, with damage of its turning speed divided by 10, and pushes the toucher away
 - **Not Solid** (64) - Players, monsters and shots pass through it
 - **Small Radius** (128) - Players hear its sound up to about 500 units away
@@ -48,7 +48,7 @@ play a sound while it turns and hurt what touches it.
 ## Notes
 
 - If [`trigger_changevalue`](trigger_changevalue.md) or [`trigger_copyvalue`](trigger_copyvalue.md) changes **Rotation
-  Speed** while it spins, it spins at the new speed at once, and a speed of 0 stops it and its sound. See [Changing
+  Speed** while it spins, it spins at the new speed immediately, and a speed of 0 stops it and its sound. See [Changing
   keys](../guide/changing-keys.md)
 
 ## See also
