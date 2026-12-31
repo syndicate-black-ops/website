@@ -4,6 +4,13 @@ All notable changes to Syndicate Black Ops for players, mappers and server opera
 newest release is first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.4.3]
+
+### Fixed
+
+- Fixed game freezing for a moment when a movie with sound starts
+- Fixed `Unknown User Msg` lines in server console when a map loads
+
 ## [2.4.2]
 
 ### New
