@@ -163,11 +163,11 @@ particle.
 | `facepitch` | The pitch of the direction the sprite faces, from -90 for flat and facing up through 0 for upright to 90 for flat and facing down. See [Fixed directions](#fixed-directions) for more details | |
 | `faceyaw` | The yaw of the direction the sprite faces, where 0 is east and 90 is north | |
 | `gravity` | The upward pull in units per second squared, so positive values rise and negative values fall | `0` |
-| `drag` | How fast the speed of the particle changes to the speed of the wind, where 0 keeps the speed | `0` |
+| `drag` | How quickly the particle matches the wind speed. At 0, the wind doesn't change the particle's speed | `0` |
 | `windyaw`, `windstrength` | The direction of the wind as a yaw, where 0 is east and 90 is north, and its speed | `0, 0` |
 | `spraytype` | The type this particle sprays | |
 | `sprayrate` | How many particles it sprays per second, up to 16 in each frame. The main type in a `func_particlevolume` has no limit for each frame | `0` |
-| `sprayforce` | The speed of the spray in units per second, which the game adds to the speed of the parent | `0` |
+| `sprayforce` | The spray speed in units per second. The game adds this to the parent particle's speed | `0` |
 | `spraypitch` | The pitch of the spray, from -90 for up through 0 for level to 90 for down. The game adds the pitch of the entity | `0` |
 | `sprayyaw` | The yaw of the spray, where 0 is east and 90 is north. The game adds the yaw of the entity | `0` |
 | `overlaytype` | A type drawn on this particle, up to 4 layers deep, which doesn't move or spray by itself and dies with the particle | |
@@ -245,8 +245,8 @@ type into the box next to it. For a range, type the second number into the **to*
 removes the key from the script, so the game uses the default of the key. If you rename a type, the `maintype`,
 `spraytype` and `overlaytype` keys that name it also change.
 
-In the **Color and alpha** group, a box next to the numbers of the start color and of the end color shows that
-color. A click on a box opens a color wheel. Drag in the wheel to choose the color, and drag on the bar next to it to
+In **Color and alpha**, the two boxes show the start and end colors. Click either box to open the color
+wheel. Drag inside the wheel to choose a color and drag on the bar next to it to
 set the brightness. The slider under them sets the alpha, and the effect changes while you drag. <kbd>Esc</kbd>
 closes the wheel and sets the color back to its value when you opened the wheel.
 
