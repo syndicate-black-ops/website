@@ -705,10 +705,10 @@ Scripted:
     required_state:
       desc: "Sets the state a monster has to be in for the script to take it"
     moveto_radius:
-      desc: "With **Move to Position** \"Walk\" or \"Run\", the monster stops this close to the mark and plays there"
-      empty: "If you leave this key empty or set 0, the monster walks onto the mark"
+      desc: "With **Move to Position** set to Walk or Run, the monster stops within this many units of the mark and performs the scripted action there"
+      empty: "If you leave this key empty or set it to 0, the monster stops on the mark"
     m_fturntype:
-      desc: "Sets how the monster turns before it plays, with **Move to Position** \"Walk\", \"Run\" or \"No - Turn to Face\". With \"Teleport\" or \"Instantaneous\", it takes the script's angle, and with \"No\", it doesn't turn"
+      desc: "Sets how the monster turns before the scripted action, with **Move to Position** \"Walk\", \"Run\" or \"No - Turn to Face\". With \"Teleport\" or \"Instantaneous\", it takes the script's angle, and with \"No\", it doesn't turn"
       choices:
         "0": "It turns to the angle of the script"
         "1": "It turns to face the script"
