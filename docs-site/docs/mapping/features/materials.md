@@ -1,17 +1,16 @@
 ---
-description: "Every texture has a material, which sets its footstep sounds, bullet hit sounds and impact effects. A small text file gives materials to your textures."
+description: "A texture's material determines how footsteps sound and what happens when a bullet hits it."
 ---
 
 # Materials
 
-Every texture has a material, which sets its footstep sounds, its bullet hit sounds and its bullet impact effects,
-such as decals, debris chips, dust puffs and sparks. The SBO textures and the Half-Life textures already have
-materials. A small text file gives
-materials to the textures of your map, so players hear gravel under their feet and see wood chips where a bullet
-hits wood.
+A texture's material determines how footsteps sound and what happens when a bullet hits it.
+For example, players hear gravel crunch underfoot and see wood chips fly when they shoot a wooden surface.
 
-The materials room of `co_sbo_showcase` has nine floors: grass, gravel, dirt, snow, wood, carpet, tile, metal and
-grate.
+SBO and Half-Life textures already have materials. You can assign materials to your own textures in a text file.
+
+In `co_sbo_showcase`, the materials room has nine floor surfaces. Try walking across grass, gravel, dirt,
+snow, wood, carpet, tile, metal and grating.
 
 ![Material floors with bullet impact decals](../../assets/img/showcase-material-floors.webp)
 
@@ -41,14 +40,12 @@ A material is a letter from A to Z, and a texture without a material counts as c
 
 ## Brush entities
 
-A wall, door, train, platform or button can have a material of its own, whatever its textures. Set its key
-**Material** (`material`) and pick a material from the list. Footsteps on it and bullet hits on it then use that
-material. If the key is empty, its textures decide.
+Choose a **Material** (`material`) for a wall, door, train, platform or button to override its textures for
+footsteps and bullet impacts. Leave the key empty to use the material assigned to each texture.
 
-Use it on an invisible collision brush, made of NULL faces, that covers a model or a detailed set piece: set it to
-Metal on a truck, and players hear metal under their feet and see sparks where bullets hit. Use NULL, not CLIP: the
-compiler leaves CLIP brushes out of the hull bullets hit, so on a CLIP brush the key changes footsteps but bullets
-pass through it.
+For example, cover a truck model with an invisible brush textured with NULL and set **Material** to Metal.
+Players hear metal footsteps on the truck and see sparks when they shoot it. Bullets pass through CLIP
+brushes, so setting **Material** on a CLIP brush only changes the footsteps.
 
 The key is on [`func_wall`](../entities/func_wall.md), [`func_wall_toggle`](../entities/func_wall_toggle.md),
 [`func_door`](../entities/func_door.md), [`func_door_rotating`](../entities/func_door_rotating.md),
