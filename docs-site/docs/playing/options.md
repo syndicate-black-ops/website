@@ -1,8 +1,11 @@
+---
+description: "SBO 2.0.0 adds an Advanced window for game-specific settings."
+---
+
 # Options
 
-New settings in SBO 2.0.0 have been added to a new **Advanced** window to help separate them from the default
-options. You can set any option from these menus as a console variable (cvar) as well, and the game saves them in
-`config.cfg` in the root of your `syndicate/` directory. The normal **Options** window holds the regular settings you
+SBO 2.0.0 adds an **Advanced** window for game-specific settings. You can also change these settings in the
+console using console variables (cvars). The game saves them in `config.cfg` in your `syndicate/` folder. The normal **Options** window holds the regular settings you
 would find in most Half-Life mods (player name, controls, spray, etc). See [Menus](menus.md) for more details.
 
 ## Advanced
