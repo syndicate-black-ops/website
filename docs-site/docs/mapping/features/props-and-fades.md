@@ -10,14 +10,14 @@ that switch between two animations. To fade an entity in or out, target it with 
 
 | Entity | What it is |
 |---|---|
-| `env_static` | A model that each player's game draws, without an entity on the server |
+| `env_static` | Scenery that uses no server entity slot if you leave **Name** empty |
 | `env_model` | A model with an "on" animation and an "off" animation |
 | `env_render` | Copies render settings to its targets, immediately or with a smooth fade |
 
 ## `env_static`
 
-The game downloads an `env_static` model as a regular file, so it doesn't use a model slot. Each player's game
-draws the prop locally, without network traffic during play. An unnamed prop doesn't use an entity slot on
+The game downloads an `env_static` model as a regular file, so it doesn't use a model slot. Players see
+the prop without the server having to send updates during play. An unnamed prop doesn't use an entity slot on
 the server either. Players, monsters and bullets pass through it.
 
 Give the prop a name to show or hide it for everyone with a [trigger](../guide/trigger-modes.md). Set
@@ -63,9 +63,9 @@ It has these flags:
 - **Drop to Floor** (2) - The game puts the model on the floor when the map starts
 - **Solid (20 unit box)** (4) - The model is a solid box of 20 units
 - **Solid (model hitboxes)** (8) - The model is solid in the shape of its hitboxes
-- **Client-side animation** (16) - Each player's game runs the animation
-- **Always send to clients** (32) - Every player's game gets the model all the time, also when the player can't see it.
-  With **Draw only in zones**, only players inside the zones get it
+- **Client-side animation** (16) - Players see the model animate without waiting for updates from the server
+- **Always send to clients** (32) - The server sends the model even to players who can't see it.
+  With **Draw only in zones**, it only sends the model to players inside the zones
 
 **Solid (model hitboxes)** works with a model that has 1 to 128 hitboxes and was compiled with the model flag 512.
 You write this flag as `$flags 512` in the QC file of the model. See
@@ -137,8 +137,8 @@ It has these flags:
 The Render Mode and the FX change immediately, at the start of a fade. The FX Amount, the color and the scale change
 smoothly. A fade starts from what the target shows at that moment, also in the middle of an earlier fade. A new
 change replaces a fade that is still running. A target with the Render Mode Normal and an FX Amount of 0 counts as
-255 when a fade starts. Each player's game draws the fade smoothly, and players who join during a fade see the
-end state. A scale fade grows or shrinks the model smoothly, and its collision box and hitboxes follow it step by
+255 when a fade starts. Players see a smooth fade. Anyone who joins during the fade sees the final result
+immediately. A scale fade grows or shrinks the model smoothly, and its collision box and hitboxes follow it step by
 step. See [Model scale](model-scale.md) for more details.
 
 Up to 256 fades can run at the same time. If there are more, an entity gets its end values immediately. A fade lasts
