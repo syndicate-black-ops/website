@@ -60,7 +60,7 @@ It works like [`ambient_generic`](ambient_generic.md), but it has no play modes 
 - **Fade in time** (`fadein`) - Fades the sound in from **Start Volume** when it starts, from 1 for the fastest
   fade up to 100 for the slowest, and 0 means no fade in. Default 0
 - **Fade out time** (`fadeout`) - Fades the sound out to **Start Volume** when you turn it off, from 1 for the
-  fastest fade up to 100 for the slowest, and 0 means the sound stops at once. Default 0
+  fastest fade up to 100 for the slowest, and 0 means the sound stops immediately. Default 0
 - **Pitch** (`pitch`) - Sets the pitch of the sound: 100 is normal, 50 is one octave lower, 200 is one octave
   higher and 255 is the highest. Default 100
 - **Start Pitch** (`pitchstart`) - Sets the pitch a spin up starts from and a spin down ends at. Default 100
