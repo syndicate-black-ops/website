@@ -17,7 +17,7 @@ A `trigger_gravity` is a brush trigger that sets the gravity of a player who tou
 
 ## Notes
 
-- Triggers turn a named `trigger_gravity` on and off: On turns it on, Off turns it off and Toggle switches it
+- Triggers turn a named `trigger_gravity` on and off according to the [use type](../guide/trigger-modes.md)
 - While its master is locked for the player, touching it does nothing
 
 ## See also
