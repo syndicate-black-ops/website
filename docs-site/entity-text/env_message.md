@@ -27,7 +27,7 @@ it.
 
 ## See also
 
-- [`game_text`](game_text.md) - shows a text that you write in the entity itself
+- [`game_text`](game_text.md) - shows a message you write in the entity itself
 - [`env_tutor`](env_tutor.md) - shows a message in the tutor window
 - [`game_messagebox`](game_messagebox.md) - shows a message box
 
