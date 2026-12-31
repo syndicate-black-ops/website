@@ -1,9 +1,10 @@
 # Server settings
 
-These are the game's server cvars (console variables) with their defaults. You set them in `server.cfg` on a dedicated
-server or in `listenserver.cfg` on a listen server, which the server runs at every map start, and you can also change
-them in the server console. The tables also list a few engine settings that the shipped config files set. Their
-default is a dash, because the engine gives them their value, not the game.
+Set server cvars (console variables) in `server.cfg` for a dedicated server or `listenserver.cfg` for a
+listen server. The server runs the file at the start of each map. You can also change settings in the
+server console.
+
+The tables list the game's defaults. A dash means the engine supplies the default value.
 
 ## Rounds and missions
 
