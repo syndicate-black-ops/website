@@ -1,18 +1,17 @@
 ---
-description: "Players download your map's models, sounds, sprites, textures and scripts when they join, and SBO puts the files of its own features on the download list for you."
+description: "Players download the files your map needs when they join the server."
 ---
 
 # Custom content
 
-Players download your map's models, sounds, sprites, textures and scripts when they join, and SBO puts the files of
-its map features on the download list for you. The server sends every file on that list: the files the map
-precaches (loads when it starts), the files SBO features add, and the files in the map's `.res` file. A file on none
-of these lists stays on the server, so players who don't have it see or hear nothing.
+Players download the files your map needs when they join the server. The server lists many of these files
+automatically. Add any missing files to your map's `.res` file so players can see your models, sprites and
+textures and hear your sounds.
 
 ## Files that download by themselves
 
-The server sends every model, sprite and sound the map's entities precache, and SBO also puts the files of these
-features on the download list:
+The server sends every model, sprite and sound your entities precache (load when the map starts).
+SBO also adds the following files to the download list.
 
 | File | Which feature adds it |
 |---|---|
