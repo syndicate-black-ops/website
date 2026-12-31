@@ -1,11 +1,11 @@
 ---
-description: "The chat window shows messages from players, the server, and the game."
+description: "The chat window shows messages from players, the server and the game."
 ---
 
 # Chat and console [[ported:bhl]]
 
-The chat window shows messages from players, the server, and the game. Both names and messages can have custom
-colors, which will show up in different places when set (the chat window, kill feed, scoreboard).
+The chat window shows messages from players, the server and the game. You can choose separate colors for
+your name and your messages.
 
 ## Sending messages
 
@@ -39,10 +39,9 @@ it drops your message, prints "** Stop flooding the server! **" in your console 
 
 ### Name color and chat color
 
-You can choose separate colors for your player name and your messages, which every player sees, unless they have
-colors turned off. Your name shows in your name color in the chat, the scoreboard, the kill feed, the voice labels,
-the status bar and the spectator bar. The chat color only changes the text of your own messages, as you and every other player see them,
-not the chat as a whole.
+Your name color also appears on the scoreboard, in the kill feed, on voice labels and in the status and
+spectator bars. Your chat color only applies to messages you send. Other players see both colors unless
+they've turned colors off.
 
 The color button to the left of the chat input opens a color picker, where you switch between **Chat** and **Name**.
 **Options > Multiplayer > Name color** and **Advanced > Chat > Chat color** set the same two colors.
