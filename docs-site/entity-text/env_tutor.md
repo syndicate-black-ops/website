@@ -76,7 +76,7 @@ for the next round and spectators, but not a player who is still in the join men
   the same priority, the oldest one
 - **Interrupt** (`interrupt`) - Sets whether the message waits for the window
     - No (0) - The message waits in the queue
-    - Yes (1) - The message replaces a shown message of the same or a lower priority at once
+    - Yes (1) - The message replaces a shown message of the same or a lower priority immediately
 - **Queue lifetime** (`lifetime`) - Sets how many seconds a message waits in the queue before it is dropped, and 0
   means no limit. With -1, the message doesn't wait, so it is only shown when the window is free or when it may
   interrupt the shown message
