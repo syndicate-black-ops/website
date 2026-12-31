@@ -1,14 +1,14 @@
 ---
-description: "An env_mirror turns a brush into a mirror, on a wall or as a shiny floor."
+description: "Use env_mirror to make a wall mirror or a reflective floor."
 ---
 
 # Mirrors [[ported:spirit]]
 
-An [`env_mirror`](../entities/env_mirror.md) turns a brush into a mirror, on a wall or as a shiny floor. It reflects
-the models in front of it, such as monsters, items and props, and with **Draw Player** set, the players too. The world
-in the reflection is a mirrored copy of the room that you build behind the mirror.
+Use [`env_mirror`](../entities/env_mirror.md) to make a wall mirror or a reflective floor.
+The mirror reflects monsters, items and props. Set **Draw Player** to reflect players too.
+To show the room in the reflection, build a mirrored copy behind the brush.
 
-The washroom of `co_sbo_showcase` has a wall mirror and a reflecting floor.
+In `co_sbo_showcase`, the washroom has both a wall mirror and a reflective floor.
 
 ![The washroom wall mirror reflecting scientists and a fire](../../assets/img/showcase-mirror-wall.webp)
 
@@ -16,11 +16,10 @@ The washroom of `co_sbo_showcase` has a wall mirror and a reflecting floor.
 
 ## How it works
 
-Each player's game draws every model within **Radius** of the center of the brush a second time, flipped across the
-plane of the mirror. This includes monsters, items and props. With **Draw Player**, it also includes
-players, who then see their own model in the mirror while they play in first person.
-[Sprites](../entities/env_sprite.md), [world text](world-text.md) and the rain and snow of the
-[weather](weather.md) also show in the mirror.
+The game draws each model within **Radius** of the brush's center a second time, flipped across the mirror.
+With **Draw Player**, players can see their own reflection in first person.
+Mirrors also reflect [sprites](../entities/env_sprite.md), [world text](world-text.md) and
+[rain and snow](weather.md).
 
 The mirror doesn't reflect the world. You build the room behind the mirror as a mirrored copy of the real room, and
 you close it off. The mirror brush is see-through, so the copy shows through it. A player sees a reflection only
