@@ -144,8 +144,8 @@ step. See [Model scale](model-scale.md) for more details.
 Up to 256 fades can run at the same time. If there are more, an entity gets its end values immediately. A fade lasts
 one hour at most.
 
-`co_sbo_showcase` has a crate that fades out, fades in and fades to an additive ghost over 3
-seconds.
+In [`co_sbo_showcase`](../getting-started/editor-setup.md#the-showcase-map), you can watch a crate fade out, fade back in and
+fade to an additive ghost over 3 seconds.
 
 ![The showcase crate solid, half way through its fade, and as an additive ghost](../../assets/img/screens/fades.webp)
 
@@ -174,6 +174,7 @@ seconds.
 
 ## See also
 
+- <SdkFile path="sdk/examples/maps/co_sbo_showcase/" /> - the playable map, its source and a guide to the rooms
 - [`env_static`](../entities/env_static.md), [`env_model`](../entities/env_model.md) and
   [`env_render`](../entities/env_render.md) - the entity pages
 - [Prop zones](../../guides/prop-zones.md) - props and skies for each area, step by step
