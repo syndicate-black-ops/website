@@ -57,7 +57,7 @@ An `ambient_generic` plays a sound or a sentence at its position, either once ea
 - **Fade in time** (`fadein`) - Fades the sound in from **Start Volume** when it starts, from 1 for the fastest
   fade up to 100 for the slowest, and 0 means no fade in. Default 0
 - **Fade out time** (`fadeout`) - Fades the sound out to **Start Volume** when you turn it off, from 1 for the
-  fastest fade up to 100 for the slowest, and 0 means the sound stops at once. Default 0
+  fastest fade up to 100 for the slowest, and 0 means the sound stops immediately. Default 0
 - **Pitch** (`pitch`) - Sets the pitch of the sound: 100 is normal, 50 is one octave lower, 200 is one octave
   higher and 255 is the highest. Default 100
     - If you leave this key empty, the sound plays at normal pitch. With a spin up, the sound stops as soon as it
@@ -150,11 +150,10 @@ is removed, and with `developer 1` set in the console, the server console report
 - If **WAV Name** is empty, the entity is removed when the map starts, and with `developer 1` set in the console, the
   console reports it
 - If [`trigger_changevalue`](trigger_changevalue.md) or [`trigger_copyvalue`](trigger_copyvalue.md) changes **Volume**
-  or **Pitch** while a looping sound plays, you hear the new volume or pitch at once, but with a preset the entity
-  keeps the preset's values. A new sound that the map has already loaded, for example because another entity uses it,
-  stops the old one and plays at once. Any other sound would have to be precached, so the entity keeps its sound and,
-  with `developer 1` set in the console, prints a console line, and an MP3 can't be changed at all. See [Changing
-  keys](../guide/changing-keys.md)
+  or **Pitch** while a sound loops, you hear the change immediately. If you choose a preset, it overrides both keys
+- You can change **WAV Name** to a sound the map has already loaded. If a loop is playing, it stops and the new
+  sound starts immediately. You can't switch to or from an MP3. If the change fails, the original sound stays
+  and the game tells you why in the console if you set `developer 1`. See [Changing keys](../guide/changing-keys.md)
 
 ## See also
 
