@@ -18,11 +18,12 @@ a door, an alarm and lights.
 
 ## A flat screen
 
-The origin of the entity is the lower-left corner of the screen, as seen from the front. The screen faces along
-**Angles**, so with a yaw of 90 it faces north and the player stands north of it. **Width** goes to the right of the
-viewer and **Height** goes up, both in units. The game stretches the panel to fit the screen, so if the ratio of Width
-to Height is different from the pixel ratio of the layout, the panel looks stretched. The layout `example_screen` is
-2:1, so it fits a screen of, for example, 64 by 32 units.
+Face the screen and place the entity's origin at its lower-left corner. Set **Angles** to point toward
+the player. For example, use a yaw of 90 if players will stand to the north and look south.
+
+From the front, **Width** extends to your right and **Height** extends up. Both are in map units. Match the
+screen's proportions to the layout to avoid stretching the panel. For the 2:1 layout `example_screen`,
+try a width of 64 and a height of 32.
 
 ![The wall screen of co_example_worldscreens in a front view and a top view: the vgui_screen at the lower-left corner, Width 128 to the right, Height 64 up, and angles 0 270 0 facing south](../../assets/img/editor/screen-placement.webp)
 
@@ -278,8 +279,8 @@ other nine digits in its place. The screen then ends up correct regardless of th
 
 ## Notes
 
-- Each player's game shows up to 16 screens in a map, and it ignores the rest. With `developer 1` set in the console,
-  the console reports this
+- Players can see up to 16 screens per map. Set `developer 1` in the console to see a warning if the game
+  skips any screens
 - Each player can click up to 5 times per second, and the screen ignores any faster clicks
 - The server needs the layout file too. Without it, players only see their own clicks
 - A screen is always opaque
