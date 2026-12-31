@@ -18,7 +18,7 @@ a [`func_guntarget`](func_guntarget.md), a [`trigger_camera`](trigger_camera.md)
 ## Flags
 
 - **Wait for retrigger** (1) - The train stops at this corner and waits until you trigger it again
-- **Teleport** (2) - A train heading for this corner jumps to it at once instead of moving there
+- **Teleport** (2) - A train heading for this corner jumps to it immediately instead of moving there
 - **Fire once** (4) - **Fire On Pass** only fires the first time something reaches this corner
 
 ## See also
