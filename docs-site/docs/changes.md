@@ -1,8 +1,7 @@
 # Changes since 1.38
 
-This page lists what Syndicate Black Ops 2.0.0, 2.1.0, 2.2.0, 2.3.0, 2.3.1, 2.4.0, 2.4.1 and 2.4.2 change compared
-with version 1.38. Every fixed bug was found in the 1.38 game code, and every new or changed feature was checked against
-it.
+This list covers SBO 2.0.0 and all later releases. Every bug listed here was found in the 1.38 game code,
+and every new or changed feature was checked against that code.
 
 ## Gameplay
 
