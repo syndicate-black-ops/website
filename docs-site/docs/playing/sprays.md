@@ -1,3 +1,7 @@
+---
+description: "When you press the spray key (Default: T), your logo goes onto the wall in front of you."
+---
+
 # Sprays
 
 When you press the spray key (Default: <kbd>T</kbd>), your logo goes onto the wall in front of you. You choose it from the
