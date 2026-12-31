@@ -1,8 +1,8 @@
 ---
-description: "An info_player_start is the player start of Half-Life single player. In SBO, players only spawn here when the active spawn zone has no spawn point."
+description: "SBO uses info_player_start as a fallback when the active spawn zone has no spawn points."
 ---
-An `info_player_start` is the player start of Half-Life single player. In SBO, players only spawn here when the active
-spawn zone has no spawn point, so it is the last fallback of a Co-op map.
+SBO uses `info_player_start` as a fallback when the active spawn zone has no spawn points.
+This is the same entity Half-Life uses to spawn the player in single player.
 
 ## See also
 
