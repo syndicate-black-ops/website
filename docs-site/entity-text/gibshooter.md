@@ -1,4 +1,4 @@
-A `gibshooter` shoots body gibs, the pieces of flesh and bone of a monster that blew apart, each time you trigger it.
+Trigger a `gibshooter` to scatter pieces of flesh and bone (gibs).
 
 ## Attributes
 
