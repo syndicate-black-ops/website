@@ -85,41 +85,39 @@ Both entities share these flags, which change the values before the operation:
 
 ## What can change
 
-A key the entity reads each time it uses it takes effect at once. These keys are `health`, `max_health`,
+Entities use the new value the next time they read a key. Examples include `health`, `max_health`,
 `dmg`, `speed`, `wait`, `delay`, `target`, `message`, `frags`, the render keys, `spawnflags`, `solid`, `movetype`,
-`effects`, `gravity`, `origin`, `angles`, `velocity`, the `unkillable` key of a monster, in both directions, and
-custom keys.
+`effects`, `gravity`, `origin`, `angles`, `velocity`, a monster's `unkillable` key and custom keys.
 
 Some keys do more than store a value:
 
-- `scale` changes the size of the model and its collision box at once (see
+- `scale` changes the size of the model and its collision box immediately (see
   [Model scale](../features/model-scale.md))
 - the keys of a [`point_worldtext`](../entities/point_worldtext.md) and a [`game_timer`](../entities/game_timer.md)
   change the text or the timer for every player (see [World text](../features/world-text.md) and
   [HUD timer](../features/game-timer.md))
 - every key and flag of [`env_rain`](../entities/env_rain.md), [`env_snow`](../entities/env_snow.md),
   [`func_rainvolume`](../entities/func_rainvolume.md) and [`func_snowvolume`](../entities/func_snowvolume.md) changes
-  the weather for every player at once (see
+  the weather for every player immediately (see
   [Weather and fog](../features/weather.md#changing-the-weather-while-the-map-runs))
 
-Some entities copy a key when they spawn, or only pass it on to the players' games when you trigger them. These
-entities apply a change to the keys below themselves, with the same defaults and limits as when the map loads:
+When you change any of these keys, the same defaults and limits apply as when the map loads.
 
 | Entity | Keys | What a change does |
 |---|---|---|
-| [`env_fog`](../entities/env_fog.md), [`env_fogzone`](../entities/env_fogzone.md) | Every key and flag, and the position of an `env_fogzone` | Every player sees the new fog at once |
-| [`ambient_generic`](../entities/ambient_generic.md) | Volume, Pitch, WAV Name | A looping sound that plays changes its volume or pitch at once, and a new sound stops the old one and plays at once |
-| [`func_rotating`](../entities/func_rotating.md) | Rotation Speed | It spins at the new speed at once, and 0 stops it |
+| [`env_fog`](../entities/env_fog.md), [`env_fogzone`](../entities/env_fogzone.md) | Every key and flag, and the position of an `env_fogzone` | Every player sees the new fog immediately |
+| [`ambient_generic`](../entities/ambient_generic.md) | Volume, Pitch, WAV Name | Changes to volume and pitch take effect immediately for a looping sound unless a preset overrides them. Changing the sound stops the current loop and starts the new one |
+| [`func_rotating`](../entities/func_rotating.md) | Rotation Speed | It spins at the new speed immediately, and 0 stops it |
 | [`func_conveyor`](../entities/func_conveyor.md) | Conveyor Speed | The texture scrolls at the new speed too |
 | [`trigger_push`](../entities/trigger_push.md) | Its angles (Pitch Yaw Roll), Speed of push | It pushes in the new direction and at the new speed, and a speed of 0 is 100, as at spawn |
 | Monsters | Health, Max health | A health above the monster's maximum raises the maximum, and a maximum below its health lowers the health |
 | [`monstermaker`](../entities/monstermaker.md) | Number of Monsters | A maker that made its last monster starts again |
-| [`light`](../entities/light.md), [`light_spot`](../entities/light_spot.md) | Custom Appearance | A light that is on shows the new pattern at once |
+| [`light`](../entities/light.md), [`light_spot`](../entities/light_spot.md) | Custom Appearance | A light that is on shows the new pattern immediately |
 | [`env_explosion`](../entities/env_explosion.md) | Magnitude | The fireball of the next explosion has the new size |
-| [`env_overlay`](../entities/env_overlay.md) | Every key but the picture and the channel | The players who see it get the new values at once |
-| [`color_correction`](../entities/color_correction.md), [`color_correction_volume`](../entities/color_correction_volume.md) | Every key but the file | Every player gets the new values at once, and a fade goes on from where it is |
-| [`env_dlight`](../entities/env_dlight.md), [`env_elight`](../entities/env_elight.md) | Radius, Light color | A light that is on changes at once |
-| [`env_sky`](../entities/env_sky.md) | Parallax scale, Sky fog color, Sky fog density, Skybox fog, its position | The 3D sky changes at once while it is the sky |
+| [`env_overlay`](../entities/env_overlay.md) | Every key but the picture and the channel | The overlay updates immediately for players who have it on their screen |
+| [`color_correction`](../entities/color_correction.md), [`color_correction_volume`](../entities/color_correction_volume.md) | Every key but the file | Players see the changes immediately. If a fade is in progress, it continues without restarting |
+| [`env_dlight`](../entities/env_dlight.md), [`env_elight`](../entities/env_elight.md) | Radius, Light color | Changes take effect immediately if the light is on |
+| [`env_sky`](../entities/env_sky.md) | Parallax scale, Sky fog color, Sky fog density, Skybox fog, its position | Players currently viewing this 3D sky see the changes immediately |
 | [`func_particlevolume`](../entities/func_particlevolume.md) | Particle script, Density | The effect starts again with the new script, or it sprays at the new density immediately |
 | [`multi_manager`](../entities/multi_manager.md) | A target's delay | The target fires at the new time, still once |
 | [`func_tank`](../entities/func_tank.md) | Rate of Fire, Bullet accuracy | A rate of 0 is one shot a second and an accuracy outside the list is Perfect, as at spawn |
@@ -143,8 +141,8 @@ ignored (an entity's class can't be changed)`.
 
 A few more keys are refused because changing them would break the entity:
 
-- The sound of an `ambient_generic`, unless the map has already loaded that sound, for example because another
-  entity uses it, because a new sound would have to be precached. An MP3 can't be changed either
+- **WAV Name** on an [`ambient_generic`](../entities/ambient_generic.md) if the map hasn't already loaded the
+  sound. You can't switch to or from an MP3
 - **Appearance** (the style number) of a `light` or `light_spot`, because the light would then switch the lights of
   another style number
 - **Channel** of an `env_overlay`, because the players' screens keep it on its channel
