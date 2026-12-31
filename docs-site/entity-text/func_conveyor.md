@@ -25,8 +25,8 @@ whose name starts with `scroll` scrolls along it at the same speed.
 ## Notes
 
 - If [`trigger_changevalue`](trigger_changevalue.md) or [`trigger_copyvalue`](trigger_copyvalue.md) changes **Conveyor
-  Speed** while the map runs, the push and the texture scroll both change at once, and 0 is 100, as when the map
-  loads. See [Changing keys](../guide/changing-keys.md)
+  Speed** while the map runs, the conveyor and its texture change speed immediately. Setting the speed to 0
+  resets it to 100. See [Changing keys](../guide/changing-keys.md)
 
 ## See also
 
