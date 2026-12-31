@@ -28,7 +28,7 @@ it, with that entity as the activator.
   as having left
 - It checks the master for each entity, with that entity as the activator. While the master is off, entering and
   leaving fire nothing
-- It keeps track of up to 64 entities inside at once, and it ignores any more
+- It keeps track of up to 64 entities inside at the same time, and it ignores any more
 
 ## See also
 
