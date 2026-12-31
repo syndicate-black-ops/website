@@ -2946,7 +2946,7 @@
 		2 : "Completed"
 	]
 	order(integer) : "List position (0 = after the numbered ones)" : 0
-	partof(target_destination) : "Part of (group objective)" : : "The name of the trigger_objective this one is listed under. The group shows how many of its parts are done, such as 1/3, and is completed when all of them are."
+	partof(target_destination) : "Part of (group objective)" : : "Name the trigger_objective that groups these objectives. The HUD shows how many are complete, for example 1/3. Completing the last objective completes the group."
 	count(integer) : "Counter target (0 = none; shows 2/3)" : 0
 	target(target_destination) : "Target when completed"
 	spawnflags(flags) =
@@ -4194,7 +4194,7 @@
 	_light(color255) : "Brightness" : "255 255 128 200" : "Sun color (R G B) and brightness. Also the in-game model lighting (sv_skycolor), which stays on when a named sun is dark."
 	_spread(integer) : "Sun Spread Angle [0-10]" : 0 : "For the compiler, the spread angle in degrees for soft sun shadows, where 0 gives hard shadows. ZHLT doesn't have this key."
 	_diffuse_light(color255) : "Ambient Color (Diffuse Light)" : "" : "For the compiler, the color and brightness of the sky's ambient light. If you leave this key empty, it uses the sun's."
-	_diffuse_light2(color255) : "Sun Diffuse" : "" : "For the compiler, the color and brightness of the sky light on the side of the sky away from the sun. The compiler blends from the Ambient Color near the sun to this one. If you leave this key empty, it uses the Ambient Color. ZHLT doesn't have this key."
+	_diffuse_light2(color255) : "Sun Diffuse" : "" : "The sky color and brightness opposite the sun. The compiler blends from Ambient Color near the sun to this color on the opposite side. If you leave this key empty, it uses Ambient Color. ZHLT ignores this key."
 	_fake(choices) : "Only Dynamic (only affects models)" : "" : "For the compiler. With Yes, it only sets the model lighting and adds no lightmap light. ZHLT doesn't have this key." =
 	[
 		"" : "No"
@@ -4570,7 +4570,7 @@
 	]
 ]
 
-// Copies a key of the source entity into a key of the destination entity, once per trigger or constantly.
+// Copies a value from one entity to another, once per trigger or continuously.
 @PointClass base(Targetname) color(180 120 255) iconsprite("sprites/editor/trigger_copyvalue.spr") = trigger_copyvalue : "Trigger Copy Value"
 [
 	spawnflags(flags) =
@@ -5174,7 +5174,7 @@
 	]
 	item_name(string) : "Inventory item" : : "The item's name, for Inventory item count. With Fraction, it is 1 while the player has any, and 0 otherwise."
 
-	value_notion(choices) : "Number as" : 0 : "With Fraction, the value is a share of its maximum: health of the player's max health, armor of 100, ammo of the carry limit (plus the clip sizes with loaded clips) and speed of the player's base speed." =
+	value_notion(choices) : "Number as" : 0 : "Fraction divides health by the player's maximum health, armor by 100, ammo by the carry limit and speed by the player's base speed. Counting loaded ammo adds the clip sizes to the ammo limit." =
 	[
 		0 : "Absolute"
 		1 : "Fraction [0..1]"
