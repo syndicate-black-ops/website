@@ -20,6 +20,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - New entity `func_particlevolume`: fills a brush of any shape with Aurora particles
 - Added `facepitch` and `faceyaw` to Aurora particle scripts for particles that lie flat or face a fixed direction
 - Improved look of `mist.aur` and `steamvent.aur`
+- Updated many docs pages and FGD help text to remove weird sentences, errors, and make things a bit clearer
 
 ## [2.4.2]
 
