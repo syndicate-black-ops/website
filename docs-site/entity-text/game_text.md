@@ -55,5 +55,5 @@ player. The text fades in, stays for its **Hold Time** and fades out.
 
 - [`env_message`](env_message.md) - shows a message from `titles.txt`
 - [`env_tutor`](env_tutor.md) - shows a message in the tutor window
-- [`game_messagebox`](game_messagebox.md) - shows a box with a longer text
+- [`game_messagebox`](game_messagebox.md) - shows a message players can scroll through and close
 - [game_text on TWHL](https://twhl.info/wiki/page/game_text) - the Half-Life entity
