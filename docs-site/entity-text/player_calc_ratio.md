@@ -1,11 +1,11 @@
 ---
-description: "A player_calc_ratio gives a number from a player, such as their health, armor, ammo or inventory items, to the keys that take a locus number."
+description: "A player_calc_ratio lets you use a player's health, armor, ammo, item count or maximum speed as a locus number."
 ---
-A `player_calc_ratio` gives a number from a player to the keys that take a [locus number](../guide/locus.md): the
-player's health, armor, ammo, inventory items or maximum speed, as the value itself or as a share of its maximum.
+A `player_calc_ratio` lets you use a player's health, armor, ammo, item count or maximum speed as a
+[locus number](../guide/locus.md). You can use the value itself or a fraction of the maximum.
 
-It does nothing when you trigger it, and it works out its value each time a key of another entity reads it. The player
-is the activator of the chain of triggers that reads it, for example the player who pressed a button.
+The entity reads the value when another entity asks for it. The player must be the activator, for example
+the player who pressed a button. Triggering the `player_calc_ratio` itself does nothing.
 
 ## Attributes
 
@@ -15,8 +15,8 @@ is the activator of the chain of triggers that reads it, for example the player 
   player's own items count, not the items the team shares
 - **Number as** (`value_notion`) - Sets whether it gives the value itself or a share of its maximum
     - Absolute (0) - The value itself
-    - Fraction [0..1] (1) - The value as a share of its maximum, from 0 to 1. The maximum is the player's maximum
-      health for health, 100 for armor and the player's normal speed for speed
+    - Fraction [0..1] (1) - Divides health by the player's maximum health, armor by 100 or speed by the
+      player's normal speed. For example, 50 armor gives 0.5
     - For ammo, the maximum is the most the player can carry. With "Ammo, with the loaded clips", the magazine sizes
       are added to it
     - For an inventory item, the fraction is 1 if the player has any and 0 if they have none
