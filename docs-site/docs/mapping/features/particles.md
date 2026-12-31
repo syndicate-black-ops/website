@@ -1,15 +1,16 @@
 ---
-description: "Particles give your map steam, sparks, fire, smoke and other effects that move and change over time."
+description: "Use an Aurora particle script to add steam, sparks, fire or smoke to your map."
 ---
 
 # Particles [[ported:spirit]]
 
-Particles give your map steam, sparks, fire, smoke and other effects that move and change over time. An
-[`env_particle`](../entities/env_particle.md) plays an Aurora particle script, a small text file in the `.aur` format
-of Spirit of Half-Life, XashXT and PrimeXT, and a [`func_particlevolume`](../entities/func_particlevolume.md) fills a
-brush with the particles of such a script. The scripts of those mods play in SBO next to the scripts that come with
-the game, and you can make your own in-game with the [particle editor](#making-an-effect-in-the-game), or in your
-browser with the [Aurora web editor](https://syndicate-black-ops.github.io/aurora-editor/).
+Use an Aurora particle script to add steam, sparks, fire or smoke to your map. Place an
+[`env_particle`](../entities/env_particle.md) to start the effect at one point or use a
+[`func_particlevolume`](../entities/func_particlevolume.md) to spread it throughout a brush.
+
+SBO reads `.aur` scripts from Spirit of Half-Life, XashXT and PrimeXT. You can use the scripts that come
+with SBO or make your own with the [in-game particle editor](#making-an-effect-in-the-game) or the
+[Aurora web editor](https://syndicate-black-ops.github.io/aurora-editor/).
 
 :::warning[Alpha]
 
@@ -30,7 +31,7 @@ An `env_particle` has these keys:
 | Key | Description | Default |
 |---|---|---|
 | **Particle script**<br />`message` | The `.aur` file, as a path from the game folder, with up to 63 characters and without `..` | `aurora/steamvent.aur` |
-| **Angles**<br />`angles` | The game adds the pitch and the yaw to the `spraypitch` and `sprayyaw` of the script, so a pitch of 90 turns the spray 90 degrees down. It adds them to the `facepitch` and `faceyaw` of a type that has one of these keys, too. The entity ignores the roll, and the wind doesn't turn with the entity | `0 0 0` |
+| **Angles**<br />`angles` | The entity's pitch and yaw add to `spraypitch` and `sprayyaw`. For example, a pitch of 90 turns the spray 90 degrees down. If you set `facepitch` or `faceyaw`, the same rotation applies to the sprite. Roll has no effect. The wind keeps its direction | `0 0 0` |
 | **Move with entity**<br />`target` | The effect moves and turns with this entity, and it keeps the distance to the entity that it has in the editor. While a player can't see that entity, the player can't see the effect | |
 | **Attachment point**<br />`attachment` | If **Move with entity** names an entity with a `.mdl`, the effect is on attachment 0 to 3 of the model. "None" (-1) means no attachment | None (-1) |
 
@@ -51,15 +52,16 @@ stands for, so the script needs smaller sizes and speeds there.
 
 ## Particles in a brush
 
-A [`func_particlevolume`](../entities/func_particlevolume.md) plays the same scripts in a brush. Each particle that the
-main type sprays starts at a random place inside the brush, and then it moves as the script says. The particles fill the
-real shape of the brush, so an L-shaped brush has no particles in its open corner.
+To spread an effect over an area, make a brush in the shape you want and turn it into a
+[`func_particlevolume`](../entities/func_particlevolume.md). The script's main particle emits particles
+at random points inside the brush. In an L-shaped brush, for example, no particles start in the open
+corner. They can drift into it later.
 
 | Key | Description | Default |
 |---|---|---|
 | **Particle script**<br />`message` | The `.aur` file, as for an `env_particle` | `aurora/fireflies.aur` |
-| **Density**<br />`density` | Multiplies the `sprayrate` of the main type, from 0.01 to 100. The spray rate counts for the whole brush, so a bigger brush needs a higher density to look the same. Above 1, the `particles` limit of the script grows with it, up to 2048 | `1` |
-| **Move with**<br />`movewith` | The brush moves and turns with this entity, and so do the directions of the spray. Particles that are already in the air don't follow it. See [Moving objects](moving-objects.md) for more details | |
+| **Density**<br />`density` | Multiplies the main type's `sprayrate` by a factor from 0.01 to 100. The rate applies to the whole brush. Increase **Density** for larger brushes to keep the same spacing. Values above 1 also raise the script's `particles` limit, up to 2048 | `1` |
+| **Move with**<br />`movewith` | The brush follows this entity. When the brush turns, the spray turns with it. Particles that are already in the air don't follow it. See [Moving objects](moving-objects.md) for more details | |
 
 Its **Start On** flag, its name and its triggers work as on an `env_particle`. The entity has no **Spawn Use** flag and
 no **Attachment point**, and the game ignores the `attachment` key of the script.
@@ -166,7 +168,7 @@ particle.
 | `drag` | How quickly the particle matches the wind speed. At 0, the wind doesn't change the particle's speed | `0` |
 | `windyaw`, `windstrength` | The direction of the wind as a yaw, where 0 is east and 90 is north, and its speed | `0, 0` |
 | `spraytype` | The type this particle sprays | |
-| `sprayrate` | How many particles it sprays per second, up to 16 in each frame. The main type in a `func_particlevolume` has no limit for each frame | `0` |
+| `sprayrate` | How many particles it sprays per second, up to 16 in each frame. The 16-particle limit does not apply to the main type in a `func_particlevolume` | `0` |
 | `sprayforce` | The spray speed in units per second. The game adds this to the parent particle's speed | `0` |
 | `spraypitch` | The pitch of the spray, from -90 for up through 0 for level to 90 for down. The game adds the pitch of the entity | `0` |
 | `sprayyaw` | The yaw of the spray, where 0 is east and 90 is north. The game adds the yaw of the entity | `0` |
@@ -195,9 +197,9 @@ This type makes rings that lie flat and grow:
 ```
 
 `startangle` and `angledelta` turn the sprite in its own plane, so a flat sprite stays flat while it spins. An overlay
-faces the same way as its particle. The angles of an `env_particle`, the entity it moves with and a
-`func_particlevolume` that turns with its parent also turn the direction. A particle that is already in the air keeps
-its direction, and only the particle of the main type turns with the entity.
+faces the same way as its particle. The angles you set on an `env_particle` and the angles of its parent affect which way new sprites face.
+A `func_particlevolume` also turns with its parent. Only the main particle keeps turning with the entity.
+Particles already in the air keep their direction.
 
 ### Scripts of XashXT and PrimeXT
 
@@ -271,8 +273,8 @@ The title shows unsaved changes with a `*`.
 SBO folder. If a file with that name exists, press **Save** a second time to replace it. The editor changes only the
 keys that you edit, so the comments and the order of a script that you loaded stay the same. To use the effect in
 your map, set the **Particle script** of an [`env_particle`](../entities/env_particle.md) or a
-[`func_particlevolume`](../entities/func_particlevolume.md) to `aurora/<name>.aur`. The game reads each script one time
-for each map, so the entities in the current map keep the old script until the map loads again.
+[`func_particlevolume`](../entities/func_particlevolume.md) to `aurora/<name>.aur`. The game reads each script once per map.
+Reload the map to see your changes on entities that already use the script.
 
 ## Notes
 
@@ -301,7 +303,7 @@ don't appear in [mirrors](mirrors.md).
 ## See also
 
 - <SdkFile path="sdk/examples/maps/co_sbo_showcase/" /> - the playable map, its source and a guide to the rooms
-- [`env_particle`](../entities/env_particle.md) - the page of the entity that plays a script at one point
-- [`func_particlevolume`](../entities/func_particlevolume.md) - the page of the entity that fills a brush
+- [`env_particle`](../entities/env_particle.md) - starts a particle effect at one point
+- [`func_particlevolume`](../entities/func_particlevolume.md) - spreads a particle effect throughout a brush
 - [Custom content](../basics/custom-content.md) - how players download scripts and sprites
 - [Weather and fog](weather.md) - rain, snow and fog
