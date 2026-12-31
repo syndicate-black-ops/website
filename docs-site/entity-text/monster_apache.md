@@ -16,7 +16,7 @@ The Apache is an attack helicopter with a chaingun that can also fire rockets, a
 - **Wait For Trigger** (4) - The Apache waits until you trigger it, but an Apache that a
   [`monstermaker`](monstermaker.md) makes only waits with **Start Inactive**
 - **Explode sooner in the air** (8) - A shot-down Apache that is still in the air explodes 4 seconds after it dies,
-  instead of 15, and with or without this flag, it explodes at once when it hits something on the way down
+  instead of 15, and with or without this flag, it explodes immediately when it hits something on the way down
 - **Fire Rockets** (32) - The Apache also fires rockets in pairs, 10 for each load with 10 seconds to reload, and each
   rocket deals 150 blast damage. On a path, it fires along its body while its nose points down, as in Half-Life, and
   without a path, it fires when its enemy is in sight and within 60 degrees of its nose and aims each rocket at the
