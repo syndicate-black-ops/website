@@ -1,18 +1,17 @@
 ---
-description: "An env_fogzone gives an area in your map its own fog, which replaces the fog from the map's env_fog inside the zone."
+description: "Use env_fogzone to change the fog color or density in one area."
 ---
-An `env_fogzone` gives an area in your map its own fog. The zone is the box around its brushes, and inside it, the
-zone's fog replaces the fog from the map's [`env_fog`](env_fog.md). Seen from outside, the zone looks like haze, and the
-deeper the view goes into the zone, the more the map's fog changes into the zone's fog.
+Use `env_fogzone` to change the fog color or density in one area. The fog fills the box around the brushes.
+Players can see the haze from outside. As they walk in, the local fog gradually replaces the map's
+[`env_fog`](env_fog.md) settings.
 
 ## Attributes
 
 - **Name** (`targetname`) - Triggering the entity switches the zone on or off. Without a name, the zone is always on.
   See [Common keys](common-keys.md#targetname)
 - **Fog color** (`rendercolor`) - Sets the color of the fog inside the zone, as red, green and blue from 0 up to 255
-- **Density** (`density`) - Sets how thick the fog inside the zone is, so the higher the value, the closer to the
-  player things fade into the fog color. You can also type any value from 0 up to 0.01, and a negative value or a
-  value above 0.01 works like None
+- **Density** (`density`) - Higher values make objects fade into the fog at shorter distances. You can enter any
+  value from 0 to 0.01. Values outside this range disable the fog
     - None (0) - No fog inside the zone, even when the map has fog
     - Misty (0.0005)
     - Thin (0.0007)
@@ -28,8 +27,8 @@ deeper the view goes into the zone, the more the map's fog changes into the zone
 
 ## Notes
 
-- Spectators in free view get the fog of the zone their camera is in
-- Only the first 32 zones of a map are drawn
+- In free view, spectators see the fog at their camera's position
+- The game draws only the first 32 fog zones
 - If [`trigger_changevalue`](trigger_changevalue.md) or [`trigger_copyvalue`](trigger_copyvalue.md) changes **Fog
   color**, **Density** or the zone's position, the zone updates immediately for all players. See [Changing
   keys](../guide/changing-keys.md)
