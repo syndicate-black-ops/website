@@ -11,7 +11,7 @@ default is a dash, because the engine gives them their value, not the game.
 |---|---|---|
 | `mp_hardcore` | 100 | In Co-op, the percentage of the players alive at the round start who must die for the round to be lost, from 0 to 100. With 100, the round is lost when every player is dead |
 | `mp_easymode` | 1 | In Co-op, gives a map with a [`max_round`](../mapping/entities/max_round.md) 1.5 times the number of rounds it sets, and a map without one 10 rounds instead of 7. Setting it to 0 turns this off |
-| `mp_loadouttime` | 45 | In Co-op and Battle Royale, how many seconds a player without a loadout can hold up the round start, counted from when they joined or last used the briefing or loadout menus. After that, the round starts without them. Setting it to 0 waits for every player |
+| `mp_loadouttime` | 45 | How many seconds the round waits for players to choose their loadout in Co-op or choose **go** in Battle Royale. The timer starts when each player joins and resets when they use the briefing or loadout menus. After that player's time runs out, the round can start without them. Setting it to 0 waits for every player |
 | `mp_missionendtime` | 5 | In Co-op, how many seconds pass from the mission result to the scoreboard and the map change, from 1 to 600. If you set more than 5, the players who are still alive become observers 5 seconds after the result |
 | `mp_timelimit` | 20 | How many minutes a map lasts. Setting it to 0 turns the limit off. Has no effect on Co-op maps |
 | `mp_fraglimit` | 0 | How many frags end the map. Setting it to 0 turns the limit off. Has no effect on Co-op maps |
@@ -40,7 +40,7 @@ See [Co-op](../game-modes/coop.md) for more details on the rules these settings 
 | Cvar | Default | Effect |
 |---|---|---|
 | `mp_afk_time` | 60 | How many seconds an alive player can go without input before an AFK sign shows above them. Setting it to 0 turns the sign off |
-| `mp_afk_spectate_time` | 0 | How many seconds an alive player can go without input before the game moves them to spectator mode. 0 turns this off |
+| `mp_afk_spectate_time` | 0 | How many seconds an alive player can go without input before the game moves them to spectator mode. Setting it to 0 turns this off |
 
 Only alive players can be idle, and bots never are. Dying or a new round doesn't reset the idle time, but any input
 or command does. A player that `mp_afk_spectate_time` moves to spectator mode stays there until they leave it. See
@@ -67,8 +67,10 @@ stand inside each other can still pass through each other until they move apart.
 | `mp_juniorpowmonst` | 1 | How much damage monsters do: 0 is junior, 1 normal, 2 hardcore and 3 very powerful |
 | `mp_junioracmar` | 1 | How well the Feds and the Cops aim: 0 is junior, 1 normal, 2 veteran and 3 elite |
 | `mp_juniorpvmonst` | 1 | How much health monsters have: 0 is junior, 1 normal, 2 hardcore and 3 survivor |
-| `mp_makermon` | 1 | How many monsters a [`monstermaker`](../mapping/entities/monstermaker.md) makes in all and keeps alive at once: 0 is half, 1 normal, 2 double and 3 triple. A change applies from the next map on |
-| `mp_speedmon` | 1 | How fast the map's [`monstermaker`](../mapping/entities/monstermaker.md) entities make monsters: 0 is half, 1 normal, 2 double and 3 triple speed, and any other value counts as 1. With -1, the map's monster makers make nothing while the Game Master can still place monsters, so nobody can finish a map that needs the monsters from its makers |
+| `mp_makermon` | 1 | Scales the total number of monsters each [`monstermaker`](../mapping/entities/monstermaker.md) can spawn and how many can be alive at the same time. 0 halves both limits (minimum 1), 1 leaves them unchanged, 2 doubles them and 3 triples them. The game applies this setting when the map loads or when the map sets a new count |
+| `mp_speedmon` | 1 | Sets how fast each [`monstermaker`](../mapping/entities/monstermaker.md) spawns monsters. Set it to 0 for half speed, 1 for normal speed, 2 for double speed or 3 for triple speed. Setting it to -1 stops these entities from spawning monsters. The Game Master can still spawn monsters. Other values use normal speed |
+
+Setting `mp_speedmon` to -1 can prevent players from completing missions that require them to kill specific monsters.
 
 ## Game Master
 
@@ -76,7 +78,7 @@ stand inside each other can still pass through each other until they move apart.
 |---|---|---|
 | `mp_gmmode` | 0 | In Co-op, lets one player at a time become the Game Master with the Game Master key (Default: <kbd>K</kbd>) when set to 1. You can change it during a map |
 
-The server console command `gm_toggle <name or #userid>` turns a player's Game Master mode on or off on any Co-op
+The server console command `gm_toggle <name or #userid>` turns Game Master (GM) Mode on or off for a player on any Co-op
 map, even when `mp_gmmode` is 0. See [Co-op](../game-modes/coop.md#game-master) for more details on the Game Master.
 
 ## Kill feed
@@ -111,7 +113,7 @@ The game sets these cvars itself, and server browsers read them.
 - Fixed the shipped `game.cfg` resetting the **Create server** choices of a listen server on every map. It forced its
   own values on every map load
 - The default for `mp_hardcore` is now 100 instead of 80
-- On a listen server, the default time limit is now 20 minutes instead of 15, and Game Master mode is now off by default. A dedicated
+- On a listen server, the default time limit is now 20 minutes instead of 15, and GM Mode is now off by default. A dedicated
   server already got these values from `server.cfg`
 - The default for `mp_autocrosshair` is now 0 instead of 1
 - The next map loads `mp_chattime` seconds after the end-of-map scoreboard shows. In SBO 1.38 it also waited up to 2
@@ -122,7 +124,7 @@ The game sets these cvars itself, and server browsers read them.
 - The read-only settings `mp_round`, `mp_roundlimit` and `game_version` show the round, the round limit and the game
   version
 - `mp_speedmon -1` turns off the map's monster makers
-- The server command `gm_toggle <name or #userid>` turns a player's Game Master mode on or off
+- The server command `gm_toggle <name or #userid>` turns GM Mode on or off for a player
 - `mp_allowmonsters` is removed. In SBO 1.38 the setting worked the wrong way round: 1 removed every monster
 - `mp_XP` has been removed. XP and levels are always on, and Create server no longer shows the option
 - `mp_falldamage` has been removed. It did nothing, fall damage always depends on the speed of the fall
