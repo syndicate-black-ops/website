@@ -26,17 +26,20 @@ messages, screen fades, [`env_overlay`](env_overlay.md) images and menus keep th
 
 ## How the looks mix
 
-The simple keys are applied in this order: **Saturation**, **Contrast**, **Brightness**, **Gamma** and the tint. So
-without a file and with every simple key at its default, the entity changes nothing.
+The game applies **Saturation**, **Contrast**, **Brightness**, **Gamma** and the tint in that order.
+If you leave all these settings at their defaults and don't supply a file, the colors stay the same.
 
-Several color corrections mix, and the four with the most weight where the view is count. A look's weight is how
-strong it is at that point, and when the weights add up to more than 1, they are scaled down to 1. An **Exclusive**
-look takes its share from all the others. Each player's game works out the look from where that player's view is,
-so spectators, the picture-in-picture view and demos follow their own camera.
+When several effects overlap, the game mixes the four strongest at the camera's position. Each effect's
+weight determines how much it contributes. If the weights add up to more than 1, the game reduces them
+in proportion until they total 1. An **Exclusive** effect reduces the weight of the other effects.
+For example, an exclusive weight of 0.5 halves their contribution.
+
+The same rules apply when you spectate, watch a demo or use the picture-in-picture view. Each camera
+uses its own position.
 
 ## Looks
 
-These are the keys of the looks in the picture above:
+Use these settings to match the examples in the picture above.
 
 | Look | Keys |
 |---|---|
