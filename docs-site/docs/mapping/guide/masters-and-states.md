@@ -1,11 +1,11 @@
 ---
-description: "A master locks an entity, so a door, a button or a trigger with a Master only works while its master is on, and SBO has named states, logic gates and watchers that can all be masters."
+description: "A door, button or trigger with a Master only works while its master is on."
 ---
 
 # Masters and states
 
-A master locks an entity, so a door, a button or a trigger with a **Master** only works while its master is on, and
-SBO has named states, logic gates and watchers that can all be masters:
+A door, button or trigger with a **Master** only works while its master is on. Set **Master** to the name of
+one of these entities:
 
 - named states that are on or off, switched with triggers
 - logic gates that combine two states
