@@ -1,11 +1,11 @@
 ---
-description: "Your compiled map runs like any map on a server, with its briefing, loadout menu, rounds and monsters, and started with one player slot it also gives you the engine's debug views."
+description: "To test your map on your own, start a server with one player slot."
 ---
 
 # Testing a map
 
-Your compiled map runs like any map on a server, with its briefing, loadout menu, rounds and monsters, and started
-with one player slot it also gives you the engine's debug views and the cheat commands.
+To test your map on your own, start a server with one player slot. This lets you use the engine's debug
+views. To use [cheat commands](cheat-commands.md), set `sv_cheats 1` in the console.
 
 ## Starting the map
 
@@ -18,14 +18,12 @@ map co_mymap
 
 To test with more players, start the map from **Create Server**.
 
-With `maxplayers 1`, the map plays its normal game mode for one player, with the briefing, the loadout menu, the spawn,
-the rounds, the monsters and the mission end, so Co-op and Bounty Killer maps run as they do for one player on a server.
-A Battle Royale round needs two players, so on a `br_` map you spawn once and no round starts. The prefix in the map's
-name sets the game mode, see [Map names and spawns](../basics/map-names-and-spawns.md) for more details.
+With `maxplayers 1`, you can play through a Co-op or Bounty Killer map on your own. A Battle Royale round
+needs at least two players. On a `br_` map you spawn once, but the round never starts. See
+[Map names and spawns](../basics/map-names-and-spawns.md) for the other prefixes.
 
-SBO has no saved games, even though the engine's save and load commands exist in this session. If you load a save,
-the map starts again from the beginning, and with `developer 1` set in the console, the console shows `Saved games
-are not supported: restarting <map>`.
+SBO doesn't support saved games. The engine still accepts the save and load commands, but loading a save
+restarts the map. With `developer 1` set in the console, you'll see `Saved games are not supported: restarting <map>`.
 
 ### Debug views
 
@@ -63,7 +61,7 @@ fast and fly through walls, and you can create, trigger, list, remove and show t
 
 ## Console messages
 
-With `developer 1` set in the console, the console shows the game's messages about your map. These are the ones you
+With `developer 1` set in the console, the game shows the game's messages about your map. These are the ones you
 will see most often:
 
 | Message | When you see it |
