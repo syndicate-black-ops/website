@@ -10,9 +10,6 @@ of its material. It can drop an object, explode, and fire its **Target** when it
 - **Pressure** (4) - It breaks when a player stands on it, after its **Delay before fire**
 - **Invert Hit Vector** (16) - With **Trigger when hit**, the entity reverses the horizontal part of the hit
   direction that it passes on, so the direction points back toward the shooter
-- **Instant Crowbar** (256) - A player's melee hit breaks it at once, even when its **Strength** is high. This
-  flag is set by default
-- **Explosives Only** (512) - Only explosions hurt it, so bullets and melee hits do nothing
 - **Not solid** (4096) - Players, monsters and shots pass through it, but a trigger can still break it
 - **Smoke trails on gibs** (8192) - The gibs trail smoke as they fly
 - **Transparent gibs** (16384) - The gibs are drawn see-through
