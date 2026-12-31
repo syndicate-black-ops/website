@@ -9,8 +9,8 @@ For example, players hear gravel crunch underfoot and see wood chips fly when th
 
 SBO and Half-Life textures already have materials. You can assign materials to your own textures in a text file.
 
-In `co_sbo_showcase`, the materials room has nine floor surfaces. Try walking across grass, gravel, dirt,
-snow, wood, carpet, tile, metal and grating.
+In [`co_sbo_showcase`](../getting-started/editor-setup.md#the-showcase-map), walk across the nine floors in the materials room.
+Compare the footsteps on grass, gravel, dirt, snow, wood, carpet, tile, metal and grating.
 
 ![Material floors with bullet impact decals](../../assets/img/showcase-material-floors.webp)
 
@@ -264,6 +264,7 @@ player's gun.
 
 ## See also
 
+- <SdkFile path="sdk/examples/maps/co_sbo_showcase/" /> - the playable map, its source and a guide to the rooms
 - [`worldspawn`](../entities/worldspawn.md) - the **Materials file** key and the grass keys
 - [Custom content](../basics/custom-content.md) - how players download the materials files and sounds
 - [Old maps](../basics/old-maps.md) - what the materials change on maps made for SBO 1.38
