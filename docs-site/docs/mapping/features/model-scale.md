@@ -1,13 +1,14 @@
 ---
-description: "Model scale draws a model bigger or smaller with the scale key, from a giant monster to a tiny prop."
+description: "Use the scale key to resize a model."
 ---
 
 # Model scale [[ported:spirit]]
 
-Model scale draws a model bigger or smaller with the `scale` key, from a giant monster to a tiny prop. The model
-grows or shrinks around its origin: `0.5` is half size and `2` is twice the size, and an empty value, `0` or `1` is the
-normal size. On monsters and props, the collision box and the hitboxes grow or shrink with the model, so a giant
-monster is also a bigger target.
+Use the `scale` key to resize a model. Set it to `0.5` for half size or `2` for double size. Leave it empty
+or set it to `0` or `1` for normal size.
+
+The model grows or shrinks around its origin. On monsters and props, the hitboxes and collision box scale with
+the model, so a larger monster is also easier to hit.
 
 `co_sbo_showcase` has a room with a 5x imp, robots at 1x and 0.2x, a 0.3x zombie, a Fed with grow and
 shrink buttons, and a button that spawns a random monster and grows it to 3x.
