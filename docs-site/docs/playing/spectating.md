@@ -1,5 +1,5 @@
 ---
-description: "You watch the game as an observer while you are dead, while you wait for a round and while you are in spectator mode."
+description: "Spectating has two modes: while you are dead or waiting for a new round, and persistent spectator mode, which keeps you out of the game until you turn it off."
 ---
 
 # Spectating
@@ -16,7 +16,8 @@ again."
 
 - **On** - you are immediately sent to spectator and a message shows "You are spectating. Say /spectate to join the
   game." You will stay in persistent spectator mode on each new map automatically
-- **Off** - in Co-op and Battle Royale you join the next round, and in Bounty Killer you spawn at once
+- **Off** - in Co-op you join the next round, and in Bounty Killer you spawn immediately. If you haven't chosen a
+  loadout yet, you need to choose one first. In Battle Royale you join the next round after choosing **go**
 - **Go! in the [selection menu](menus.md#loadout)** - also turns the mode off, and you play with the loadout you just
   chose
 
@@ -24,13 +25,12 @@ A Game Master must leave GM Mode before they can spectate.
 
 ### What spectators count for
 
-Spectators are not players of the game, so:
-
-- they don't count toward how strong [monsters](../game-modes/coop.md#monsters) are, the
+- Spectators don't count toward how strong [monsters](../game-modes/coop.md#monsters) are, the
   [round start](../game-modes/coop.md#round-start) or [losing a round](../game-modes/coop.md#losing-a-round)
-- the heavy weapon they chose doesn't count toward the heavy weapon limits in Co-op
-- in Bounty Killer, a hunted player who starts spectating hands the role on, just as if they had left the server
-- the scoreboard lists them under **Spectators**, and their chat messages have the `*SPEC*` prefix
+- The heavy weapon they chose doesn't count toward the heavy weapon limits in Co-op
+- If the Hunted starts spectating in [Bounty Killer](../game-modes/bounty-killer.md), the game chooses a new Hunted
+  after 5 seconds
+- The scoreboard lists spectators under **Spectators**, and their chat messages have the `*SPEC*` prefix
 
 ### What persists
 
@@ -58,7 +58,7 @@ the previous player.
 | Chase free | Ghost Mode 2 : Chase Free | Around the watched player, mouse turns the camera manually |
 | First person | first personnal view | The watched player's own first person view |
 | Free | Ghost Mode 3 : You are a Free Ghost | You fly around freely |
-| Free map | Free map | The map overview, which you move with the mouse. The forward and back keys (Default: <kbd>W</kbd>, <kbd>S</kbd>) zoom in and out, and the strafe keys (Default: <kbd>A</kbd>, <kbd>D</kbd>) slide it sideways |
+| Free map | Free map | Move the mouse to rotate and tilt the map overview. The forward and back keys (Default: <kbd>W</kbd>, <kbd>S</kbd>) zoom in and out, and the strafe keys (Default: <kbd>A</kbd>, <kbd>D</kbd>) slide it sideways |
 | Chase map | Chase map | The map overview, centered on the watched player |
 
 ![The chase map overview centered on the watched player's marker, with a first-person picture-in-picture inset of that player at the top left and the target info box above the bottom bar](../assets/img/screens/spectator-chase-map.webp)
