@@ -7,8 +7,8 @@ description: "You can add rain, snow or fog to the whole map or limit it to a sp
 You can add rain, snow or fog to the whole map or limit it to a specific area. For example, you can make it
 rain in a courtyard and fill a tunnel with fog without affecting nearby streets.
 
-In `co_sbo_showcase`, you can see rain and snow in the courtyard. Use the buttons on the west wall to switch
-the map's fog and a fog zone on and off.
+Visit the courtyard in [`co_sbo_showcase`](../getting-started/editor-setup.md#the-showcase-map) to see rain and snow. Use the buttons on the
+west wall to switch the map's fog and a fog zone on and off.
 
 ![Rain in the showcase courtyard, with ripples on the pool](../../assets/img/clips/courtyard-rain.webp)
 
@@ -62,6 +62,9 @@ increase the number of drops per update or set **Start Active** to turn on a nam
 
 Setting the count, update period, size, falling speed or lifetime to 0 or less restores its default.
 See [Changing keys](../guide/changing-keys.md) for more details.
+
+Try the STORM and CALM buttons in <SdkFile path="sdk/examples/maps/co_example_weather/" /> to see how
+the rain changes while the map runs.
 
 ### Rain or snow in one area
 
@@ -135,6 +138,7 @@ would see at the camera's position.
 
 ## See also
 
+- <SdkFile path="sdk/examples/maps/co_sbo_showcase/" /> - the playable map, its source and a guide to the rooms
 - [`env_rain`](../entities/env_rain.md) and [`env_snow`](../entities/env_snow.md) - rain or snow on the whole map
 - [`func_rainvolume`](../entities/func_rainvolume.md) and [`func_snowvolume`](../entities/func_snowvolume.md) - rain
   or snow in one area
