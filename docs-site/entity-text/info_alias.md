@@ -1,11 +1,10 @@
-An `info_alias` is a stand-in name for another entity, and you can point it somewhere else while the game runs. If you
-write `*` and the alias's name in a **Target**, **KillTarget**, **Master** or any other key that names an entity, the
-game uses the entity the alias points to at that moment. See the [Entity
-triggering](../guide/entity-triggering.md#aliases) guide for more details.
+An `info_alias` lets you change which entity a button or trigger controls. For example, name the alias
+`exit` and set a button's **Target** to `*exit`. The button triggers whichever door the alias points to.
+You can also use `*exit` in **KillTarget**, **Master** or any other key that takes an entity name.
 
-Triggering the alias by its plain name switches it: in On/Off mode it changes between its two references, and in List
-mode it steps through a list of names. A [`trigger_changealias`](trigger_changealias.md) can point it at any other
-name or entity.
+Trigger `exit` without the `*` to switch between two names in On/Off mode or step through a list in List
+mode. Use a [`trigger_changealias`](trigger_changealias.md) to point the alias at another name or entity.
+See [Entity triggering](../guide/entity-triggering.md#aliases) for more details.
 
 ## Attributes
 
@@ -37,11 +36,10 @@ name or entity.
 - An alias can point to an entity that has no name, such as a player, when a
   [`trigger_changealias`](trigger_changealias.md) sets it to [`!activator`](../guide/locus.md#entity-names-in-a-locus-key)
 - If several aliases have the same name, `*name` stands for every entity any of them points to
-- If aliases point to each other in a loop, `*name` finds nothing, and with `developer 1` set in the console, the
-  console reports it
-- The game removes an alias named `locus` or `player`, because [`*locus` and
-  `*player`](../guide/locus.md#entity-names-in-a-locus-key) are built-in names, and it also removes an alias whose
-  name starts with `*`. With `developer 1` set in the console, the console reports each one when the map starts
+- If aliases point to each other in a loop, `*name` finds nothing. Set `developer 1` in the console to see a warning
+- The game reserves [`*locus` and `*player`](../guide/locus.md#entity-names-in-a-locus-key). When the map
+  starts, it removes aliases named `locus` or `player` and any alias whose name starts with `*`. Set
+  `developer 1` in the console to see which aliases the game removed
 - `*name*`, with a `*` at both ends, isn't allowed and finds nothing, but an alias can point to a
   [wildcard](../guide/entity-triggering.md#wildcards) such as `name*`
 
