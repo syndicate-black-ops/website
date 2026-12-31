@@ -60,7 +60,7 @@ pointing toward it.
 
 - A [`trigger_changevalue`](trigger_changevalue.md) can change **Label**, **Color**, **Follow Entity**, **Reached
   Radius**, **Hide Closer Than**, **Hide Farther Than** and **Duration** while the map runs, and every player who sees
-  the marker sees the change at once. **Icon Sprite** can't change while the map
+  the marker sees the change immediately. **Icon Sprite** can't change while the map
   runs
 - The marker is part of the HUD, so it is hidden whenever the HUD is hidden, for example with `hud_draw 0` typed in
   the console or by a [`trigger_camera`](trigger_camera.md) with **Hide HUD and crosshair**
