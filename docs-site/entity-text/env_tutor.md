@@ -1,9 +1,10 @@
-An `env_tutor` shows a message in the tutor window of Counter-Strike: Condition Zero, a small window with an icon, a
-colored frame and a sound. Each player sees one message at a time, and the others wait in a queue.
+Trigger an `env_tutor` to show players a hint with an icon, a colored border and a sound.
+SBO uses the tutor window from Counter-Strike: Condition Zero. Each player sees one hint at a time.
+Additional messages wait in that player's queue.
 
-A trigger with the [use type](../guide/trigger-modes.md) On or Toggle shows the message, and Off closes it for the
-players who see it and takes it out of their queues. Every player gets the message, also dead players, players who wait
-for the next round and spectators, but not a player who is still in the join menus or a Game Master.
+Use [On or Toggle](../guide/trigger-modes.md) to show the hint. Off closes it and removes it from the queue.
+Dead players, spectators and players waiting for the next round also receive hints. Game Masters and players
+still in the joining menus don't.
 
 ## Attributes
 
