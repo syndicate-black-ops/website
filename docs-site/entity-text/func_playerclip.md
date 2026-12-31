@@ -35,3 +35,5 @@ Use the `CLIP` texture on every side of the brush. With any other texture, the b
 ## Changes since 1.38
 
 - `func_playerclip` is new in SBO 2.4.0
+- Added `Start Off` flag to `func_playerclip` and `func_monsterclip`
+- Added `movewith` support to `func_playerclip` and `func_monsterclip`

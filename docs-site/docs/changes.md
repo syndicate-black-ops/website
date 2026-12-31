@@ -487,6 +487,9 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
 - **Triggers, movement and vehicles**
   - Added [`func_playerclip`](mapping/entities/func_playerclip.md), same thing as
     [`func_monsterclip`](mapping/entities/func_monsterclip.md) but only blocks players
+  - Added `Start Off` flag to `func_playerclip` and `func_monsterclip`
+  - Added `movewith` support to `func_playerclip` and `func_monsterclip`
+  - Added `All monsters` flag to `func_monsterclip`
   - [`train_setspeed`](mapping/entities/train_setspeed.md): changes the speed of a moving `func_tracktrain`, at once or
     gradually, so a train can speed up, slow down or stop by itself
   - Other new entities: [`trigger_jump`](mapping/entities/trigger_jump.md),

@@ -27,3 +27,9 @@ It only blocks monsters that have **MonsterClip** checked in their own flags. To
 - [`func_playerclip`](func_playerclip.md) - a brush that only blocks players
 - [`func_wall`](func_wall.md) - a brush that blocks everything
 - [func_monsterclip on TWHL](https://twhl.info/wiki/page/func_monsterclip) - the Half-Life entity
+
+## Changes since 1.38
+
+- Added `Start Off` flag to `func_playerclip` and `func_monsterclip`
+- Added `movewith` support to `func_playerclip` and `func_monsterclip`
+- Added `All monsters` flag to `func_monsterclip`

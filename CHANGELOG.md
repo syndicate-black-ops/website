@@ -10,6 +10,13 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 - Fixed game freezing for a moment when a movie with sound starts
 - Fixed `Unknown User Msg` lines in server console when a map loads
+- Fixed `func_wall_toggle` with `Starts Invisible` not pushing or carrying players with `movewith`
+
+### For mappers
+
+- Added `Start Off` flag to `func_playerclip` and `func_monsterclip`
+- Added `movewith` support to `func_playerclip` and `func_monsterclip`
+- Added `All monsters` flag to `func_monsterclip`
 
 ## [2.4.2]
 
