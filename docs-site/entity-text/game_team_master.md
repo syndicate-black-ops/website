@@ -16,7 +16,7 @@ to its target. The game modes have no teams, so the team check always passes.
 
 ## Notes
 
-- It fires its target at once and removes nothing, because it has no **Delay** and no **KillTarget**
+- It fires its target immediately and removes nothing, because it has no **Delay** and no **KillTarget**
 
 ## See also
 
