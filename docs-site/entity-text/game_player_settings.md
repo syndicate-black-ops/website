@@ -32,7 +32,7 @@ alive player, and for anyone else it changes nothing and fires nothing.
   levels, `-2` takes two away, `<10` makes it at most 10 and `>0` at least 0. A value with no sign is set, 0 too,
   but a value that starts with `-` takes levels away, so to set a negative level, write `=-3`. Each level gained
   works like a normal level-up, with more speed and more health at spawn. Each level taken works the other way, like
-  the penalty for killing a teammate, and the scoreboard shows the change at once
+  the penalty for killing a teammate, and the scoreboard shows the change immediately
 - **Set Co-op XP** (`xp`) - Sets the XP toward the next level, with the same signs. Each full 5000 XP is a level-up
   and the rest stays, so `+12000` at 0 XP gives two levels and 2000 XP. Taking XP stops at 0 and never takes a level away
 
