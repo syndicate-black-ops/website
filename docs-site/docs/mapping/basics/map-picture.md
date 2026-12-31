@@ -1,13 +1,14 @@
 ---
-description: "A map picture shows players what your map looks like before they join it: the server browser shows it next to the server, the Create server window shows it on the map's tile, and the joining screen fills the whole screen with it while the map loads."
+description: "Players see your map picture in the server browser, in Create server and while the map loads."
 ---
 
 # Map picture
 
-A map picture shows players what your map looks like before they join it: the server browser shows it next to the
-server, the Create server window shows it on the map's tile, and the joining screen fills the whole screen with it
-while the map loads. Every stock map has one, and you can ship one with your map or add it to the map pictures on
-GitHub, which the game downloads for maps that come without one.
+Players see your map picture in the server browser, in **Create server** and while the map loads. It appears
+next to the server in the browser, on the map's tile in **Create server** and full screen during loading.
+
+Every stock map has a picture. You can ship one with your map or add it to the collection on GitHub. The game
+downloads a picture from there if the map doesn't come with one.
 
 ## Ship it with your map
 
