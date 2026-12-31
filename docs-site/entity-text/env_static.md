@@ -1,8 +1,8 @@
-An `env_static` shows a model that each player's game draws by itself, so the server doesn't send it. It isn't solid,
-so players and monsters walk through it.
+Use an `env_static` for scenery that players and monsters can walk through. Players download the model,
+its textures and its sequence groups with the map. The game draws the model locally, so the server
+doesn't need to send updates during play.
 
-The model takes no model precache slot, and players download it with the map, together with its texture file and its
-sequence groups. An `env_static` without a name also takes no entity slot.
+The model doesn't use a model precache slot. Leave **Name** empty to save a server entity slot as well.
 
 ## Attributes
 
