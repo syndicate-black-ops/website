@@ -57,9 +57,9 @@ The text can have up to 1023 bytes.
 | **Sound**<br />`sound` | The sound:<br /><br />&bull;&nbsp;The type's (0) - the sound of the **Type**<br />&bull;&nbsp;None (1)<br />&bull;&nbsp;`events/tutor_msg.wav` (2)<br />&bull;&nbsp;`events/friend_died.wav` (3)<br />&bull;&nbsp;`events/enemy_died.wav` (4) | The type's (0) |
 | **Custom sound**<br />`soundfile` | A sound file. If you set one, the entity ignores **Sound**. Only the player who sees the message hears it | |
 | **Text color**<br />`color` | The color of the text. If you leave it empty, the message uses the color of its **Type** | |
-| **Icon color**<br />`iconcolor` | The color of the icon, where `255 255 255` keeps the colors of the icon. If you leave it empty, the small icons take the color of the text, and the big and custom icons keep their own colors | |
+| **Icon color**<br />`iconcolor` | Use `255 255 255` to keep the original colors. If you leave this empty, small icons match the text color and large and custom icons keep their own colors | |
 | **Background**<br />`bgcolor` | The background as `R G B A`. If you leave it empty, it is `0 0 0 200` | |
-| **Border**<br />`bordercolor` | The border as `R G B A`. If you leave it empty, it has the color of the menu scheme of the game | |
+| **Border**<br />`bordercolor` | The border as `R G B A`. If you leave it empty, the border uses the default menu color | |
 | **Alignment**<br />`align` | The position of the window, which the table below lists | Top right (0) |
 | **X**, **Y**<br />`x`, `y` | The position from 0 to 1, from left to right and from top to bottom, where -1 uses the position of the **Alignment** | `-1` |
 | **Hold Time**<br />`holdtime` | How many seconds the message stays on the screen, where 0 keeps it until you trigger it off | `6` |
