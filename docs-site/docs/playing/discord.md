@@ -1,7 +1,11 @@
+---
+description: "Discord Rich Presence shows what you're doing in SBO on your Discord profile."
+---
+
 # Discord [[ported:openag discordrpc]]
 
-While the Discord desktop app is running, SBO shows what you are doing in your Discord profile, which Discord calls
-Rich Presence. The game only talks to the Discord app on your own computer and sends nothing anywhere else.
+Discord Rich Presence shows what you're doing in SBO on your Discord profile. SBO sends your game details to the
+Discord desktop app on your computer.
 
 ## What Discord shows
 
@@ -18,8 +22,11 @@ maps show **Bounty Killer**.
 
 ## Joining a friend
 
-While you are on a server that you are not hosting yourself, your friends see a **Join** button on your Discord profile, and you can send them an
-invite from Discord. When they click it, Discord starts SBO if it is not running and connects them to your server.
+When you play on a multiplayer server someone else hosts, you can invite friends through Discord. Depending on their
+privacy settings, friends may also see **Join** or **Ask to Join** on your profile. Discord hides **Join** when
+the server is full.
+
+When a friend joins you, Discord starts SBO if it isn't running and connects them to your server.
 
 ## Settings {#turning-it-off}
 
