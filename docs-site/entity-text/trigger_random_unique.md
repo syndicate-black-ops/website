@@ -34,4 +34,4 @@ the same name.
 
 ## Changes since 1.38
 
-- `trigger_random_unique` is new
+- `trigger_random_unique` is new in SBO 2.1.0

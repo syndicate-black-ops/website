@@ -165,7 +165,7 @@ line, and a maker with `#` keys keeps its class.
 
 ## Changes since 1.38
 
-- `trigger_changevalue` and `trigger_copyvalue` are new
+- `trigger_changevalue` and `trigger_copyvalue` are new in SBO 2.0.0
 
 ## See also
 

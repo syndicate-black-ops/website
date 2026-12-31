@@ -30,4 +30,4 @@ disappear.
 
 ## Changes since 1.38
 
-- `trigger_killmonster` is new
+- `trigger_killmonster` is new in SBO 2.0.0

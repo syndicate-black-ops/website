@@ -111,7 +111,7 @@ of [`env_tutor`](../entities/env_tutor.md) and [`game_messagebox`](../entities/g
 
 ## Changes since 1.38
 
-- `game_round_start`, `game_round_end` and the **Reset at round start** key are new
+- `game_round_start`, `game_round_end` and the **Reset at round start** key are new in SBO 2.0.0
 - The game now triggers entities named `game_round_<N>` when round N starts, `game_round_won` when a Battle Royale
   round has a winner, `game_round_failed` when a round is lost, and `game_mission_success` or `game_mission_failed` when the mission ends
 

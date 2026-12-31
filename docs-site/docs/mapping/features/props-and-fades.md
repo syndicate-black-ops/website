@@ -156,9 +156,8 @@ seconds.
 
 ## Changes since 1.38
 
-- `env_static` and `env_model` are new
-- New entity `func_prop_zone`: a special brush entity used with `env_static`, `env_model` and `env_sky` to show only to
-  players inside the area
+- `env_static` and `env_model` are new in SBO 2.0.0
+- `func_prop_zone` is new in SBO 2.4.0
 - `env_static` and `env_model` have a new Draw only in zones key, which shows the model only to players inside the
   `func_prop_zone` areas you name. This improves the frame rate, and models no longer show through adjacent sky areas
 - `env_static` has a new Draw distance key, which allows you to set how far away players can see the model. Default is 0

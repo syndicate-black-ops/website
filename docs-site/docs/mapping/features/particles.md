@@ -247,7 +247,7 @@ player can't see. Particles show only with the OpenGL renderer, because the soft
 
 ## Changes since 1.38
 
-- `env_particle` and the Aurora scripts are new
+- `env_particle` and the Aurora scripts are new in SBO 2.0.0
 - The in-game particle editor, which you open with `particleeditorui` in the console, makes particle effects and saves them as `.aur` files
 
 ## See also

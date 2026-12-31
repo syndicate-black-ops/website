@@ -26,4 +26,4 @@ that side attack it.
 
 ## Changes since 1.38
 
-- `monster_target` is new
+- `monster_target` is new in SBO 2.0.0

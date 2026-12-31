@@ -43,4 +43,4 @@ only for the closest or the farthest one, with the found entity as `!activator`.
 
 ## Changes since 1.38
 
-- `trigger_sensor` is new
+- `trigger_sensor` is new in SBO 2.0.0

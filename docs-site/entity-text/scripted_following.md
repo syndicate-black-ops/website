@@ -32,4 +32,4 @@ who triggered it. A Cop only starts following if it is a player ally with a **Fo
 
 ## Changes since 1.38
 
-- `scripted_following` is new
+- `scripted_following` is new in SBO 2.0.0

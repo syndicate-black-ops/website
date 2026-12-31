@@ -73,7 +73,7 @@ error. A WAV file loops smoothly only if it has loop points. See
 
 ## Changes since 1.38
 
-- `ambient_music` and the `ambient_generic` keys **Play Mode**, **Linear Min** and **Linear Max** are new
+- `ambient_music` and the `ambient_generic` keys **Play Mode**, **Linear Min** and **Linear Max** are new in SBO 2.0.0
 
 ## See also
 

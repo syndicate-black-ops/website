@@ -28,4 +28,4 @@ animation.
 
 ## Changes since 1.38
 
-- `vgui_control_proxy` is new
+- `vgui_control_proxy` is new in SBO 2.0.0

@@ -158,7 +158,7 @@ they are inside the zone. See [`env_sky`](../entities/env_sky.md#a-sky-for-one-p
 
 ## Changes since 1.38
 
-- `env_sky` is new
+- `env_sky` is new in SBO 2.0.0
 - `env_sky` has new Sky fog color, Sky fog density and Skybox fog keys, which give the sky room of a 3D sky its own fog, while the map's fog stays out of it
 - `env_sky` has a new Sky of these zones key, which gives each `func_prop_zone` area its own 3D sky. Players see the 3D
   sky of the area they are in, no trigger needed

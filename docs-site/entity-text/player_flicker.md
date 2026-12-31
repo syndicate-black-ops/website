@@ -13,4 +13,4 @@ A `player_flicker` makes the flashlight of the player who triggered it flicker, 
 
 ## Changes since 1.38
 
-- `player_flicker` is new
+- `player_flicker` is new in SBO 2.0.0

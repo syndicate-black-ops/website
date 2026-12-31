@@ -34,4 +34,4 @@ A `trigger_compare` compares two numbers when you trigger it and fires targets f
 
 ## Changes since 1.38
 
-- `trigger_compare` is new
+- `trigger_compare` is new in SBO 2.0.0

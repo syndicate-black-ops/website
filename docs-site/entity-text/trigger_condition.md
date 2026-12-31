@@ -56,4 +56,4 @@ values](../../guides/value-triggers.md) guide for a setup with it.
 
 ## Changes since 1.38
 
-- `trigger_condition` is new
+- `trigger_condition` is new in SBO 2.0.0

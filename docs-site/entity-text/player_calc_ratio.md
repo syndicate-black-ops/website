@@ -36,4 +36,4 @@ is the activator of the chain of triggers that reads it, for example the player 
 
 ## Changes since 1.38
 
-- `player_calc_ratio` is new, and its **Value** "Inventory item count" was added in SBO 2.1.0
+- `player_calc_ratio` is new in SBO 2.0.0, and its **Value** "Inventory item count" was added in SBO 2.1.0

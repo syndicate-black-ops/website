@@ -53,4 +53,4 @@ once for each trigger, or every few seconds while it is on.
 
 ## Changes since 1.38
 
-- `trigger_hurt_remote` is new
+- `trigger_hurt_remote` is new in SBO 2.0.0

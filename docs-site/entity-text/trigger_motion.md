@@ -40,4 +40,4 @@ that you leave empty changes nothing.
 
 ## Changes since 1.38
 
-- `trigger_motion` is new
+- `trigger_motion` is new in SBO 2.0.0

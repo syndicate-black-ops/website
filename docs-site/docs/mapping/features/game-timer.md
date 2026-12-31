@@ -81,7 +81,7 @@ key of another entity.
 
 ## Changes since 1.38
 
-- `game_timer` is new
+- `game_timer` is new in SBO 2.0.0
 
 ## See also
 

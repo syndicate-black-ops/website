@@ -25,4 +25,4 @@ files](../features/sequences.md) for more details.
 
 ## Changes since 1.38
 
-- `trigger_sequence` is new
+- `trigger_sequence` is new in SBO 2.0.0

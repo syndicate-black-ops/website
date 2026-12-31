@@ -63,7 +63,7 @@ Players who join later see the current state of each mirror.
 
 ## Changes since 1.38
 
-- `env_mirror` is new
+- `env_mirror` is new in SBO 2.0.0
 
 ## See also
 

@@ -43,4 +43,4 @@ The zone isn't solid, and players can't see it.
 
 ## Changes since 1.38
 
-- New entity `func_prop_zone`: a special brush entity used with `env_static`, `env_model` and `env_sky` to show only to players inside the area
+- `func_prop_zone` is new in SBO 2.4.0

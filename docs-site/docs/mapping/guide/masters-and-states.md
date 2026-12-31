@@ -167,7 +167,7 @@ count goes up or down, and when the comparison becomes true or false.
 
 ## Changes since 1.38
 
-- `env_state`, `calc_state`, `trigger_compare` and `trigger_inout` are new
+- `env_state`, `calc_state`, `trigger_compare` and `trigger_inout` are new in SBO 2.0.0
 - Inverted masters with `~` and `env_global` as a master are new
 - `multi_watcher` and `watcher_count`: watch other entities, for example whether a door is open, a monster is alive
   or a light is on, and fire their targets when that changes. They can also be used as a Master

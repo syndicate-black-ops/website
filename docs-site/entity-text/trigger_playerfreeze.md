@@ -29,4 +29,4 @@ anything.
 
 ## Changes since 1.38
 
-- `trigger_playerfreeze` is new
+- `trigger_playerfreeze` is new in SBO 2.0.0

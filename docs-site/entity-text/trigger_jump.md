@@ -41,4 +41,4 @@ it only launches players. See [Teleports and jump pads](../features/teleports-an
 
 ## Changes since 1.38
 
-- `trigger_jump` is new
+- `trigger_jump` is new in SBO 2.0.0

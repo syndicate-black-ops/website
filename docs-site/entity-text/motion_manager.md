@@ -54,4 +54,4 @@ A `motion_manager` keeps moving or turning an entity in every frame until you tu
 
 ## Changes since 1.38
 
-- `motion_manager` is new
+- `motion_manager` is new in SBO 2.0.0

@@ -22,4 +22,4 @@ it and **Fail Target** if they don't. As the [master](../guide/masters-and-state
 
 ## Changes since 1.38
 
-- `player_hasweapon` is new
+- `player_hasweapon` is new in SBO 2.0.0

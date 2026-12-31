@@ -46,4 +46,4 @@ again after random delays.
 
 ## Changes since 1.38
 
-- `trigger_random` is new
+- `trigger_random` is new in SBO 2.0.0

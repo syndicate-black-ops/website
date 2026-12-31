@@ -167,7 +167,7 @@ than the screen's **Update distance** (1024 units by default) only see its last 
 
 ## Changes since 1.38
 
-- `game_playvideo` and video files are new
+- `game_playvideo` and video files are new in SBO 2.0.0
 - All movie screens (`vgui_screen`) in view now play at the same time. Previously, only the two nearest screens played,
   and the others froze on their last frame, due to performance issues
 

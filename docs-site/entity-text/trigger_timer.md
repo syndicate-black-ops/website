@@ -36,4 +36,4 @@ maximum.
 
 ## Changes since 1.38
 
-- `trigger_timer` is new
+- `trigger_timer` is new in SBO 2.0.0

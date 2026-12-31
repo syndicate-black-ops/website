@@ -51,4 +51,4 @@ again while it is on. It can combine the copied value with the current one, as a
 
 ## Changes since 1.38
 
-- `trigger_copyvalue` is new
+- `trigger_copyvalue` is new in SBO 2.0.0

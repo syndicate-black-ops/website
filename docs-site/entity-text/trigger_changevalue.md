@@ -60,4 +60,4 @@ small setups.
 
 ## Changes since 1.38
 
-- `trigger_changevalue` is new
+- `trigger_changevalue` is new in SBO 2.0.0

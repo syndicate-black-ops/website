@@ -18,4 +18,4 @@ A `trigger_vehiclecontrols` locks or unlocks the controls of a [`func_tracktrain
 
 ## Changes since 1.38
 
-- `trigger_vehiclecontrols` is new
+- `trigger_vehiclecontrols` is new in SBO 2.0.0

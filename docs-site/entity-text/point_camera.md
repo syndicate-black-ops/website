@@ -55,4 +55,4 @@ up.
 
 ## Changes since 1.38
 
-- New entity `point_camera`: shows a live view of your map on a `vgui_screen`
+- `point_camera` is new in SBO 2.4.2

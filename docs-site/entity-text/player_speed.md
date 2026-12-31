@@ -26,4 +26,4 @@ A `player_speed` changes how fast the player who triggered it can move.
 
 ## Changes since 1.38
 
-- `player_speed` is new
+- `player_speed` is new in SBO 2.0.0

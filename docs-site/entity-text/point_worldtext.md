@@ -49,4 +49,4 @@ to place it.
 
 ## Changes since 1.38
 
-- `point_worldtext` is new
+- `point_worldtext` is new in SBO 2.0.0

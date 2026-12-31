@@ -21,4 +21,4 @@ A `trigger_startpatrol` sends a monster along a route of [`path_corner`](path_co
 
 ## Changes since 1.38
 
-- `trigger_startpatrol` is new
+- `trigger_startpatrol` is new in SBO 2.0.0

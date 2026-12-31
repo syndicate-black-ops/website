@@ -91,7 +91,7 @@ nothing.
   without a name
 - `trigger_teleport` has the new key **Landmark** and the new flags **Random destination**, **Relative**,
   **Keep angles**, **Keep velocity** and **Grenades, items**
-- `trigger_jump` and `trigger_safe_fall` are new
+- `trigger_jump` and `trigger_safe_fall` are new in SBO 2.0.0
 
 ## See also
 

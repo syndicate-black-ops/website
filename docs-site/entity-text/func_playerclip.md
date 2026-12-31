@@ -34,4 +34,4 @@ Use the `CLIP` texture on every side of the brush. With any other texture, the b
 
 ## Changes since 1.38
 
-- New entity `func_playerclip`
+- `func_playerclip` is new in SBO 2.4.0

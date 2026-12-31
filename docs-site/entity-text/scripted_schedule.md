@@ -42,4 +42,4 @@ turn to it or go to it.
 
 ## Changes since 1.38
 
-- `scripted_schedule` is new
+- `scripted_schedule` is new in SBO 2.0.0

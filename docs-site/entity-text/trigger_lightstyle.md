@@ -42,4 +42,4 @@ See [Light styles](../features/light-styles.md) for how light styles work.
 
 ## Changes since 1.38
 
-- `trigger_lightstyle` is new
+- `trigger_lightstyle` is new in SBO 2.0.0

@@ -31,4 +31,4 @@ some time.
 
 ## Changes since 1.38
 
-- `trigger_look` is new
+- `trigger_look` is new in SBO 2.0.0

@@ -407,7 +407,7 @@ download with the map. `global.seq` comes with the game, so the server doesn't s
 
 ## Changes since 1.38
 
-- Sequence files and `trigger_sequence` are new
+- Sequence files and `trigger_sequence` are new in SBO 2.0.0
 
 ## See also
 

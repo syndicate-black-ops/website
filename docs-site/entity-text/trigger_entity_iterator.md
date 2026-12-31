@@ -39,4 +39,4 @@ A `trigger_entity_iterator` fires its target once for each entity that passes it
 
 ## Changes since 1.38
 
-- `trigger_entity_iterator` is new
+- `trigger_entity_iterator` is new in SBO 2.0.0

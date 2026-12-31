@@ -37,4 +37,4 @@ it, with that entity as the activator.
 
 ## Changes since 1.38
 
-- `trigger_inout` is new
+- `trigger_inout` is new in SBO 2.0.0

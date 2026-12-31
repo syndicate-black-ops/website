@@ -47,4 +47,4 @@ player at its controls.
 
 ## Changes since 1.38
 
-- `scripted_tanksequence` is new
+- `scripted_tanksequence` is new in SBO 2.0.0

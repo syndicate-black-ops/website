@@ -34,4 +34,4 @@ step sounds and move.
 
 ## Changes since 1.38
 
-- `player_capabilities` is new
+- `player_capabilities` is new in SBO 2.0.0

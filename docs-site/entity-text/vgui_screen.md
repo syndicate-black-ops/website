@@ -80,7 +80,7 @@ animations.
 
 ## Changes since 1.38
 
-- `vgui_screen` is new
+- `vgui_screen` is new in SBO 2.0.0
 - `vgui_screen` has a new Update distance key, which allows you to set how far away players can see the screen update.
   Default is each player's `worldscreen_update_dist` setting (1024 units by default)
 - Improved `vgui_screen` performance

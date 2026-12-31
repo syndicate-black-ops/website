@@ -124,7 +124,7 @@ in.
 
 ## Changes since 1.38
 
-- `env_rain`, `env_snow`, `func_rainvolume`, `func_snowvolume`, `env_fog` and `env_fogzone` are new
+- `env_rain`, `env_snow`, `func_rainvolume`, `func_snowvolume`, `env_fog` and `env_fogzone` are new in SBO 2.0.0
 - SBO 2.0.0 removed the rain and snow entity of SBO 1.38, because its rain and snow could crash the game.
   [Old maps](../basics/old-maps.md#sbo-138-entities) says what replaces it
 - `env_rain` and `env_snow` get the keys of the rain and snow volumes (amount, drop size, speed and more), and all four get wind keys to blow the rain or snow in a set direction

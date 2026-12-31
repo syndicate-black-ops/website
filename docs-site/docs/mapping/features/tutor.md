@@ -97,7 +97,7 @@ A custom icon and a custom sound go on the download list automatically.
 
 ## Changes since 1.38
 
-- `env_tutor` is new
+- `env_tutor` is new in SBO 2.0.0
 
 ## See also
 

@@ -14,4 +14,4 @@ damage when they land.
 
 ## Changes since 1.38
 
-- `trigger_safe_fall` is new
+- `trigger_safe_fall` is new in SBO 2.0.0

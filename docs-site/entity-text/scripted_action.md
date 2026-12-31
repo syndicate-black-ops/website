@@ -53,4 +53,4 @@ Which actions a monster has depends on its model:
 
 ## Changes since 1.38
 
-- `scripted_action` is new
+- `scripted_action` is new in SBO 2.0.0

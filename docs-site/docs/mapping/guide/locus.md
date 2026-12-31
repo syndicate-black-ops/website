@@ -148,7 +148,7 @@ the first column:
 
 ## Changes since 1.38
 
-- The locus keys, the `calc_` entities, `locus_variable`, `locus_beam`, `game_number` and `trigger_compare` are new
+- The locus keys, the `calc_` entities, `locus_variable`, `locus_beam`, `game_number` and `trigger_compare` are new in SBO 2.0.0
 
 ## See also
 
