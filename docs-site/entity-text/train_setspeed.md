@@ -1,7 +1,7 @@
 ---
-description: "A train_setspeed changes the speed of a moving func_tracktrain, at once or step by step, so the train can speed up, slow down or stop by itself."
+description: "A train_setspeed changes the speed of a moving func_tracktrain, immediately or step by step, so the train can speed up, slow down or stop by itself."
 ---
-A `train_setspeed` changes the speed of a moving [`func_tracktrain`](func_tracktrain.md), at once or step by step over
+A `train_setspeed` changes the speed of a moving [`func_tracktrain`](func_tracktrain.md), immediately or step by step over
 a time you set, so the train can speed up, slow down or stop without a player at its controls.
 
 ## Attributes
@@ -18,7 +18,7 @@ a time you set, so the train can speed up, slow down or stop without a player at
       **Time** is over
 - **Time** (`time`) - Sets how many seconds a step-by-step change takes, and 0 or less means 10 seconds
 - **Fire when the speed is reached** (`target`) - The entity fires this target with the
-  [use type](../guide/trigger-modes.md) Toggle when the train runs at the new speed. With "At once", that is at once
+  [use type](../guide/trigger-modes.md) Toggle when the train runs at the new speed. With **At once**, the target fires immediately
 
 ## Notes
 
