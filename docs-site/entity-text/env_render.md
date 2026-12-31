@@ -34,8 +34,8 @@ fade.
 
 ## Notes
 
-- Each player's game draws the fade, so it is smooth on every player's screen
-- A new trigger during a fade replaces the fade the entity was waiting to finish
+- The game draws the fade locally so players see a smooth transition
+- Triggering the entity again during a fade replaces the current fade
 
 ## See also
 
