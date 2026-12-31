@@ -1,8 +1,9 @@
 ---
-description: "An info_intermission is a camera point for players who join or spectate while there is nobody to watch, and for the Bounty Killer death camera."
+description: "An info_intermission sets the camera position for spectators when there's nobody to watch."
 ---
-An `info_intermission` is a camera point for the view of a player who joins, or starts to spectate, while there is
-nobody to watch, and for the death camera of Bounty Killer. The view looks at the target of the point.
+An `info_intermission` sets the camera position for spectators when there's nobody to watch. Players who
+join at that point see the same view. Bounty Killer also uses this entity for the death camera.
+Set **Look at** to aim the camera at another entity.
 
 ## Attributes
 
