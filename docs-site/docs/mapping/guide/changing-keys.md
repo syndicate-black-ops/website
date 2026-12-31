@@ -118,7 +118,7 @@ When you change any of these keys, the same defaults and limits apply as when th
 | [`color_correction`](../entities/color_correction.md), [`color_correction_volume`](../entities/color_correction_volume.md) | Every key but the file | Players see the changes immediately. If a fade is in progress, it continues without restarting |
 | [`env_dlight`](../entities/env_dlight.md), [`env_elight`](../entities/env_elight.md) | Radius, Light color | Changes take effect immediately if the light is on |
 | [`env_sky`](../entities/env_sky.md) | Parallax scale, Sky fog color, Sky fog density, Skybox fog, its position | Players currently viewing this 3D sky see the changes immediately |
-| [`func_particlevolume`](../entities/func_particlevolume.md) | Particle script, Density | The effect starts again with the new script, or it sprays at the new density immediately |
+| [`func_particlevolume`](../entities/func_particlevolume.md) | Particle script, Density | Changing the script restarts the effect. Changing the density adjusts the spray rate immediately |
 | [`multi_manager`](../entities/multi_manager.md) | A target's delay | The target fires at the new time, still once |
 | [`func_tank`](../entities/func_tank.md) | Rate of Fire, Bullet accuracy | A rate of 0 is one shot a second and an accuracy outside the list is Perfect, as at spawn |
 
