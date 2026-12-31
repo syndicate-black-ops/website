@@ -1,12 +1,12 @@
 ---
-description: "An overview is a top-down picture of your map that spectators see in the map overview modes and the picture-in-picture inset, with up to 8 layers so each floor of a building can have its own picture."
+description: "Spectators can see your map from above in the overview modes and the picture-in-picture inset."
 ---
 
 # Overviews
 
-An overview is a top-down picture of your map that spectators see in the map overview modes and the
-picture-in-picture inset, with up to 8 layers so each floor of a building can have its own picture. It is made of a
-text file in `overviews/`, which says where the picture is in the map, and one image for each layer.
+Spectators can see your map from above in the overview modes and the picture-in-picture inset. You can use
+up to 8 layers to show different floors of a building. Save an image for each layer and a text file in
+`overviews/` that tells the game how to line up the images with your map.
 
 ## The files
 
@@ -15,7 +15,7 @@ text file in `overviews/`, which says where the picture is in the map, and one i
 | `overviews/<map>.txt` | The overview file, which says where the picture is in the map and lists its layers |
 | The images the overview file names | One image for each layer, as an 8-bit `.bmp` or a 24-bit or 32-bit `.tga` |
 
-If a map has no overview file, the game uses default values, and with `developer 1` set in the console, the console
+If a map has no overview file, the game uses default values, and with `developer 1` set in the console, the game
 shows `Couldn't open file overviews/<map>.txt. Using default values for overiew mode.` The overview files and images
 don't download automatically, so list them in the map's `.res` file. See [Custom content](custom-content.md) for more
 details.
@@ -63,13 +63,13 @@ Each `layer` block names one image and the height it belongs to:
 | `HEIGHT` | The height in the map the layer belongs to |
 
 If the file has a key the game doesn't know, the game stops reading the file at that key and only uses what it read
-before it. With `developer 1` set in the console, the console shows
+before it. With `developer 1` set in the console, the game shows
 `Error parsing overview file <file>. (<key> unkown)`.
 
 ## Layers [[ported:xdm]]
 
 A map with several floors has one layer for each floor, up to 8 layers. If the file has more, the game uses the
-first 8, and with `developer 1` set in the console, the console says so. The game draws the layers from the lowest
+first 8, and with `developer 1` set in the console, the game says so. The game draws the layers from the lowest
 `HEIGHT` to the highest, no matter in which order you write them in the file.
 
 Layers below the watched player's height are solid, and layers at or above that height show on top of them at a
@@ -81,7 +81,7 @@ the main view's height decides this. A file with only one layer always shows it 
 *A two-floor overview with the watched player on the lower floor*
 
 If a layer's image doesn't load, the game leaves the layer out and moves the layers after it up, and with
-`developer 1` set in the console, the console reports it.
+`developer 1` set in the console, the game reports it.
 
 ## Changes since 1.38
 
