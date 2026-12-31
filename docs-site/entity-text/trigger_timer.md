@@ -17,18 +17,13 @@ maximum.
 ## Flags
 
 - **Start on** (1) - The timer is on when the map loads
-- **Don't delay first fire** (32) - The first fire comes at once when the timer turns on, instead of after a random
-  delay
+- **Don't delay first fire** (32) - The timer fires its target immediately when you turn it on, without waiting for the first random delay
 - **Forward activator** (64) - The target gets the entity that turned the timer on as its activator. If that entity
   is gone, the timer is the activator
 - **Scheduled delays** (128) - The random delays follow a sequence that is fixed when the map loads, and each delay
   is still between the minimum and the maximum
 - **Don't reset trigger counter on deactivation** (256) - The timer keeps its count when it turns off, so the count
   for **Trigger number limit** continues when it turns on again. Without this flag, the count goes back to 0
-
-## Notes
-
-- On turns it on, Off turns it off and Toggle switches it
 
 ## See also
 
