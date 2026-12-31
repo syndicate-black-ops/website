@@ -170,11 +170,11 @@ persistent spectator mode. See [Loadout](../playing/loadout.md#heavy-weapon-limi
 
 ## Monsters
 
-Many monsters aim better and hit harder the more players are in the round, in four steps: 1 or 2 players, 3 or 4,
-5 or 6, and 7 or more, and spectators and players waiting for a round don't count. The server also sets how hard
-monsters hit, how well Feds and Cops aim, how much health monsters have, and how many monsters the
-[`monstermaker`](../mapping/entities/monstermaker.md) entities make and how fast. See [Settings](#settings) for more
-details.
+Many monsters aim better and hit harder as more players join the round. The difficulty increases at 3, 5 and 7
+players. Spectators and players waiting for the next round don't count.
+
+The server also controls monster damage and health, how well Feds and Cops aim and how many monsters each
+[`monstermaker`](../mapping/entities/monstermaker.md) can spawn and how often. See [Settings](#settings) for more details.
 
 ## Spectators
 
@@ -183,10 +183,10 @@ strong the monsters are. See [Spectating](../playing/spectating.md) for more det
 
 ## Game Master
 
-When the server allows it, one player at a time can become the **Game Master** with the Game Master key (Default:
-<kbd>K</kbd>), alive or dead. The Game Master leaves the round without dying and flies around the map unseen and
-unhurt, and the game keeps their loadout for later. A player in persistent
-spectator mode can't become the Game Master.
+If the server allows Game Master (GM) Mode, press the Game Master key (Default: <kbd>K</kbd>) to enter it, alive or
+dead. Only one player can be the Game Master at a time. You leave the round without dying and can fly around
+the map without being seen or hurt. The game keeps your loadout for later. You can't enter GM Mode while in
+persistent spectator mode.
 
 The Game Master can:
 
@@ -206,8 +206,7 @@ the Game Master is in the **Game Master** section, and their chat messages start
 
 To stop, the Game Master chooses **Leave GM Mode** in the menus. They are then dead where they were, with no kill
 counted, and they join the next round with their loadout. Their teleporters disappear, but their monsters and drops
-stay. Game Master mode ends for everybody at the end of the mission, and for a single player when they leave the
-server.
+stay. You also leave GM Mode when the mission ends or you leave the server.
 
 ## Map entities
 
@@ -253,7 +252,7 @@ These server settings affect Co-op, and some of them apply to every game mode. Y
 | [`mp_chattime`](../server/settings.md#rounds-and-missions) | 10 | How many seconds the scoreboard stays up before the next map loads |
 | [`mp_friendlyfire`](../server/settings.md#players) | 1 | Lets players hurt each other. Setting it to 0 turns this off |
 | [`mp_ban`](../server/settings.md#players) | 0 | Makes a player with 5 or more teamkills on the map spawn with 3 health and no weapons when set to 1 |
-| [`mp_juniorpowmonst`, `mp_junioracmar`, `mp_juniorpvmonst`, `mp_makermon`, `mp_speedmon`](../server/settings.md#monsters) | 1 | How hard monsters hit, how well Feds and Cops aim, how much health monsters have, and how many monsters the monster makers make and how fast |
+| [`mp_juniorpowmonst`, `mp_junioracmar`, `mp_juniorpvmonst`, `mp_makermon`, `mp_speedmon`](../server/settings.md#monsters) | 1 | Controls monster damage, accuracy, health, spawn limits and spawn frequency |
 | [`mp_gmmode`](../server/settings.md#game-master) | 0 | Lets one player at a time become the Game Master when set to 1 |
 
 ## Changes since 1.38
@@ -276,7 +275,7 @@ These server settings affect Co-op, and some of them apply to every game mode. Y
   animation
 - The medikit gives XP only when it heals a player. In SBO 1.38 it also gave XP for hitting a wall, a monster or a body
 - In Co-op, the scoreboard shows the level and XP of each player, and the round with the number of rounds
-- Game Master mode is built into the game: on Co-op maps the Game Master can fly around, spawn monsters by tier, place
+- GM Mode is built into the game: on Co-op maps the Game Master can fly around, spawn monsters by tier, place
   weapon and ammo drops and teleporters, select monsters and give them orders, and see health bars over players and
   monsters
 - Fixed `max_round` 1 and 2 being changed to 5. The game turned any value of 2 or less into 5
