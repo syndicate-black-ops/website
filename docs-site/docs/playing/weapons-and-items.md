@@ -1,11 +1,11 @@
 ---
-description: "SBO's weapons and items with their stats, such as the damage of one bullet, pellet or hit."
+description: "Weapon damage is listed per bullet, pellet or hit."
 ---
 
 # Weapons and items
 
-This page lists every weapon and item in SBO with their stats. The damage values are the base damage of one bullet,
-pellet or hit, which the hit location and the other rules in [Damage](#damage) then change.
+Weapon damage is listed per bullet, pellet or hit. How much damage you do depends on where you hit your target and
+the bonuses and penalties that apply. See [Damage](#damage) for more details.
 
 ## Blades and fists
 
@@ -29,7 +29,7 @@ special effects when they hit a monster or player, which add no additional damag
 | Croon RC 28 | 26–41 | 1 | 30 | One shot per click, at most every 0.08 s | Automatic, every 0.08 s, with a wider spread |
 | .444k Bear killer | 150–270 | 1 | 4 | One shot per click | None |
 | Canon of terror | 88–122 | 6 with the primary attack and 12 with the secondary | 2 | One barrel, every 0.5 s | Both barrels |
-| Croon PM 66 | 20–37 | 1 with the primary attack and 2 with the secondary | 50 | Full Auto, every 0.04 s | Fuller Auto, two bullets at once |
+| Croon PM 66 | 20–37 | 1 with the primary attack and 2 with the secondary | 50 | Full Auto, every 0.04 s | Fuller Auto, two bullets simultaneously |
 
 See [Loadout](loadout.md#light-weapon) for the speed penalty and the spare ammo of each weapon.
 
@@ -126,8 +126,8 @@ Every hit rolls for a random result with a message which shows on your screen:
 | **VERY BAD SHOT** | 1 hit in 100 | × 0.25 |
 
 A hit on a monster rolls once, so each result comes up 1 hit in 100. When you shoot another player, the hit rolls
-twice, so each result comes up about 2 hits in 100, and one hit can get two results at once, such as a PERFECT SHOT and
-a CRITICAL SHOT together, which multiply (× 2, then × 1.5) for × 3 damage.
+twice, so each result comes up about 2 hits in 100, and a single hit can get two results. For example, a PERFECT SHOT and a CRITICAL SHOT
+on the same hit give you triple damage (× 2, then × 1.5).
 
 ### Other rules
 
