@@ -102,7 +102,7 @@ it.
 
 See [Co-op](game-modes/coop.md) for the full rules.
 
-- Game Master mode is built into the game: on [Co-op](game-modes/coop.md#game-master) maps the Game Master can fly
+- GM Mode is built into the game: on [Co-op](game-modes/coop.md#game-master) maps the Game Master can fly
   around, spawn monsters by tier, place weapon and ammo drops and teleporters, select monsters and give them orders, and
   see health bars over players and monsters
 - The Game Master can select and remove monsters placed by the map, not only the ones the Game Master spawned
@@ -458,9 +458,9 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
     `*name` in a Target, Kill target or Master to use whatever the alias `name` points to at that moment. For example,
     one button can open a different door after a `trigger_changealias` repoints its alias
     - `info_alias` points to one entity, and switches between two when it is turned on and off
-    - `multi_alias` points to several entities at once, or picks one or some of them at random
+    - `multi_alias` points to several entities, or picks one or some of them at random
     - `info_group` is a list of named members, used as `group.member`. When triggered, it points an alias at itself, so
-      `*alias.member` switches to this group's members all at once
+      `*alias.member` switches to all members of this group
   - [`multi_watcher`](mapping/entities/multi_watcher.md) and [`watcher_count`](mapping/entities/watcher_count.md): watch
     other entities, for example whether a door is open, a monster is alive or a light is on, and fire their targets when
     that changes. They can also be used as a Master
@@ -495,7 +495,7 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
   - Added `Start Off` flag to `func_playerclip` and `func_monsterclip`
   - Added `movewith` support to `func_playerclip` and `func_monsterclip`
   - Added `All monsters` flag to `func_monsterclip`
-  - [`train_setspeed`](mapping/entities/train_setspeed.md): changes the speed of a moving `func_tracktrain`, at once or
+  - [`train_setspeed`](mapping/entities/train_setspeed.md): changes the speed of a moving `func_tracktrain`, immediately or
     gradually, so a train can speed up, slow down or stop by itself
   - Other new entities: [`trigger_jump`](mapping/entities/trigger_jump.md),
     [`trigger_safe_fall`](mapping/entities/trigger_safe_fall.md), [`trigger_inout`](mapping/entities/trigger_inout.md),
@@ -570,7 +570,7 @@ See [Battle Royale](game-modes/battle-royale.md) and [Bounty Killer](game-modes/
   - All file names are lower case, so `weapon_K444` is now `weapon_k444`. Linux servers treat upper and lower case as
     different names
 - **Fixed: triggers, buttons and logic**
-  - Fixed `trigger_changetarget` ignoring its Delay and its Kill target. It changed the target at once and never read
+  - Fixed `trigger_changetarget` ignoring its Delay and its Kill target. It changed the target immediately and never read
     either key
   - Fixed the Master key doing nothing on `button_target`, `trigger_hurt`, `trigger_push`, `trigger_monsterjump`,
     `momentary_rot_button` and a triggered `game_player_equip`. These entities never checked their Master, so they
@@ -700,7 +700,7 @@ See [Server settings](server/settings.md) for every setting.
 - The game's settings have SBO's defaults in the game itself, and `game.cfg` no longer overrides `server.cfg` on every
   map
 - The default for `mp_hardcore` is now 100 instead of 80
-- On a listen server, the default time limit is now 20 minutes instead of 15, and Game Master mode is now off by default. A dedicated
+- On a listen server, the default time limit is now 20 minutes instead of 15, and GM Mode is now off by default. A dedicated
   server already got these values from `server.cfg`
 - The default for `mp_autocrosshair` is now 0 instead of 1
 - A server without a name is called "Syndicate Black Ops Server", not "Half-Life"
@@ -716,7 +716,7 @@ See [Server settings](server/settings.md) for every setting.
 - The read-only settings `mp_round`, `mp_roundlimit` and `game_version` show the round, the round limit and the game
   version
 - `mp_speedmon -1` turns off the map's monster makers
-- The server command `gm_toggle <name or #userid>` turns a player's Game Master mode on or off
+- The server command `gm_toggle <name or #userid>` turns GM Mode on or off for a player
 - `mp_allowmonsters` is removed. In SBO 1.38 the setting worked the wrong way round: 1 removed every monster
 - `mp_XP` has been removed. XP and levels are always on, and Create server no longer shows the option
 - `mp_falldamage` has been removed. It did nothing, fall damage always depends on the speed of the fall
