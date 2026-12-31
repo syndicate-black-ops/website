@@ -1,22 +1,22 @@
 ---
-description: "Teleports and jump pads move players around your map without a cut."
+description: "Use trigger_teleport with a landmark to move players between two areas without interrupting their movement."
 ---
 
 # Teleports and jump pads
 
-Teleports and jump pads move players around your map without a cut. A
-[`trigger_teleport`](../entities/trigger_teleport.md) with a landmark moves a player seamlessly to a copy of the place
-where they stand. A [`trigger_jump`](../entities/trigger_jump.md) launches anything that touches it on an arc to a
-point, and a [`trigger_safe_fall`](../entities/trigger_safe_fall.md) cancels fall damage.
+Use [`trigger_teleport`](../entities/trigger_teleport.md) with a landmark to move players between two areas
+without interrupting their movement. To launch players or objects through the air, use a
+[`trigger_jump`](../entities/trigger_jump.md). Place a [`trigger_safe_fall`](../entities/trigger_safe_fall.md)
+above the landing spot so players pass through it before they hit the ground.
 
 ## Seamless teleports
 
-A `trigger_teleport` with a **Landmark** (`message`) is seamless. The entity that touches it arrives at the same
-position relative to the destination, which is its **Target**, as it had relative to the landmark, so the view, the
-speed and the weapon don't jump.
+Set **Landmark** (`message`) to a reference point at the entrance and **Target** to the destination.
+If a player enters two steps to the left of the landmark, they arrive two steps to the left of the destination.
+Their speed, view and weapon movement carry over.
 
-`co_sbo_showcase` has a bent corridor. Halfway along it, the player moves to a copy of the corridor somewhere else in
-the map, turned 90 degrees. A seamless teleport has three parts:
+In `co_sbo_showcase`, a player walking down a bent corridor teleports halfway along it to a copy of the
+corridor rotated 90 degrees.
 
 ![Top views of the showcase's bent corridor and its copy: the trigger_teleport across the corridor with the landmark tele_lm_f on it, and the destination tele_dst_f at the matching point of the copy, turned 90 degrees](../../assets/img/editor/bent-corridor.webp)
 
@@ -32,11 +32,12 @@ The turn is the yaw of the destination minus the yaw of the landmark, rounded to
 count. The position, the speed and the view of the teleported entity all turn by that angle, so for a copy that is
 turned 90 degrees to the left, give the landmark a yaw of 0 and the destination a yaw of 90.
 
-The game of a player predicts their movement and doesn't know about the teleport, so for a short time, about as long
-as their ping, the player continues to walk in the first place on the screen. Then the game moves them to the
-matching position in the copy. The player doesn't notice this move only if the first place and the copy look the
-same, so make the copy match past the trigger and behind the matching point. A player who runs with a ping of about
-200 ms moves less than 128 units in that time.
+Extend both copies of the corridor past the teleport. While the player waits for the server to confirm the
+teleport, their game predicts their movement in the original corridor. If the two sections look different,
+the player will see the scenery change when they arrive.
+
+The delay is roughly the player's ping. At 200 ms, a running player covers less than 128 units. Match the
+scenery beyond the entrance and behind the destination so the transition stays hidden.
 
 The landmark and the flags decide who is teleported:
 
