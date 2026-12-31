@@ -34,7 +34,7 @@ a part of a model goes through the glass, that part isn't in the reflection.
 
 | Key | Description | Default |
 |---|---|---|
-| **Radius**<br />`radius` | The mirror reflects models within this distance of the center of the brush | 330 |
+| **Radius**<br />`radius` | How far from the brush's center a model can be and still appear in the mirror | 330 |
 | **Mirror axis**<br />`frags` | The direction that the mirror faces:<br /><br />&bull;&nbsp;X or automatic (0) - the thinnest side of the brush, such as a wall facing east or west<br />&bull;&nbsp;Y (1) - a wall facing north or south<br />&bull;&nbsp;Z (2) - a shiny floor, with the mirrored room below it | X (0) |
 | **Reflecting side**<br />`side` | Which side of the brush reflects:<br /><br />&bull;&nbsp;Both (0) - both sides, with the plane in the middle of the brush, but a floor mirror on the Z axis only reflects on its top face<br />&bull;&nbsp;Positive (1) - only the east, north or top face<br />&bull;&nbsp;Negative (2) - only the west, south or bottom face | Both (0) |
 | **Render Mode**<br />`rendermode` | How the game draws the mirror brush. Normal (0) makes the mirror opaque and hides the mirrored room | Texture (2) |
