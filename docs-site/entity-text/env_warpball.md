@@ -1,16 +1,18 @@
 ---
-description: "An env_warpball plays the effect Xen monsters appear in each time you trigger it: a glowing sprite, green lightning, sounds and a shake."
+description: "Trigger an env_warpball to create the teleport effect you see when Xen monsters appear."
 ---
-An `env_warpball` plays the effect that Xen monsters appear in each time you trigger it: a glowing sprite, green
-lightning to the walls around it, two sounds, a shake of the view and, with a flag, a flash of light.
+Trigger an `env_warpball` to create the teleport effect you see when Xen monsters appear. Green lightning
+shoots from a glowing sprite to nearby walls, two sounds play and the screen shakes. Set **Dynamic light**
+to add a flash of light.
 
-A [`monstermaker`](monstermaker.md) that names it in its **Warpball** key plays it where each monster appears.
+To show the effect where each monster spawns, put the `env_warpball` name in the **Warpball** key on a
+[`monstermaker`](monstermaker.md).
 
 ## Attributes
 
 - **Name** (`targetname`) - Triggering the entity plays the effect. See [Common keys](common-keys.md#targetname)
-- **Target** (`target`) - Names the entities to trigger each time the entity plays the effect, but not when a `monstermaker` plays
-  it. See [Common keys](common-keys.md#target)
+- **Target** (`target`) - Names the entities to trigger when you activate the `env_warpball` directly.
+  A `monstermaker` can play the effect without firing these targets. See [Common keys](common-keys.md#target)
 - **Sprite Name** (`model`) - Sets the sprite of the effect
 - **Shake Amplitude** (`amplitude`) - Sets how hard the view shakes, from 0 up to 16
     - If you leave this key empty or set 0, it is 6
