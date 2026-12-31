@@ -39,8 +39,8 @@ to place it.
 - Text without a name takes no entity slot
 - A map can have up to 1024 `point_worldtext` entities, and the game leaves out the ones after that
 - Only the OpenGL renderer draws the text
-- With **Move with**, the text moves and turns with its parent, and each player's game draws it there. Such text keeps its entity slot, also without a name. See
-  [Moving objects](../features/moving-objects.md#cameras-world-text-and-screens)
+- With **Move with**, the text follows its parent as it moves and turns. The text uses an entity slot
+  even if you leave **Name** empty. See [Moving objects](../features/moving-objects.md#cameras-world-text-and-screens)
 
 ## See also
 
