@@ -73,7 +73,7 @@ light reaches every model in its range, players and monsters passing by too, and
 - If **Entity to follow** names an entity that doesn't exist, the light stays off, and with `developer 1` set in the
   console, the console reports it
 - If [`trigger_changevalue`](trigger_changevalue.md) or [`trigger_copyvalue`](trigger_copyvalue.md) changes
-  **Radius**, **Light color** or the attachment while the light is on, every player sees the change at once. See
+  **Radius**, **Light color** or the attachment while the light is on, every player sees the change immediately. See
   [Changing keys](../guide/changing-keys.md)
 
 ## See also
