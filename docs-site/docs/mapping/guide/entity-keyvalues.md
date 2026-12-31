@@ -1,14 +1,14 @@
 ---
-description: "Every entity in a map is a list of keys and values, and SBO adds new kinds of keys: model scale, object hints, custom keys that work as your map's variables, and special names for the entities in a chain of triggers."
+description: "The game reads each entity's keys when it loads your map."
 ---
 
 # Entity keyvalues
 
-Every entity in a map is a list of keys and values, and SBO adds new kinds of keys: model scale, object hints that
-mark what players can use, custom keys that work as your map's variables, and special names for the entities in a
-chain of triggers. The keys hold an entity's class name, its position and the settings the editor shows, and the
-game reads them when the map loads. Some entities can also change them while the map runs, see
-[Changing keys](changing-keys.md) for more details.
+The game reads each entity's keys when it loads your map. These include the class name, position and settings
+you see in the editor. In SBO you can also scale models, mark objects players can use and store your own
+values in custom keys.
+
+See [Changing keys](changing-keys.md) for how to change a setting while the map runs.
 
 ## Keys shared by many entities
 
