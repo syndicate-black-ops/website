@@ -17,7 +17,7 @@ The Aurora web editor is in alpha. It works, but it will change in the future.
 
 :::
 
-You can compare eight effects side by side in the Aurora hall on `co_sbo_showcase`.
+Visit the Aurora hall in [`co_sbo_showcase`](../getting-started/editor-setup.md#the-showcase-map) to compare eight effects side by side.
 
 ![Particle effects running in the showcase Aurora hall](../../assets/img/showcase-aurora-hall.webp)
 
@@ -300,6 +300,7 @@ don't appear in [mirrors](mirrors.md).
 
 ## See also
 
+- <SdkFile path="sdk/examples/maps/co_sbo_showcase/" /> - the playable map, its source and a guide to the rooms
 - [`env_particle`](../entities/env_particle.md) - the page of the entity that plays a script at one point
 - [`func_particlevolume`](../entities/func_particlevolume.md) - the page of the entity that fills a brush
 - [Custom content](../basics/custom-content.md) - how players download scripts and sprites
