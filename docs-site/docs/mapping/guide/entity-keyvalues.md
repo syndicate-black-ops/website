@@ -14,7 +14,7 @@ game reads them when the map loads. Some entities can also change them while the
 
 Many entities share the same keys, such as **Name**, **Target**, **Delay before trigger**, **KillTarget**, **Master**
 and the render keys **Render Mode**, **FX Amount** and **FX Color**. An [`env_render`](../entities/env_render.md)
-changes the render keys while the map runs, at once or with a smooth fade (see
+changes the render keys while the map runs, immediately or with a smooth fade (see
 [Props, models and fades](../features/props-and-fades.md)). See [Common keys](../entities/common-keys.md) for every
 shared key and its values.
 
