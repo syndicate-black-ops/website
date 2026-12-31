@@ -12,7 +12,7 @@ and hide their HUD.
     - If you leave this key empty and the camera has no player to follow, it does nothing
 - **Hold time** (`wait`) - Sets how many seconds the camera keeps the player's view. With **Ignore Hold Time**, the
   camera ignores this key
-    - If you leave this key empty or set 0, the camera ends at once
+    - If you leave this key empty or set 0, the camera ends immediately
 - **Path Corner** (`moveto`) - Names the first `path_corner` the camera moves along
     - If you leave this key empty, the camera doesn't move
 - **Movement continuation** (`movement_continuation`) - Sets where the camera goes when you turn it on again
@@ -56,7 +56,7 @@ and hide their HUD.
   frame
 - **Don't skip the first path corner** (16384) - The camera travels to the first path corner. Without this flag, it
   skips the first corner and moves to the second
-- **Instant Initial Turn** (32768) - The camera faces its target at once when it starts
+- **Instant Initial Turn** (32768) - The camera faces its target immediately when it starts
 - **Instant Follow Turn** (65536) - The camera always looks straight at its target, without a turning speed
 - **Hide HUD and crosshair** (131072) - While the camera has a player's view, the camera hides their HUD: health,
   armor, ammo, weapon selection, the crosshair, the kill feed, the objectives panel, the game timer and the status
