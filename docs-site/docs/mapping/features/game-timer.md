@@ -12,8 +12,8 @@ In GoldSrc, you control it with triggers and targets in place of Source's inputs
 
 By default, the timer appears at the top center of the HUD. The progress bar runs across the top of the
 timer. If you add a caption, it appears between the bar and the time.
-The countdown turns red when the warning starts. In `co_sbo_showcase`, the tower timer counts down the last
-10 seconds of the mission.
+The countdown turns red when the warning starts. In [`co_sbo_showcase`](../getting-started/editor-setup.md#the-showcase-map),
+press the END button on the tower to start the 10-second countdown.
 
 ![The tower timer shows 0:07, then turns red with 0:03 left](../../assets/img/screens/game-timer.webp)
 
@@ -88,6 +88,7 @@ key of another entity.
 
 ## See also
 
+- <SdkFile path="sdk/examples/maps/co_sbo_showcase/" /> - the playable map, its source and a guide to the rooms
 - [`game_timer`](../entities/game_timer.md) - the entity page
 - [`game_counter_set`](../entities/game_counter_set.md) - sets the time left with Set
 - [Changing keys](../guide/changing-keys.md) - how to change the keys of a running timer
