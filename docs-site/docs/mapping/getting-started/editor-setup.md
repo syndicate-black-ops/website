@@ -1,12 +1,11 @@
 ---
-description: "SBO maps are made with the J.A.C.K. map editor, and once you set up an SBO game profile, J.A.C.K. shows every SBO entity with its own model or icon and compiles and starts your map in one step."
+description: "Set up an SBO game profile in J.A.C.K."
 ---
 
 # Editor setup
 
-SBO maps are made with the [J.A.C.K.](https://jack.hlfx.ru/en/) map editor, and once you set up an SBO game
-profile, J.A.C.K. shows every SBO entity with its own model or icon and compiles and starts your map in one step. SBO comes with
-everything the editor needs: the entity definitions, editor models and icons, example maps, and prefabs.
+Set up an SBO game profile in [J.A.C.K.](https://jack.hlfx.ru/en/) to compile and run your map in one step.
+The profile tells the editor which entities you can place and which models or icons to show for them.
 
 ## The files
 
