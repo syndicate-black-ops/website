@@ -1,17 +1,16 @@
 ---
-description: "A sequence file is a text file next to your map that runs timed scenes."
+description: "Use a sequence file to time the events in a scene."
 ---
 
 # Sequence files [[ported:czeror]]
 
-A sequence file is a text file next to your map that runs timed scenes: it triggers entities, shows text on every
-player's screen and plays sounds, one line after the other, with pauses in between. Each scene in the file is an
-entry, and a [`trigger_sequence`](../entities/trigger_sequence.md) in the map runs one entry when you trigger it.
+Use a sequence file to time the events in a scene. For example, you can play a warning sound, flash a
+message on every player's screen and open a door a few seconds later. You can change the message or the
+timing without recompiling the map.
 
-A scene with text, sounds and doors that open on cue can be one short entry instead of a chain of relays in the map,
-and you can change its timing or its text without compiling the map again. Each line of an entry can trigger
-entities, remove entities, show text or play a sound, and then wait a few seconds before the next line. The format is
-the one of Counter-Strike: Condition Zero Deleted Scenes.
+SBO uses the same sequence file format as Counter-Strike: Condition Zero Deleted Scenes. Each entry describes
+one scene. Place a [`trigger_sequence`](../entities/trigger_sequence.md) in your map to run an entry. Each line
+can trigger or remove entities, show text, play a sound and set the delay before the next line.
 
 ## Your first sequence
 
@@ -151,14 +150,14 @@ These are the modifiers. Their values work like the keys of a `game_text`:
 |---|---|---|
 | `position` | Two numbers `x y` from 0 to 1, where `0 0` is the top left corner and `1 1` the bottom right one. -1 centers the text in that direction | 0.5 0.5 |
 | `color` | The text color as `red green blue`, each from 0 to 255 | 255 255 255 |
-| `color2` | The color of the highlight of the effect "scan out", as `red green blue` | 255 255 255 |
+| `color2` | Highlight color for the scan out effect, as `red green blue` | 255 255 255 |
 | `effect` | 0 fades the text in and out, 1 is the credits effect, and 2 writes the text out one letter at a time ("scan out") | 0 |
-| `fadein` | Seconds. With the effect 2, it is the time for each letter | 0.2 |
+| `fadein` | Fade-in time in seconds. With effect 2, this sets the time per letter | 0.2 |
 | `fadeout` | Seconds | 0.2 |
 | `holdtime` | Seconds the text stays. -1 sets it by the length of the text: 1 second plus 0.05 seconds for each character | 1.6 |
-| `fxtime` | Seconds of the highlight of the effect 2 | 1 |
-| `channel` | The text channel from 0 to 3. A new text replaces the text on the screen that has the same channel | 0 |
-| `speaker` | The name of a monster that says the sounds, or `none`. See [Sounds](#sounds) for more details | none |
+| `fxtime` | How many seconds each letter stays highlighted with effect 2 | 1 |
+| `channel` | Text channel from 0 to 3. Each new message replaces the previous one on that channel | 0 |
+| `speaker` | The name of the monster that plays the sound, or `none`. See [Sounds](#sounds) for more details | none |
 | `listener` | Who the speaker talks to. See [Sounds](#sounds) for more details | none |
 
 Text in quotes can go over several lines of the file, and its line breaks show on the screen. The game shows the
@@ -371,7 +370,7 @@ Condition Zero format that a file can't use.
 
 ## A full example
 
-The courtyard lightning of `co_sbo_showcase` runs from `sequences/co_sbo_showcase.seq`. It triggers a light flash, a screen
+In `co_sbo_showcase`, the courtyard lightning sequence runs from `sequences/co_sbo_showcase.seq`. It triggers a light flash, a screen
 flash, a laser beam that flickers, an explosion and the thunder, with short pauses between them:
 
 ```text
