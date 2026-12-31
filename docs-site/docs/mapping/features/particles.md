@@ -6,7 +6,8 @@ description: "Particles give your map steam, sparks, fire, smoke and other effec
 
 Particles give your map steam, sparks, fire, smoke and other effects that move and change over time. An
 [`env_particle`](../entities/env_particle.md) plays an Aurora particle script, a small text file in the `.aur` format
-of Spirit of Half-Life, XashXT and PrimeXT. The scripts of those mods play in SBO next to the scripts that come with
+of Spirit of Half-Life, XashXT and PrimeXT, and a [`func_particlevolume`](../entities/func_particlevolume.md) fills a
+brush with the particles of such a script. The scripts of those mods play in SBO next to the scripts that come with
 the game, and you can make your own in-game with the [particle editor](#making-an-effect-in-the-game), or in your
 browser with the [Aurora web editor](https://syndicate-black-ops.github.io/aurora-editor/).
 
@@ -24,10 +25,12 @@ The Aurora hall of `co_sbo_showcase` has eight effects side by side.
 
 ## The entity
 
+An `env_particle` has these keys:
+
 | Key | Description | Default |
 |---|---|---|
 | **Particle script**<br />`message` | The `.aur` file, as a path from the game folder, with up to 63 characters and without `..` | `aurora/steamvent.aur` |
-| **Angles**<br />`angles` | The game adds the pitch and the yaw to the `spraypitch` and `sprayyaw` of the script, so a pitch of 90 turns the spray 90 degrees down. The entity ignores the roll, and the wind doesn't turn with the entity | `0 0 0` |
+| **Angles**<br />`angles` | The game adds the pitch and the yaw to the `spraypitch` and `sprayyaw` of the script, so a pitch of 90 turns the spray 90 degrees down. It adds them to the `facepitch` and `faceyaw` of a type that has one of these keys, too. The entity ignores the roll, and the wind doesn't turn with the entity | `0 0 0` |
 | **Move with entity**<br />`target` | The effect moves and turns with this entity, and it keeps the distance to the entity that it has in the editor. While a player can't see that entity, the player can't see the effect | |
 | **Attachment point**<br />`attachment` | If **Move with entity** names an entity with a `.mdl`, the effect is on attachment 0 to 3 of the model. "None" (-1) means no attachment | None (-1) |
 
@@ -45,6 +48,21 @@ script and the sprites that it names automatically.
 
 To show an effect in a [3D sky](sky.md), place the `env_particle` in the sky room. A sky room is smaller than what it
 stands for, so the script needs smaller sizes and speeds there.
+
+## Particles in a brush
+
+A [`func_particlevolume`](../entities/func_particlevolume.md) plays the same scripts in a brush. Each particle that the
+main type sprays starts at a random place inside the brush, and then it moves as the script says. The particles fill the
+real shape of the brush, so an L-shaped brush has no particles in its open corner.
+
+| Key | Description | Default |
+|---|---|---|
+| **Particle script**<br />`message` | The `.aur` file, as for an `env_particle` | `aurora/fireflies.aur` |
+| **Density**<br />`density` | Multiplies the `sprayrate` of the main type, from 0.01 to 100. The spray rate counts for the whole brush, so a bigger brush needs a higher density to look the same. Above 1, the `particles` limit of the script grows with it, up to 2048 | `1` |
+| **Move with**<br />`movewith` | The brush moves and turns with this entity, and so do the directions of the spray. Particles that are already in the air don't follow it. See [Moving objects](moving-objects.md) for more details | |
+
+Its **Start On** flag, its name and its triggers work as on an `env_particle`. The entity has no **Spawn Use** flag and
+no **Attachment point**, and the game ignores the `attachment` key of the script.
 
 ## Scripts that ship with the game
 
@@ -142,11 +160,13 @@ particle.
 | `framerate` | If there is no `endframe`, how many frames per second it plays | `0` |
 | `startangle` | How far the sprite is turned at the start, in degrees | `45` |
 | `angledelta` | How many degrees per second the sprite spins | `0` |
+| `facepitch` | The pitch of the direction the sprite faces, from -90 for flat and facing up through 0 for upright to 90 for flat and facing down. See [Fixed directions](#fixed-directions) for more details | |
+| `faceyaw` | The yaw of the direction the sprite faces, where 0 is east and 90 is north | |
 | `gravity` | The upward pull in units per second squared, so positive values rise and negative values fall | `0` |
 | `drag` | How fast the speed of the particle changes to the speed of the wind, where 0 keeps the speed | `0` |
 | `windyaw`, `windstrength` | The direction of the wind as a yaw, where 0 is east and 90 is north, and its speed | `0, 0` |
 | `spraytype` | The type this particle sprays | |
-| `sprayrate` | How many particles it sprays per second, up to 16 in each frame | `0` |
+| `sprayrate` | How many particles it sprays per second, up to 16 in each frame. The main type in a `func_particlevolume` has no limit for each frame | `0` |
 | `sprayforce` | The speed of the spray in units per second, which the game adds to the speed of the parent | `0` |
 | `spraypitch` | The pitch of the spray, from -90 for up through 0 for level to 90 for down. The game adds the pitch of the entity | `0` |
 | `sprayyaw` | The yaw of the spray, where 0 is east and 90 is north. The game adds the yaw of the entity | `0` |
@@ -155,6 +175,31 @@ particle.
 | `bounce` | With `bounce`, how much of the speed the particle keeps away from the surface, from 0 to 1. A value other than 0 also turns bouncing on | `0` |
 | `bouncefriction` | With `bounce`, how much of the speed it loses at each bounce, from 0 to 1 | `0` |
 | `drawcondition` | The game draws the particle only where its point is in `empty` space, in `water` or inside something `solid` | |
+
+### Fixed directions
+
+A particle always faces the player, unless its type has `facepitch` or `faceyaw`. With one of these keys, the sprite
+faces a fixed direction, and players see it from both sides. If you set only one of the two keys, the other one is 0.
+This type makes rings that lie flat and grow:
+
+```text
+{
+  "name" "ripple"
+  "sprite" "sprites/effects/ripple.spr"
+  "facepitch" "-90"        // lies flat
+  "lifetime" "2"
+  "startsize" "4"
+  "endsize" "48"
+  "endalpha" "0"
+}
+```
+
+`startangle` and `angledelta` turn the sprite in its own plane, so a flat sprite stays flat while it spins. An overlay
+faces the same way as its particle. The angles of an `env_particle`, the entity it moves with and a
+`func_particlevolume` that turns with its parent also turn the direction. A particle that is already in the air keeps
+its direction, and only the particle of the main type turns with the entity.
+
+### Scripts of XashXT and PrimeXT
 
 XashXT and PrimeXT scripts load and run like SBO scripts. Their top-level `attachment` and `lifetime` keys are
 defaults, and the keys you set on the entity always count first.
@@ -225,9 +270,9 @@ The title shows unsaved changes with a `*`.
 **Save** asks for a name of up to 39 characters: letters, digits, `_` and `-`. It writes `aurora/<name>.aur` in the
 SBO folder. If a file with that name exists, press **Save** a second time to replace it. The editor changes only the
 keys that you edit, so the comments and the order of a script that you loaded stay the same. To use the effect in
-your map, set the **Particle script** of an [`env_particle`](../entities/env_particle.md) to `aurora/<name>.aur`.
-The game reads each script one time for each map, so an `env_particle` in the current map keeps the old script until
-the map loads again.
+your map, set the **Particle script** of an [`env_particle`](../entities/env_particle.md) or a
+[`func_particlevolume`](../entities/func_particlevolume.md) to `aurora/<name>.aur`. The game reads each script one time
+for each map, so the entities in the current map keep the old script until the map loads again.
 
 ## Notes
 
@@ -237,7 +282,7 @@ the map loads again.
 | Particles alive in all systems together | 8192 |
 | Types per script | 64 |
 | Overlay depth | 4 |
-| Particles sprayed by one particle in one frame | 16 |
+| Particles sprayed by one particle in one frame | 16, except for the main type in a `func_particlevolume` |
 | Spawn Use copies | 10 per second for each entity, and 32 at a time in the game of a player |
 | Script name | 63 characters |
 
@@ -248,10 +293,14 @@ player can't see. Particles show only with the OpenGL renderer, because the soft
 ## Changes since 1.38
 
 - `env_particle` and the Aurora scripts are new in SBO 2.0.0
+- `func_particlevolume` is new in SBO 2.4.3
+- Added `facepitch` and `faceyaw` to Aurora particle scripts for particles that lie flat or face a fixed direction
+- Improved look of `mist.aur` and `steamvent.aur`
 - The in-game particle editor, which you open with `particleeditorui` in the console, makes particle effects and saves them as `.aur` files
 
 ## See also
 
-- [`env_particle`](../entities/env_particle.md) - the entity page
+- [`env_particle`](../entities/env_particle.md) - the page of the entity that plays a script at one point
+- [`func_particlevolume`](../entities/func_particlevolume.md) - the page of the entity that fills a brush
 - [Custom content](../basics/custom-content.md) - how players download scripts and sprites
 - [Weather and fog](weather.md) - rain, snow and fog
