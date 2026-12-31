@@ -51,7 +51,7 @@ Every entity that can move with a parent has these keys in the editor.
 
 | Key | Description | Default |
 |---|---|---|
-| **Move with**<br />`movewith` [[ported:spirit]] | The name of the parent. If several entities have that name, the first one counts. A name that ends in `.1` to `.4` puts the child on that attachment point of the model of the parent. See [Attachments](#attachments) for more details | |
+| **Move with**<br />`movewith` [[ported:spirit]] | The name of the parent. If several entities share that name, the game uses the first one. Add `.1` to `.4` to the name to select an attachment point on the parent's model. See [Attachments](#attachments) for more details | |
 | **Axis locks**<br />`parentflags` | Keeps some of the position or angles of the child, so they don't follow the parent. Add up the axes that you want to keep: 2 for X, 4 for Y and 8 for Z, and 16 for pitch, 32 for yaw and 64 for roll. 112 keeps all three angles, so the child stays level | `0` |
 
 ## A train with a door
