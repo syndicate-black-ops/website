@@ -40,7 +40,7 @@ seconds, starting half a second after it spawns.
 
 - At its first check, the entity only notes the count and fires nothing, unless **Fire at startup** is set
 - The targets get the `watcher_count` as their [activator](../guide/entity-triggering.md#target-selectors)
-- A broken [`func_breakable`](func_breakable.md) loses its name at once, so it stops counting as soon as it breaks
+- A [`func_breakable`](func_breakable.md) loses its name when it breaks and no longer counts
 - A dead monster stops counting once its death animation ends, and a player counts only while alive
 
 ## See also
