@@ -159,12 +159,12 @@ Breakable:
         "1": "It shows its alternate texture, the `+a` frame, once it has half of its **Strength** or less"
   flags:
     "1": "Only a trigger breaks it, so damage does nothing, and monster melee attacks don't lower its health either"
-    "256": "A melee hit of a player breaks it at once, even when its **Strength** is high. This flag is set by default"
-    "512": "Only explosions and grenades hurt it, so bullets and melee hits do nothing"
+    "256": "A single melee attack from a player breaks it immediately, regardless of its **Strength**. This flag is set by default"
+    "512": "Only explosions hurt it, so bullets and melee hits do nothing"
 ColorCorrection:
   keys:
     startdisabled:
-      desc: "Sets whether the look is on when the map starts. A trigger turns it on or off by its [use type](../guide/trigger-modes.md): On turns it on, Off turns it off and Toggle switches it"
+      desc: "Sets whether the look is on when the map starts. A trigger turns it on or off by its [use type](../guide/trigger-modes.md)"
       choices:
         "0": "The look is on from the start"
         "1": "The look is off until you trigger it"
@@ -291,7 +291,7 @@ DoorBlockers:
       desc: "Sets what happens to a dead body that blocks the door"
       choices:
         "0": "It blocks the door"
-        "1": "It breaks into gibs at once"
+        "1": "It breaks into gibs immediately"
     blocker_recheck:
       desc: "Sets what the door does when its damage kills the thing that blocks it"
       choices:
