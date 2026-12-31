@@ -255,11 +255,11 @@ alias again, trigger a `trigger_changeparent` with **New parent** set to the sam
   both, the console says `trigger_camera <name> has a parent, so it ignores its path and rides with the parent` when
   `developer 1` is set in the console. With **Start At Player**, it takes only the view angles of the player and
   stays on its parent. It can also be on an attachment point
-- A [world text](world-text.md) (`point_worldtext`) and a [world screen](world-screens.md) (`vgui_screen`) without
-  **Surface** ride and turn with their parent. Each player's game draws them on the parent, so they never stay
-  behind it. Players aim at and click a moving screen as usual. The parent must be something that the players' games
-  draw, such as a brush or a model. While the parent is out of the view of a player or hidden, the text or
-  screen stays where it was last drawn. **Axis locks** don't apply to them
+- [World text](world-text.md) (`point_worldtext`) and [world screens](world-screens.md) (`vgui_screen`)
+  without a **Surface** follow their parent as it moves and turns. Players can aim at a moving screen
+  and click it as usual. Choose a parent the game can draw, such as a brush or a model. If the parent
+  is hidden or out of view, the text or screen stays at its last visible position. **Axis locks** have
+  no effect here
 - A [`point_camera`](../entities/point_camera.md) rides and turns with its parent, so its
   [world screen](world-screens.md#a-live-camera) shows the view from the moving object
 - A world screen on a brush (a `vgui_screen` with **Surface**) already moves with that brush, so give **Move with** to
@@ -267,10 +267,10 @@ alias again, trigger a `trigger_changeparent` with **New parent** set to the sam
 - A spawn point, such as an [`info_player_go2`](../entities/info_player_go2.md), with **Move with** set to a moving
   platform makes players spawn on the platform at its current position
 - A [`trigger_motion`](../entities/trigger_motion.md), a [`motion_manager`](../entities/motion_manager.md) or a
-  [`trigger_changevalue`](../entities/trigger_changevalue.md) on `origin` or `angles` can also move a child. A new
-  position or new angles move the child there, and the child then keeps that position on its parent. A velocity is
-  the movement of the child on top of the movement of its parent. So a crate pushed along a cart continues to ride on
-  the cart from its new position
+  [`trigger_changevalue`](../entities/trigger_changevalue.md) on `origin` or `angles` can also move a child. If you
+  change its position or angles, it keeps the new offset or orientation relative to its parent. A velocity
+  moves the child relative to its parent. For example, if you push a crate along a moving cart, the crate
+  keeps riding on the cart from its new position
 - On a solid child, the position modes of these entities, such as **Set new position** and **Offset position, units
   per second**, move it in jumps, so players who stand on it don't ride with it. With the velocity modes, they ride
   with it
@@ -308,7 +308,7 @@ Some things can't move at all:
   object, use a glowing sprite, a light texture on the brush, or a model or sprite with a dynamic light in its
   **Effects**
 - **Beams** that end on an [`info_target`](../entities/info_target.md) can't follow it, because an `info_target`
-  exists only on the server and the players' games don't know where it is
+  exists only on the server. Players receive no position updates for it
 
 ## Standing on moving objects
 
@@ -331,10 +331,10 @@ it, which for a [`func_train`](../entities/func_train.md) is its next stop.
 - A child of a parent that isn't a brush mover, such as a monster or a model, follows one frame behind it
 - Brush triggers ([`trigger_hurt`](../entities/trigger_hurt.md), [`trigger_multiple`](../entities/trigger_multiple.md)
   and similar entities) follow the position of the parent, but their volume doesn't turn
-- A looping [`ambient_generic`](../entities/ambient_generic.md) plays on the parent, or on the nearest part of it that
-  the players' games draw, not at its own position. Two of them that play the same sound file need two such parts,
-  or if you turn one off, both turn off. With `developer 1` set in the
-  console, the console says so
+- A looping [`ambient_generic`](../entities/ambient_generic.md) plays from its parent or the nearest
+  part of the parent the game can draw. If two entities loop the same sound file, attach them to
+  separate parts. Otherwise, switching one off stops both sounds. Set `developer 1` in the console to
+  see a warning
 - When a parent is removed, for example a broken [`func_breakable`](../entities/func_breakable.md) or by a
   **KillTarget**, its children stop where they are and don't move with anything, also after a new round. A looping
   sound that played on the parent stops
@@ -364,21 +364,22 @@ Children without a model, such as an `info_target`, a brush trigger or an `ambie
 
 ## Riding with a high ping
 
-Each player's game works out where doors, lifts, trains and their children will be when the server moves that
-player. So a player with a high ping stands still on a moving floor, lands on a rising lift and
-walks through a train car, and doesn't bounce or sink in. This works on every map, with or without Move With.
+Even with a high ping, players can stand on a moving floor, land on a rising lift or walk through a train
+car without bouncing or sinking into the floor. The game predicts where the moving objects and their
+children will be when the server processes the player's movement. This works on maps with or without
+Move With.
 
-The game knows the stops of doors, lifts, buttons and a [`func_train`](../entities/func_train.md) before they
-happen, so they stop exactly. A [`func_tracktrain`](../entities/func_tracktrain.md), a
-[`func_rotating`](../entities/func_rotating.md) or a [`func_pendulum`](../entities/func_pendulum.md) has no stop that
-the player's game knows. When such a train brakes for a station, for example on a
-[`train_setspeed`](../entities/train_setspeed.md), a player with a high ping sees the view jump back one time. The
-jump is about the distance that the train moves in the time of their ping: about 60 units at a ping of 300 ms on a
-train at 200 units a second. After that, the player rides normally. A `func_train` stops at its
-[`path_corner`](../entities/path_corner.md) without that jump.
+The game can predict where doors, lifts, buttons and a [`func_train`](../entities/func_train.md) will stop.
+For example, a `func_train` stops at its [`path_corner`](../entities/path_corner.md) without a sudden jump.
 
-On a lift that rises fast, a player with a high ping sees the view a little lower while the lift rises. The view
-settles smoothly when the lift stops.
+The game can't predict when a [`func_tracktrain`](../entities/func_tracktrain.md), a
+[`func_rotating`](../entities/func_rotating.md) or a [`func_pendulum`](../entities/func_pendulum.md) will
+stop. If a [`train_setspeed`](../entities/train_setspeed.md) makes a train brake at a station, players
+with a high ping may see their view jump back once. The distance is roughly how far the train travels
+during that delay. At 200 units per second and a ping of 300 ms, that's about 60 units.
+
+On a fast lift, players with a high ping may see the view from slightly lower down as the lift rises.
+The view settles smoothly when the lift stops.
 
 ## Changes compared with Spirit of Half-Life
 
@@ -393,10 +394,9 @@ these differences:
 - When a player blocks a parent or a child, the full chain waits in place, so the parts don't drift apart. The
   documentation of Spirit warned about this problem
 - Children follow their parent exactly every frame, so they don't drift away and then jump back into place
-- Lamps, signs, doors and other children are drawn on their parent by each player's game, so they don't lag behind
-  or jitter, even with a high ping
-- Players with a high ping ride moving objects smoothly, because each player's game works out where they will be,
-  while in Spirit they bounced on them as in Half-Life
+- Lamps, signs, doors and other children stay in place on their parent without lagging behind or jittering,
+  even with a high ping
+- Players with a high ping ride moving objects smoothly. In Spirit they bounced as they did in Half-Life
 - A looping sound on a moving object plays from the object as it moves, while in Spirit it stayed where it started
 - Entities that don't move with anything work exactly as in Half-Life, while Spirit also changed how every monster
   thinks, even on maps without Move With
