@@ -8,7 +8,7 @@ Players can use control panels, watch videos and check live camera feeds on scre
 A [`vgui_screen`](../entities/vgui_screen.md) displays a VGUI2 panel on a flat screen or on the faces of a brush.
 You can add labels, images, status bars and buttons. Players aim at a button and click it to trigger another entity.
 
-In `co_sbo_showcase`, the lounge has a wall screen and a kiosk. The prefab
+The lounge in [`co_sbo_showcase`](../getting-started/editor-setup.md#the-showcase-map) has a wall screen and a kiosk. The prefab
 <SdkFile path="sdk/prefabs/world_screens/security_station.map" /> is a security station with a bent touch screen, a status monitor,
 a door, an alarm and lights.
 
@@ -117,9 +117,12 @@ button a player is aiming at, which only that player sees.
 A new round resets every screen to its layout, but keeps the changes your map made with a
 [`vgui_control_proxy`](../entities/vgui_control_proxy.md).
 
+Try the HELLO button in <SdkFile path="sdk/examples/maps/co_example_worldscreens/" />. It shows a message
+on the HUD and adds a line to the wall screen.
+
 ![A player aims at HELLO on the example screen and fires: the button lights up, a vgui_control_proxy writes a new line on the screen and a game_text shows](../../assets/img/clips/world-screen-press.webp)
 
-*The example map `co_example_worldscreens`: HELLO fires a `game_text` and a `vgui_control_proxy`*
+*The HELLO button triggers a `game_text` and a `vgui_control_proxy`*
 
 ## Update distance
 
@@ -301,6 +304,7 @@ other nine digits in its place. The screen then ends up correct regardless of th
 
 ## See also
 
+- <SdkFile path="sdk/examples/maps/co_sbo_showcase/" /> - the playable map, its source and a guide to the rooms
 - [`vgui_screen`](../entities/vgui_screen.md) - the screen entity
 - [`vgui_control_proxy`](../entities/vgui_control_proxy.md) - changes a control on a screen
 - [`point_camera`](../entities/point_camera.md) - a camera that shows a live view of your map on a screen
