@@ -31,7 +31,7 @@ deeper the view goes into the zone, the more the map's fog changes into the zone
 - Spectators in free view get the fog of the zone their camera is in
 - Only the first 32 zones of a map are drawn
 - If [`trigger_changevalue`](trigger_changevalue.md) or [`trigger_copyvalue`](trigger_copyvalue.md) changes **Fog
-  color**, **Density** or the zone's position, every player gets the new zone at once. See [Changing
+  color**, **Density** or the zone's position, the zone updates immediately for all players. See [Changing
   keys](../guide/changing-keys.md)
 
 ## See also
