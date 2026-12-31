@@ -36,7 +36,7 @@ The HUD, the chat and the menus are drawn over an overlay.
 - **Frame Rate** (`framerate`) - Sets how many frames per second an animated sprite plays, and 0 shows only its first
   frame
 - **Fade In Time** (`fadein`) - Sets how many seconds the overlay takes to fade in when it is shown, up to 655, and 0
-  shows it at once
+  shows it immediately
 - **Hold Time** (`holdtime`) - Sets how many seconds the overlay stays after it has faded in, before it fades out.
   With 0, it stays until you turn it off, and with **Loop**, it is the time between the fades
 - **Fade Out Time** (`fadeout`) - Sets how many seconds the overlay takes to fade out, also when you turn it off
@@ -77,7 +77,7 @@ overlay fades out on every screen.
 
 An overlay for every player stays on the screen when a player dies or becomes a spectator, until it ends or you turn
 it off. A player who joins later gets it after they have chosen their loadout. If only one player got the overlay, it
-goes at once when that player dies or becomes a spectator. A Game Master sees no overlays.
+disappears when that player dies or becomes a spectator. A Game Master sees no overlays.
 
 ## Notes
 
@@ -85,7 +85,7 @@ goes at once when that player dies or becomes a spectator. A Game Master sees no
 - If the picture path is bad, the entity does nothing, and with `developer 1` set in the console, the server console
   reports it when the map starts
 - If [`trigger_changevalue`](trigger_changevalue.md) or [`trigger_copyvalue`](trigger_copyvalue.md) changes a key
-  while the overlay is on a player's screen, that player sees the change at once, and a timed overlay ends at its new
+  while the overlay is on a player's screen, that player sees the change immediately, and a timed overlay ends at its new
   time. The picture and **Channel** can't change while the map runs. See [Changing keys](../guide/changing-keys.md)
 
 ## See also
