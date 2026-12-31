@@ -25,9 +25,9 @@ player. The text fades in, stays for its **Hold Time** and fades out.
     - If you leave this key empty, it is black, so no highlight shows
 - **Fade in Time** (`fadein`) - Sets how many seconds the text takes to fade in, and with "Scan Out", how many seconds
   each letter takes
-    - If you leave this key empty, it is 0 and the text appears at once
+    - If you leave this key empty, the text appears immediately
 - **Fade Out Time** (`fadeout`) - Sets how many seconds the text takes to fade out after its **Hold Time**
-    - If you leave this key empty, it is 0 and the text goes at once
+    - If you leave this key empty, the text disappears immediately
 - **Hold Time** (`holdtime`) - Sets how many seconds the text stays on the screen after it has faded in
     - If you leave this key empty, it is 0 and the text doesn't stay
 - **Scan time** (`fxtime`) - With "Scan Out", sets how many seconds each letter shows in **Color2** before it turns
