@@ -1,11 +1,10 @@
-A `trigger_safe_fall` is a brush trigger that cancels fall damage, so a player who falls through it takes no fall
-damage when they land.
+Players who pass through a `trigger_safe_fall` while airborne take no damage the next time they land.
 
 ## Notes
 
-- It only affects an alive player who is in the air when they touch it
-- A hard landing after it also plays no fall sound and doesn't break the player's legs
-- While its master is locked, it does nothing. It has no on and off state, so a trigger by name does nothing
+- Only living players can activate the trigger
+- Even a hard landing makes no sound and won't break the player's legs
+- The trigger doesn't work while its master is locked. You can't switch it on or off by name
 
 ## See also
 
