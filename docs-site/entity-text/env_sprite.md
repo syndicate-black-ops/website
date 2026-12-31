@@ -35,7 +35,7 @@ another entity.
 
 ## Notes
 
-- A studio model keeps playing its animation on each player's game without the server
+- A studio model keeps animating without frame updates from the server
 
 ## See also
 
