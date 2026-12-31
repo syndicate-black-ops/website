@@ -8,7 +8,7 @@ of snow, for the volumes too, and only the OpenGL renderer draws it.
 ## Attributes
 
 - **Name** (`targetname`) - Triggering the entity switches the snow on or off, as the
-  [use type](../guide/trigger-modes.md) says, and every player sees the change at once. Without a name, the snow is
+  [use type](../guide/trigger-modes.md) says, and every player sees the change immediately. Without a name, the snow is
   always on. See [Common keys](common-keys.md#targetname)
 - **Snowflakes per update** (`intensity`) - Sets how many snowflakes each update makes, spread over the whole brush,
   so a bigger brush needs more for the same snow, up to 1000, and anything above 1000 works like 1000. Default 150
@@ -53,7 +53,7 @@ of snow, for the volumes too, and only the OpenGL renderer draws it.
 - The wind keys work like the keys **Wind X**, **Wind Y**, **Rand X** and **Rand Y** of Spirit of Half-Life's
   `rain_modify`, and SBO also accepts their key names `m_flWindX`, `m_flWindY`, `m_flRandX` and `m_flRandY`
 - You can change every key and flag while the map runs with a [`trigger_changevalue`](trigger_changevalue.md) or a
-  [`trigger_copyvalue`](trigger_copyvalue.md), and every player sees the change at once. Setting **Start Active**
+  [`trigger_copyvalue`](trigger_copyvalue.md), and every player sees the change immediately. Setting **Start Active**
   this way switches a volume with a **Name** on, and clearing it switches the volume off
 - The volume doesn't move with other entities, but if you change its `origin` with a `trigger_changevalue`, the
   snow jumps to the new place
