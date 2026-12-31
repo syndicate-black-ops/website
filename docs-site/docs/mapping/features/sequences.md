@@ -19,8 +19,8 @@ later.
 
 ### Step 1: the file
 
-In the `sequences` folder of the game folder, next to `maps`, make a text file with the name of your map and the
-extension `.seq`. For the map `maps/co_mymap.bsp` the file is `syndicate/sequences/co_mymap.seq`. Write this in it:
+Create a text file in `syndicate/sequences/` using your map's name and the `.seq` extension. For example,
+for `maps/co_mymap.bsp`, save the following in `syndicate/sequences/co_mymap.seq`.
 
 ```text
 %vault_open
@@ -131,8 +131,8 @@ You change these settings with modifiers. A modifier written after a comma on a 
     #text = "Get out!", color = 255 60 60, holdtime = 4
 ```
 
-A modifier on a line of its own that starts with `$` changes every text after it, until you change it again or the
-entry ends:
+Start a separate line with `$` to apply a modifier to every message that follows. It stays in effect until
+you change it again or the entry ends.
 
 ```text
 %briefing
