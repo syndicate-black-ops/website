@@ -47,7 +47,7 @@ later too, and it can show through walls and floors to mark an objective on anot
 ## Notes
 
 - A [`trigger_changevalue`](trigger_changevalue.md) can change **Glow Color**, **Glow Visibility Mode**, **Glow
-  Style** and **Target Entity** while the map runs, and every player sees the change at once
+  Style** and **Target Entity** while the map runs, and every player sees the change immediately
 - The glow never covers the target itself, only the space around it
 - Players who use the software renderer don't see glows
 - A target that the game draws invisible or nearly invisible, such as a cloaked Assassin, doesn't glow
