@@ -203,7 +203,7 @@ by default:
 
 Changing **New GameUI menus** applies right away, and any open windows close and reopen in the other style. The
 joining screen changes the next time you connect. With both settings off, the game uses Half-Life's default menu style
-and the selection menu with lists, which shows every slot at once.
+and the list view of the selection menu, which shows every slot on one screen.
 
 ![Half-Life's server browser with the tabs Internet, Favorites, History, Spectate, Lan and Friends](../assets/img/menus-server-browser-stock.webp)
 
