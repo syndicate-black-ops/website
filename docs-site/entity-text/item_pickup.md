@@ -54,7 +54,7 @@ so it can always go back to where you placed it, which means it is never lost an
 |---|---|
 | Its holder dies | It drops where they died, and any alive player can take it there. Untouched for **Return time**, or out of reach (in a wall, the sky, lava or slime), it goes back to where you placed it. With **Keep on death** they keep it instead. |
 | Its holder is stripped (round start, `player_weaponstrip`) | It goes back to its place, unless **Keep on death** is set |
-| Its holder leaves, or becomes a spectator or the Game Master | It goes back to its place at once |
+| Its holder leaves, or becomes a spectator or the Game Master | It goes back to its place immediately |
 | A round restarts | Every personal item goes back to its place before the players spawn |
 | A `player_inventory` takes it | It is used up: hidden until the next round restart puts it back |
 
