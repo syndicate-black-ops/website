@@ -17,7 +17,7 @@ the map runs, and a [`trigger_lightstyle`](trigger_lightstyle.md) or a
 ## Notes
 
 - If [`trigger_changevalue`](trigger_changevalue.md) or [`trigger_copyvalue`](trigger_copyvalue.md) changes **Custom
-  Appearance** while the light is on, the new pattern shows at once. **Appearance** (the style number) can't change
+  Appearance** while the light is on, the new pattern shows immediately. **Appearance** (the style number) can't change
   while the map runs, because the light would then switch the lights of another style. See [Changing
   keys](../guide/changing-keys.md)
 
