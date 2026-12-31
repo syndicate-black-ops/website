@@ -1,11 +1,13 @@
-A `func_breakable_effect` plays the break of a [`func_breakable`](func_breakable.md) each time you trigger it: the
-sound and the flying gibs of its material. Nothing breaks, because the brush is invisible and not solid.
+Trigger a `func_breakable_effect` to play the sound of something breaking and scatter pieces (gibs).
+For example, choose Glass to hear glass shatter and see shards fly. The brush is invisible and you can
+walk through it. Use a [`func_breakable`](func_breakable.md) if you want the brush itself to break.
 
 ## Attributes
 
-- **Name** (`targetname`) - Triggering the entity plays the break. See [Common keys](common-keys.md#targetname)
-- **Material type** (`material`) - Picks the material whose break sound plays and whose gibs fly, as on a
-  `func_breakable`, and Unbreakable Glass breaks like Glass
+- **Name** (`targetname`) - Triggering the entity plays the sound and scatters the gibs. See
+  [Common keys](common-keys.md#targetname)
+- **Material type** (`material`) - Sets the sound and the default gibs. Unbreakable Glass uses the same
+  sound and gibs as Glass
     - Glass (0)
     - Wood (1)
     - Metal (2)
@@ -15,25 +17,25 @@ sound and the flying gibs of its material. Nothing breaks, because the brush is 
     - Computer (6)
     - Unbreakable Glass (7)
     - Rocks (8)
-- **Gib Model** (`gibmodel`) - Sets a model for the gibs, which the entity uses instead of the gibs of the material
-- **Custom number of gibs** (`m_iGibs`) - Sets how many gibs fly, up to 255. With 0, the game decides, and with -1,
-  no gibs fly
-- **At position** (`position`) - Sets where the gibs come out, and the sound always plays at the brush. It takes a
-  [locus position](../guide/locus.md), so it can be a point such as `0 0 64`, the name of an entity, or `!activator`
-  for the entity that started the chain of triggers
-    - If you leave this key empty, the gibs come out of the middle of the brush
+- **Gib Model** (`gibmodel`) - Sets a custom model for the gibs
+- **Custom number of gibs** (`m_iGibs`) - Sets how many gibs to scatter, up to 255. Use 0 to let the game
+  choose or -1 to play only the sound
+- **At position** (`position`) - Sets where the gibs appear. The sound still comes from the brush. Enter a
+  [locus position](../guide/locus.md), such as `0 0 64`, an entity's name or `!activator` for the entity
+  that started the trigger chain
+    - If you leave this key empty, the gibs appear at the brush's center
 
 ## Flags
 
-- **Repeatable** (1) - The entity stays after it is used, so you can trigger it again. Without this flag, it removes
-  itself after one use
-- **Smoke trails on gibs** (8192) - The gibs trail smoke as they fly
-- **Transparent gibs** (16384) - The gibs are drawn see-through
+- **Repeatable** (1) - Lets you trigger the effect again. Without this flag, the game removes the entity
+  after one use
+- **Smoke trails on gibs** (8192) - The gibs leave trails of smoke
+- **Transparent gibs** (16384) - Makes the gibs see-through
 
 ## Notes
 
-- If **At position** can't be worked out, nothing plays that time
-- Players who join later don't see gibs that have already flown
+- If the game can't find the position you set in **At position**, it skips both the sound and the gibs
+- Players who join after you trigger the effect won't see the gibs from that trigger
 
 ## See also
 
