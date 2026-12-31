@@ -10,11 +10,14 @@ cycle through the colors of the rainbow. You can change the text with a trigger.
 
 If you've used `point_worldtext` in Source, the keys and defaults are the same.
 
-`co_sbo_showcase` labels every room with world text.
+In [`co_sbo_showcase`](../getting-started/editor-setup.md#the-showcase-map), world text labels each room.
 
 ![point_worldtext labels on the light styles wall of co_sbo_showcase: a title, a description and one label per button](../../assets/img/screens/world-text.webp)
 
 *World text labels on a wall of buttons*
+
+Open <SdkFile path="sdk/examples/maps/co_example_worldtext/" /> to compare the angles for text on walls,
+the floor and the ceiling.
 
 ![The point_worldtext title SBO 2.0.0 SHOWCASE in the showcase spawn hall, its rainbow colors cycling, with the welcome text under it](../../assets/img/clips/rainbow-title.webp)
 
@@ -103,6 +106,7 @@ printable ASCII, Latin-1, typographic quotes and dashes, `…`, `•`, `€`, `�
 
 ## See also
 
+- <SdkFile path="sdk/examples/maps/co_sbo_showcase/" /> - the playable map, its source and a guide to the rooms
 - [`point_worldtext`](../entities/point_worldtext.md) - the entity page
 - [Changing keys](../guide/changing-keys.md) - changing text while the map runs
 - [`game_text`](../entities/game_text.md) - text on the HUD
