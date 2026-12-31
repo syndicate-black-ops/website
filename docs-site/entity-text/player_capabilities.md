@@ -5,27 +5,23 @@ step sounds and move.
 
 - **Attack capability** (`attack_capability`) - Sets whether the player can use the primary and the secondary attack
   of their weapons. A zoomed weapon stays zoomed while attacks are off
-    - Copy use input (3) - On turns it on, Off turns it off and any other trigger switches it
 - **Jump capability** (`jump_capability`) - Sets whether the player can jump
-    - Copy use input (3) - On turns it on, Off turns it off and any other trigger switches it
 - **Duck capability** (`duck_capability`) - Sets whether the player can duck
-    - Copy use input (3) - On turns it on, Off turns it off and any other trigger switches it
 - **Use capability** (`use_capability`) - Sets whether the player can use buttons, mounted guns and trains with the
   use key
-    - Copy use input (3) - On turns it on, Off turns it off and any other trigger switches it
 - **Step sounds** (`stepsound_capability`) - Sets whether the player makes footstep sounds
-    - Copy use input (3) - On turns it on, Off turns it off and any other trigger switches it
 - **Movement capability** (`movement_capability`) - Sets whether the player can walk, strafe and swim. Jumping and
   pushes still work
-    - Copy use input (3) - On turns it on, Off turns it off and any other trigger switches it
 
 ## Notes
+
+- With **Copy use input** (3), On enables the capability and Off disables it. Any other [use type](../guide/trigger-modes.md) reverses the current setting
 
 - It only changes the activator, and only if that is an alive player
 - When a [`trigger_relay`](trigger_relay.md) fires it, the relay needs its flag **Forward activator** so the player
   stays the activator
 - The change lasts until another `player_capabilities` changes it back or the player respawns
-- The player's game gets the change at once, so their movement doesn't stutter
+- The change takes effect immediately, so their movement doesn't stutter
 
 ## See also
 
