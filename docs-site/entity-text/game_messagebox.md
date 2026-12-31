@@ -44,7 +44,7 @@ they can click **Close**, press ++enter++ or use primary attack.
 ## See also
 
 - [Message boxes](../features/message-boxes.md) - how the boxes look and work
-- [`env_tutor`](env_tutor.md) - a small message window that doesn't take the mouse
+- [`env_tutor`](env_tutor.md) - shows a hint while players keep moving and aiming
 - [`game_text`](game_text.md) - a message on the HUD
 
 ## Changes since 1.38
