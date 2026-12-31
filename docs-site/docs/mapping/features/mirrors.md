@@ -8,7 +8,7 @@ Use [`env_mirror`](../entities/env_mirror.md) to make a wall mirror or a reflect
 The mirror reflects monsters, items and props. Set **Draw Player** to reflect players too.
 To show the room in the reflection, build a mirrored copy behind the brush.
 
-In `co_sbo_showcase`, the washroom has both a wall mirror and a reflective floor.
+The washroom in [`co_sbo_showcase`](../getting-started/editor-setup.md#the-showcase-map) has a wall mirror and a reflective floor.
 
 ![The washroom wall mirror reflecting scientists and a fire](../../assets/img/showcase-mirror-wall.webp)
 
@@ -66,6 +66,7 @@ Players who join later see the current state of each mirror.
 
 ## See also
 
+- <SdkFile path="sdk/examples/maps/co_sbo_showcase/" /> - the playable map, its source and a guide to the rooms
 - [`env_mirror`](../entities/env_mirror.md) - the entity page
 - [World text](world-text.md) - text in the world, which mirrors show
 - [Entity keyvalues](../guide/entity-keyvalues.md) - the render keys
