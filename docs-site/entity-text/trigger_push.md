@@ -12,8 +12,8 @@ delay or kill target, and while its master is locked for the entity that touches
   the trigger doesn't push the entity
     - If you leave this key empty, the trigger pushes in the direction of its angles
 - **Obey Trigger Mode** (`m_iObeyTriggerMode`) - Sets how triggers switch it
-    - No (0, default) - Every trigger turns it on or off
-    - Yes (1) - On turns it on, Off turns it off and Toggle switches it
+    - No (0, default) - Every trigger reverses the current state
+    - Yes (1) - Ignores On when already on and Off when already off. Both [Toggle and Set](../guide/trigger-modes.md) reverse the current state
 
 ## Flags
 
@@ -26,7 +26,7 @@ delay or kill target, and while its master is locked for the entity that touches
 ## Notes
 
 - If [`trigger_changevalue`](trigger_changevalue.md) or [`trigger_copyvalue`](trigger_copyvalue.md) changes its angles
-  (**Pitch Yaw Roll**) while the map runs, it pushes in the new direction at once. See [Changing
+  (**Pitch Yaw Roll**) while the map runs, it pushes in the new direction immediately. See [Changing
   keys](../guide/changing-keys.md)
 
 ## See also
