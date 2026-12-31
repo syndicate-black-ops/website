@@ -34,8 +34,8 @@ It uses the speed and the wait of each `path_corner`, fires their targets and ob
   twice as fast
     - If you leave this key empty or set 0, it is 1
 - **Turn Policy** (`turn_policy`) - Sets how the model turns when it leaves a `path_corner`
-    - Instant (0) - It turns at once to face the next `path_corner`
-    - Instant, only YAW (1) - It turns at once, but only left or right, toward the next `path_corner`
+    - Instant (0) - It turns immediately to face the next `path_corner`
+    - Instant, only YAW (1) - It turns immediately, but only left or right, toward the next `path_corner`
     - No turn (2) - It keeps its angles
 
 ## Flags
