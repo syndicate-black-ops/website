@@ -1,3 +1,7 @@
+---
+description: "The chat window shows messages from players, the server, and the game."
+---
+
 # Chat and console [[ported:bhl]]
 
 The chat window shows messages from players, the server, and the game. Both names and messages can have custom
@@ -20,7 +24,7 @@ color. The prefix is a short hint regarding that player's current status:
 | Prefix | Sender |
 |---|---|
 | `*DEAD*` | Dead, or waiting for the next round. In Bounty Killer, also a player who hasn't chosen a loadout yet |
-| `*NOLOAD*` | Hasn't chosen a loadout yet in Co-op, or hasn't picked **go** in Battle Royale |
+| `*NOLOAD*` | Hasn't chosen a loadout yet in Co-op, or hasn't chosen **go** in Battle Royale |
 | `*SPEC*` | In spectator mode |
 | `*GM*` | The Game Master in Co-op |
 | None | Alive |
