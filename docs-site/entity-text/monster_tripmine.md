@@ -14,7 +14,7 @@ explodes for 280 damage when something crosses the beam, so you place it on a wa
 
 ## Notes
 
-- An armed mine that a door runs into explodes at once
+- An armed mine that a door runs into explodes immediately
 - A mine that a **KillTarget** removes takes its beam with it
 
 ## See also
