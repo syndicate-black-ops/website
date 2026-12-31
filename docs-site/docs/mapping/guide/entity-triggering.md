@@ -64,13 +64,16 @@ These rules apply to the selectors:
 
 ## Aliases [[ported:spirit]]
 
-An alias is a stand-in name you can point at different entities while the map runs. For example, make an
-[`info_alias`](../entities/info_alias.md) named `exit`, and write `*exit` (the alias name with a `*` in front) in a
-**Target**, and the target is then the entity `exit` points to at that moment. A
-[`trigger_changealias`](../entities/trigger_changealias.md) points the alias at a different entity, so one button
-can open one door first and another door later without any change to the button. Like wildcards, aliases work in
-every key that names an entity, such as **Target**, **KillTarget**, **Master** and the targets of a
-[`multi_manager`](../entities/multi_manager.md).
+An alias lets you change which entity a button triggers while the map runs. For example, give an
+[`info_alias`](../entities/info_alias.md) the name `exit` and set the button's **Target** to `*exit`.
+The button now triggers whichever door the alias points to. Use a
+[`trigger_changealias`](../entities/trigger_changealias.md) to switch to another door.
+
+You can use aliases in any key that names an entity, including **Target**, **KillTarget**, **Master** and
+the targets of a [`multi_manager`](../entities/multi_manager.md).
+
+Try the two buttons in the example map <SdkFile path="sdk/examples/maps/co_example_aliases/" />.
+One triggers a lamp. The other changes which lamp the first button controls.
 
 | You write | It stands for |
 |---|---|
