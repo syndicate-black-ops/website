@@ -57,11 +57,11 @@ instead:
 | [`func_door`](../entities/func_door.md), [`func_door_rotating`](../entities/func_door_rotating.md), [`func_water`](../entities/func_water.md) | Any trigger opens the door when it is closed, and closes it when it is open and has the **Toggle** flag | On opens the door, Off closes it and Toggle opens or closes it, but only while the door stands still |
 | [`func_train`](../entities/func_train.md), [`env_modeltrain`](../entities/env_modeltrain.md), [`env_spritetrain`](../entities/env_spritetrain.md) | Any trigger starts or stops the train | On starts it, Off stops it and Toggle switches it |
 | [`func_rotating`](../entities/func_rotating.md) | Any trigger starts or stops it | On starts it, Off stops it and Toggle switches it |
-| [`trigger_hurt`](../entities/trigger_hurt.md), [`trigger_push`](../entities/trigger_push.md), [`trigger_monsterjump`](../entities/trigger_monsterjump.md) | Any trigger turns it on or off | On turns it on, Off turns it off and Toggle switches it |
+| [`trigger_hurt`](../entities/trigger_hurt.md), [`trigger_push`](../entities/trigger_push.md), [`trigger_monsterjump`](../entities/trigger_monsterjump.md) | Any trigger turns it on or off | On enables the trigger and Off disables it. Both Toggle and Set reverse the current state |
 | [`monster_apache`](../entities/monster_apache.md) | The first trigger starts it, and later triggers do nothing | On starts it, Off stops it in the air and Toggle switches it |
 
 With **Yes**, an On sent to an entity that is already on, or an Off sent to an entity that is already off, does
-nothing. For the trains, `func_rotating` and the triggers in the table, Set works like Toggle.
+nothing. For trains and `func_rotating`, Set also works like Toggle.
 
 Doors have a third choice, **Yes, even when currently moving** (2), which also acts while the door is moving:
 
