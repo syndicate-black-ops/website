@@ -1,6 +1,5 @@
-A `vgui_control_proxy` changes one control of a world screen, a [`vgui_screen`](vgui_screen.md), for every player when
-you trigger it. It can change the text or value of the control, enable or disable it, show or hide it, or play an
-animation.
+Trigger a `vgui_control_proxy` to update a control on a [`vgui_screen`](vgui_screen.md) for all players.
+You can change the control's text or value, enable or disable it, show or hide it, or play an animation.
 
 ## Attributes
 
