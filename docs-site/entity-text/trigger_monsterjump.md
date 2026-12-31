@@ -9,8 +9,8 @@ throw, as **Obey Trigger Mode** says.
 - **Jump Height** (`height`) - Sets the upward speed added to the throw, in units per second
     - If you leave this key empty or set 0, it is 150
 - **Obey Trigger Mode** (`m_iObeyTriggerMode`) - Sets how triggers switch it
-    - No (0, default) - Any trigger turns it on or off
-    - Yes (1) - On turns it on, Off turns it off and Toggle switches it
+    - No (0, default) - Every trigger reverses the current state
+    - Yes (1) - Ignores On when already on and Off when already off. Both [Toggle and Set](../guide/trigger-modes.md) reverse the current state
 
 ## Notes
 
