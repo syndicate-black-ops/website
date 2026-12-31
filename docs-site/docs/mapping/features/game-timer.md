@@ -10,7 +10,8 @@ when the warning starts and another when time runs out.
 The timer looks and works like the one in the Source version of SBO. It uses the same keys and defaults.
 In GoldSrc, you control it with triggers and targets in place of Source's inputs and outputs.
 
-By default, the timer appears at the top center of the HUD, with a caption above the time and a bar below it.
+By default, the timer appears at the top center of the HUD. The progress bar runs across the top of the
+timer. If you add a caption, it appears between the bar and the time.
 The countdown turns red when the warning starts. In `co_sbo_showcase`, the tower timer counts down the last
 10 seconds of the mission.
 
@@ -46,7 +47,7 @@ finished**. Then, with **Disable On Finish** set to Yes, the timer hides, and wi
 | **Show Time Remaining**<br />`show_time_remaining` | With "Show remaining time" (1), the timer shows the time left. With "Show elapsed time" (0), it shows the time gone by | Show remaining time (1) |
 | **Disable On Finish**<br />`disable_on_finish` | With Yes, the timer hides when the time is up, and with No, it stays on the HUD at `0:00` | Yes (1) |
 | **Show In HUD**<br />`show_in_hud` | With No, the timer runs and triggers its targets, but it doesn't show | Yes (1) |
-| **Progress Bar Max Segments**<br />`progress_bar_max` | How many segments the bar under the time has. -1 gives one segment for each second of the length, up to 15, and 0 shows no bar | `-1` |
+| **Progress Bar Max Segments**<br />`progress_bar_max` | How many segments to draw in the progress bar. Use -1 for one segment per second, up to 15. Use 0 to hide the bar | `-1` |
 | **Progress Bar Override**<br />`progress_bar_override` | How many segments the bar shows. -1 follows the progress of the timer | `-1` |
 | **HUD X Override**, **HUD Y Override**<br />`x`, `y` | The position from 0 to 1, from left to right and from top to bottom, where -1 centers the timer at the top | `-1` |
 | **Timer Caption**<br />`timer_caption` | The text above the time. `\n` starts a new line, and a `#Token` shows translated text | |
