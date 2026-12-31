@@ -1,15 +1,14 @@
 ---
-description: "World screens put working screens right into your map."
+description: "Players can use control panels, watch videos and check live camera feeds on screens in your map."
 ---
 
 # World screens
 
-World screens put working screens right into your map: touch screens, control panels and status monitors with labels,
-buttons, images and bars, movie screens that play videos, and camera screens that show a live view of your map. A
-[`vgui_screen`](../entities/vgui_screen.md) shows a VGUI2 panel (a game menu window) on a flat screen or on the faces of
-a brush. Players aim at the screen and click its buttons, and each button can trigger other entities.
+Players can use control panels, watch videos and check live camera feeds on screens in your map.
+A [`vgui_screen`](../entities/vgui_screen.md) displays a VGUI2 panel on a flat screen or on the faces of a brush.
+You can add labels, images, status bars and buttons. Players aim at a button and click it to trigger another entity.
 
-The lounge of `co_sbo_showcase` has a wall screen and a kiosk screen. The prefab
+In `co_sbo_showcase`, the lounge has a wall screen and a kiosk. The prefab
 <SdkFile path="sdk/prefabs/world_screens/security_station.map" /> is a security station with a bent touch screen, a status monitor,
 a door, an alarm and lights.
 
