@@ -10,8 +10,12 @@ or set it to `0` or `1` for normal size.
 The model grows or shrinks around its origin. On monsters and props, the hitboxes and collision box scale with
 the model, so a larger monster is also easier to hit.
 
-`co_sbo_showcase` has a room with a 5x imp, robots at 1x and 0.2x, a 0.3x zombie, a Fed with grow and
-shrink buttons, and a button that spawns a random monster and grows it to 3x.
+Visit the model scale room in [`co_sbo_showcase`](../getting-started/editor-setup.md#the-showcase-map).
+You'll see a 5x imp, two robots at 1x and 0.2x and a 0.3x zombie. Use the buttons to grow or shrink a Fed,
+or spawn a random monster and watch it grow to three times its normal size.
+
+To see how the buttons work, open <SdkFile path="sdk/examples/maps/co_sbo_showcase/co_sbo_showcase.map" />
+in J.A.C.K.
 
 ![The imp at 5x next to a normal-size robot](../../assets/img/showcase-model-scale.webp)
 
