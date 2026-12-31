@@ -35,7 +35,7 @@ The zone isn't solid, and players can't see it.
 
 ## See also
 
-- [`env_static`](env_static.md) - a model that each player's game draws by itself
+- [`env_static`](env_static.md) - scenery that players and monsters can walk through
 - [`env_model`](env_model.md) - an animated model with an on and an off state
 - [`env_sky`](env_sky.md) - a 3D sky for the whole map or a single area
 - [Prop zones](../../guides/prop-zones.md) - setups for props and skies, step by step
