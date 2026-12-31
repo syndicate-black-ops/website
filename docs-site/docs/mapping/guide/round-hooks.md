@@ -1,22 +1,18 @@
 ---
-description: "Round hooks let your map react to its rounds: the game triggers entities with these names by itself at round starts and ends, won and lost rounds and the mission's end."
+description: "Give an entity the name game_round_start to trigger it at the start of every round."
 ---
 
 # Round hooks
 
-Round hooks let your map react to its rounds: the game triggers entities with these names by itself at round starts
-and ends, won and lost rounds and the mission's end. A new round respawns the players but not the map, so a door that was
-opened in one round is still open in the next unless your map resets it. The hooks fire at these moments:
+Give an entity the name `game_round_start` to trigger it at the start of every round. For example, you can
+use a [`trigger_relay`](../entities/trigger_relay.md) to close a door or a
+[`multi_manager`](../entities/multi_manager.md) to close several doors and switch off the lights.
 
-- the start and the end of each round
-- the start of a given round number
-- a won round
-- a lost round
-- the end of the mission
+A new round respawns the players, but an open door stays open unless you close it. Some entities have a key
+that restores their original settings each round.
 
-If you give a [`trigger_relay`](../entities/trigger_relay.md), a [`multi_manager`](../entities/multi_manager.md) or
-any other entity the name of a hook, the game triggers it at that moment. Some entities also have a key that puts
-them back the way they were when the map loaded, at each round start.
+You can also trigger entities at the end of a round, when players win or lose, on a specific round or at the
+end of the mission.
 
 ## `game_round_start` and `game_round_end`
 
