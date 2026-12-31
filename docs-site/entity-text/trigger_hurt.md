@@ -51,8 +51,8 @@ it a negative damage.
     - SLOWFREEZE (4194304) - Shows the cold icon
 - **Obey Trigger Mode** (`m_iObeyTriggerMode`) [[ported:featureful svencoop]] - Sets how a trigger turns the
   entity on and off
-    - No (0, default) - Every trigger switches it, so on becomes off and off becomes on
-    - Yes (1) - On turns it on, Off turns it off and Toggle switches it
+    - No (0, default) - Every trigger reverses the current state
+    - Yes (1) - Ignores On when already on and Off when already off. Both [Toggle and Set](../guide/trigger-modes.md) reverse the current state
 
 ## Flags
 
