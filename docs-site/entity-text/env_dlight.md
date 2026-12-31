@@ -38,7 +38,7 @@ bakes into the map.
 - The game has 32 dynamic lights for each player, and muzzle flashes, rockets and other effects use them too
 - If the entity can't find the position that **Position** names when you switch the light on, the light stays off
 - If [`trigger_changevalue`](trigger_changevalue.md) or [`trigger_copyvalue`](trigger_copyvalue.md) changes **Radius**
-  or **Light color** while the light is on, every player sees the change at once. See [Changing
+  or **Light color** while the light is on, every player sees the change immediately. See [Changing
   keys](../guide/changing-keys.md)
 
 ## See also
