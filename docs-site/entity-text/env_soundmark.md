@@ -1,7 +1,7 @@
 An `env_soundmark` makes a sound or a smell each time you trigger it, which only monsters notice. With the sound type
 Danger, monsters that know about grenades run from the spot, and with Combat, they come to it.
 
-Calm monsters within the radius that care about the sound type react at once, even when they were busy with
+Calm monsters within the radius that care about the sound type react immediately, even when they were busy with
 something else, such as greeting a player. A monster that is fighting or plays a script doesn't react this way.
 
 ## Attributes
