@@ -8,7 +8,7 @@ don't wait for it.
 
 - **Action Animation** (`m_iszPlay`) - Sets the name of the animation the monster plays once it reaches the
   script, as the model names it
-    - If you leave this key empty, the monster plays nothing, and the script ends at once and fires its **Target**
+    - If you leave this key empty, the monster plays nothing, and the script ends immediately and fires its **Target**
 - **Idle Animation** (`m_iszIdle`) - Sets the animation the monster plays once it reaches the script, until you
   trigger the script. With an idle animation, a script that has a **Name** takes its monster when the map starts
     - If you leave this key empty, a script that has a **Name** doesn't take its monster until you trigger it
@@ -38,7 +38,7 @@ don't wait for it.
 - **Allow stuck** (131072) - After the animation, the monster keeps its end position even inside a wall or another
   solid. Without this flag, it goes back to where it started
 - **Allow unnamed idle** (262144) - A script without a **Name** that has an **Idle Animation** plays the idle and
-  waits for a trigger before its action. Without this flag, it starts at once
+  waits for a trigger before its action. Without this flag, it starts immediately
 - **Allow Take Damage TriggerCondition** (524288) - The monster's **Take Damage** trigger condition fires when the
   monster is hurt during the script, even while the script ignores interruptions
 
