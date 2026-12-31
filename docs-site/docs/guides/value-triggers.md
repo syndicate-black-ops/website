@@ -1,26 +1,23 @@
 ---
-description: "Three entities let you read and change other entities' settings while the map runs, so you can count, keep score, change a monster or a sign, and react when a value passes a limit."
+description: "You can read and change an entity's settings while the map runs."
 ---
 
 # Changing values: trigger_changevalue, trigger_copyvalue and trigger_condition
 
-Three entities let you read and change other entities' settings while the map runs, so you can count, keep score,
-change a monster or a sign, and react when a value passes a limit. Without them, most entities keep the settings you
-gave them in the editor for the whole map:
+You can read and change an entity's settings while the map runs. For example, you can keep score, update a
+sign and fire a target when the score reaches a limit.
 
 - [`trigger_changevalue`](../mapping/entities/trigger_changevalue.md) writes a new value into a key of another entity
 - [`trigger_copyvalue`](../mapping/entities/trigger_copyvalue.md) copies a key from one entity to another
 - [`trigger_condition`](../mapping/entities/trigger_condition.md) checks a key and fires a target when the check is
   true or false
 
-The first two sections cover what you must know, followed by four small setups you can build. See
-[Changing keys](../mapping/guide/changing-keys.md) for the full rules.
+See [Changing keys](../mapping/guide/changing-keys.md) for the full rules.
 
 ## You work with key names
 
-These entities don't use the names the editor shows, but the key names behind them, so you write `health` and not
-**Health**, and `message` and not **Entity Message**. To see an entity's key names in J.A.C.K., turn off SmartEdit in
-its properties, and the list then shows each key as the map stores it.
+In J.A.C.K., open the entity's properties and turn off SmartEdit to see the key names. Use `health` for
+**Health** and `message` for **Entity Message**.
 
 You can also make up keys of your own, called [custom keys](../mapping/guide/entity-keyvalues.md#custom-keys), which
 work like variables. A custom key's name starts with `$i_` for a whole number, `$f_` for a number with
@@ -28,6 +25,7 @@ decimals, `$v_` for three numbers and `$s_` for text, such as `$i_presses`. You 
 and an [`info_target`](../mapping/entities/info_target.md) is a good place to keep them, because it does nothing
 else. Give each custom key a start value in the editor, with SmartEdit off, so the first change has a value to work
 on.
+
 
 ## Not every key changes what you see
 
@@ -122,12 +120,12 @@ the map starts, and with a **Copy interval** of 0, it copies every frame.
 ## Things to watch for
 
 - If the monitored entity or the monitored key of a `trigger_condition` is empty, it removes itself at its first
-  check, and with `developer 1` set in the console, the console shows a message
+  check, and with `developer 1` set in the console, the game shows a message
 - A `trigger_condition` passes itself on as the activator, unless you set its flag **Keep activator**
 - In constant mode with "Result has changed", the game assumes the previous result was true. If the first check
   returns false, the false target fires immediately. If it returns true, nothing fires. Set **Ignore initial result**
   to skip firing either target on the first check
-- A division by zero leaves the key as it was, and with `developer 1` set in the console, the console shows a message
+- A division by zero leaves the key as it was, and with `developer 1` set in the console, the game shows a message
 - A `trigger_copyvalue` without **Multiple destinations** only writes to the first entity with the destination name
 
 ## Further reading
