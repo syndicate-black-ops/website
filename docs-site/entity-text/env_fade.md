@@ -4,7 +4,7 @@ An `env_fade` fades the screen of players to a color, or back from a color, each
 
 - **Name** (`targetname`) - Triggering the entity starts the fade. See [Common keys](common-keys.md#targetname)
 - **Duration** (`duration`) - Sets how many seconds the fade takes
-    - If you leave this key empty, it is 0 and the screen changes at once
+    - If you leave this key empty, it is 0 and the screen changes immediately
 - **Hold Fade** (`holdtime`) - Sets how many seconds the screen stays fully faded after the fade, before it clears
 - **Fade Alpha** (`renderamt`) - Sets how strong the fade is at its peak, from 0 for no fade up to 255, which covers
   the screen completely
