@@ -2315,9 +2315,9 @@
 	]
 ]
 
-// Rain or snow for the whole map, wherever the sky is above. Players set the amount with cl_weather 0-3.
-// Without a name it is always on, and only the map's first unnamed env_rain (else env_snow) counts. A named one is a
-// weather of its own: off at the start unless Start Active is set, switched on and off by triggers.
+// Rain and snow fall under sky textures by default. Players adjust the amount with cl_weather (0 to 3).
+// The first unnamed env_rain stays on. If there isn't one, the game uses the first unnamed env_snow instead.
+// Give each additional entity a name to control it with triggers. Named entities start off unless you set Start Active.
 // For the rain sound, add looping ambient_generic entities with ambience/rain.wav outdoors.
 @PointClass base(Targetname) size(-16 -16 -16, 16 16 16) color(100 150 255) iconsprite("sprites/editor/env_rain.spr") = env_rain : "Rain (whole map)"
 [
@@ -2483,7 +2483,7 @@
 	dmg(string) : "Dispersion of smoke particles" : "0.0"
 ]
 
-// Snow for the whole map: the keys and flags of env_rain's snow (see env_rain).
+// Place env_snow anywhere in the map for outdoor snow. See env_rain for how names and triggers work.
 @PointClass base(Targetname) size(-16 -16 -16, 16 16 16) color(255 255 255) iconsprite("sprites/editor/env_snow.spr") = env_snow : "Snow (whole map)"
 [
 	spawnflags(flags) =
