@@ -1,6 +1,6 @@
-A `color_correction_volume` changes the colors of the 3D view while the player's view is inside its brush, like the
-entity of the same name in Source games. The look fades in as the view enters the brush and fades out as it leaves,
-and it has the same look keys as a [`color_correction`](color_correction.md).
+A `color_correction_volume` changes the colors of the whole scene when the camera enters its brush.
+As in Source, the effect fades in on entry and fades out on exit. Use the same color settings as on a
+[`color_correction`](color_correction.md).
 
 ![A test room seen from outside a toxic color correction volume and from inside it](../../assets/img/screens/cc-volume.webp)
 
