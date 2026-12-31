@@ -3233,11 +3233,12 @@
 
 @SolidClass base(Targetname, MoveWith) = func_ladder : "Ladder" []
 
-@SolidClass base(Targetname, MoveWith) = func_monsterclip : "Monster clip brush: blocks only monsters with the MonsterClip flag"
+@SolidClass base(Targetname, MoveWith) = func_monsterclip : "Monster clip brush: blocks monsters with the MonsterClip flag, or every monster with its All monsters flag"
 [
 	spawnflags(flags) =
 	[
 		1 : "Start Off" : 0
+		4 : "All monsters" : 0
 	]
 ]
 
