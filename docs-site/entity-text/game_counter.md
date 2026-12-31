@@ -25,7 +25,7 @@ number the trigger brings, such as the one a [`game_counter_set`](game_counter_s
 
 ## Notes
 
-- It fires its target at once, because it has no delay and no **KillTarget**
+- It fires its target immediately, because it has no delay and no **KillTarget**
 - A key that takes a number, which the editor marks with **[LR]**, can name a `game_counter` and reads its count,
   and a [`calc_eval_number`](calc_eval_number.md) can store its result in one
 
