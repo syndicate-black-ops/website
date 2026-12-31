@@ -17,8 +17,8 @@ fade.
 - **Scale** (`m_fScale`) - Sets the scale of the models or sprites of the targets. Their hitboxes and their solid
   box change with it, step by step during a fade, and 0 keeps the scale they have
 - **Fade Time** (`frags`) - Sets how many seconds the FX amount, the color and the scale take to change smoothly to
-  the new values, while the render mode and the render FX change at once. With 0, everything changes at once
-- **Trigger after fading** (`netname`) - Names the entities to trigger once the change is done, or at once when it
+  the new values, while the render mode and the render FX change immediately. Set it to 0 to skip the fade
+- **Trigger after fading** (`netname`) - Names the entities to trigger once the change is done, or immediately when it
   doesn't fade. The first target is passed on as the
   [activator](../guide/entity-triggering.md#target-selectors)
 
