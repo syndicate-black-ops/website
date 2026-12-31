@@ -749,7 +749,7 @@
 		3 : "Alert, Hunt"
 		4 : "Non-combat (Idle, Alert, Hunt)"
 	]
-	moveto_radius(string) : "Move to target's radius" : "" : "With Walk or Run, the monster stops this close to the mark and plays there. If you leave this key empty or set it to 0, it stops on the mark."
+	moveto_radius(string) : "Move to target's radius" : "" : "With Walk or Run, the monster stops within this many units of the mark and performs the scripted action there. If you leave this key empty or set it to 0, it stops on the mark."
 	m_fTurnType(choices) : "Turn mode" : 0 : "How the monster turns before the action, with Move to Position Walk, Run or No - Turn to Face. Teleport and Instantaneous take the script's angle; No does not turn." =
 	[
 		0 : "Match turn target's angle"
@@ -2289,7 +2289,7 @@
 		1 : "Start On (only with a Name)" : 0
 	]
 	message(string) : "Particle script" : "aurora/fireflies.aur" : "The .aur script file, at most 63 characters. Its particles start at random places inside the brush. Players download it."
-	density(string) : "Density" : "1" : "Multiplies the script's spray rate, which counts for the whole brush. From 0.01 to 100."
+	density(string) : "Density" : "1" : "Multiplies the main particle type's spray rate by a factor from 0.01 to 100. The rate applies to the whole brush."
 ]
 
 // Quake particle effects. Players who join later do not see them.
