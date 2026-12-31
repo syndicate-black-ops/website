@@ -66,8 +66,8 @@ the animation of its new state.
 - **Solid (20 unit box)** (4) - The model is solid, as a box 20 units wide
 - **Solid (model hitboxes)** (8) - The model is solid in the shape of its hitboxes. The model must be compiled with `$flags 512` and
   `$hbox` lines, and a model without them is solid as the 20-unit box
-- **Client-side animation** (16) - Each player's game animates the model by itself, so the server sends no frame
-  updates. The server still knows when an animation ends
+- **Client-side animation** (16) - The model animates without frame updates from the server. The server
+  still tracks when the animation ends
 - **Always send to clients** (32) - The model is sent to every player, even when they can't see it, which uses more of
   the network connection. With **Draw only in zones**, it is only sent to players inside the zones
 
@@ -80,7 +80,7 @@ the animation of its new state.
 
 ## See also
 
-- [`env_static`](env_static.md) - a model that each player's game draws by itself
+- [`env_static`](env_static.md) - scenery that players and monsters can walk through
 - [`func_prop_zone`](func_prop_zone.md) - the areas you name in **Draw only in zones**
 - [`env_render`](env_render.md) - changes the look of a model or fades it
 - [Prop zones](../../guides/prop-zones.md) - setups for props and skies, step by step
