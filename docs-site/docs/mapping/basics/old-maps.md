@@ -50,10 +50,10 @@ Two changes apply to old and new maps alike:
 
 ## SBO 1.38 entities
 
-SBO 2.0.0 replaced the SBO 1.38 rain and snow entity. If an old map has it, the game puts an
-[`env_rain`](../entities/env_rain.md) or [`env_snow`](../entities/env_snow.md) with its default settings in its
-place, so rain stays rain and snow stays snow, and with `developer 1` set in the console, a console message tells you
-so. See [Weather and fog](../features/weather.md) for more details.
+When SBO loads a map that uses the old weather entity, it replaces it with
+[`env_rain`](../entities/env_rain.md) or [`env_snow`](../entities/env_snow.md) to match the original weather.
+Both use their default settings. Set `developer 1` in the console before loading the map to see which entity
+the game used. See [Weather and fog](../features/weather.md) for more details.
 
 ## See also
 
