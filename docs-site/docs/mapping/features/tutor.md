@@ -10,7 +10,7 @@ The message appears in the top right corner by default. You can move it anywhere
 SBO uses the tutor window from Counter-Strike: Condition Zero. Each player sees one hint at a time.
 If you send another hint while one is still visible, the game can queue it for that player.
 
-In `co_sbo_showcase`, a hint appears in the center of your screen each time you spawn.
+Each time you spawn in [`co_sbo_showcase`](../getting-started/editor-setup.md#the-showcase-map), a hint appears in the middle of your screen.
 
 ![A centered tutor message in the showcase spawn hall](../../assets/img/showcase-tutor.webp)
 
@@ -102,6 +102,7 @@ A custom icon and a custom sound go on the download list automatically.
 
 ## See also
 
+- <SdkFile path="sdk/examples/maps/co_sbo_showcase/" /> - the playable map, its source and a guide to the rooms
 - [`env_tutor`](../entities/env_tutor.md) - the entity page
 - [`env_hudhint`](../entities/env_hudhint.md) - a one-line key hint at the right of the screen, such as "E  Use item"
 - [`game_text`](../entities/game_text.md) - text on the HUD
