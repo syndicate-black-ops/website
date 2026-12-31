@@ -8,7 +8,7 @@ Trigger a [`game_messagebox`](../entities/game_messagebox.md) to show a message 
 The window has a **Close** button and an optional title. Set **Autoclose distance** to close it automatically
 when the player walks away.
 
-You can open the "about" box in the spawn hall on `co_sbo_showcase`.
+In [`co_sbo_showcase`](../getting-started/editor-setup.md#the-showcase-map), you can open the "about" box in the spawn hall.
 
 ![The about box in the spawn hall on co_sbo_showcase](../../assets/img/screens/message-box.webp)
 
@@ -62,6 +62,7 @@ or a new round starts.
 
 ## See also
 
+- <SdkFile path="sdk/examples/maps/co_sbo_showcase/" /> - the playable map, its source and a guide to the rooms
 - [`game_messagebox`](../entities/game_messagebox.md) - the entity page
 - [Tutor messages](tutor.md) - short hints in a corner of the screen
 - [`game_text`](../entities/game_text.md) - text on the HUD that fades out automatically
