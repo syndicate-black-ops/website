@@ -1,8 +1,11 @@
+---
+description: "The heads-up display (HUD) shows your health, armor, ammo and game messages."
+---
+
 # HUD and scoreboard
 
-The HUD (the heads-up display, which is everything the game draws over your view) shows your health, armor, ammo and
-the game's messages. The scoreboard, which shows while you hold the scoreboard key (Default: <kbd>Tab</kbd>), lists the players by
-state, and the kill feed lists the kills in the top right corner.
+The heads-up display (HUD) shows your health, armor, ammo and game messages. The kill feed in the top right
+corner shows who killed whom. Hold the scoreboard key (Default: <kbd>Tab</kbd>) to see the players grouped by status.
 
 ## HUD
 
@@ -64,7 +67,7 @@ The scoreboard shows while you hold the scoreboard key (Default: <kbd>Tab</kbd>)
 | 2 | Alive Ops (green) | Players who are alive |
 | 3 | Your row | Your player details, highlighted |
 | 4 | Dead Ops (red) | Players who are dead or have joined late, waiting for the next round. In Bounty Killer this also includes players who haven't chosen a loadout yet |
-| 5 | No Loadout (yellow) | Players who haven't chosen a loadout yet in Co-op, or haven't picked **go** in Battle Royale |
+| 5 | No Loadout (yellow) | Players who haven't chosen a loadout yet in Co-op, or haven't chosen **go** in Battle Royale |
 | 6 | Spectators (gray) | Players in [spectator mode](spectating.md) |
 | | Game Master (blue) | The [Game Master](../game-modes/coop.md#game-master) in Co-op |
 | | Ghosts (faded gray) | Players who are still connecting or downloading, or those the game server has heard nothing from for 5 seconds |
