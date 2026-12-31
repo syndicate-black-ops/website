@@ -20,7 +20,7 @@ features on the download list:
 | `materials/maps/<map>.txt` or the file the [`worldspawn`](../entities/worldspawn.md) key **Materials file** names, with the files it includes and the sprites and sounds it names | [Materials](../features/materials.md) |
 | The worldspawn's grass sprite | [Materials](../features/materials.md) |
 | An `.mp3` file of an [`ambient_music`](../entities/ambient_music.md) or [`ambient_generic`](../entities/ambient_generic.md) | [Music and sound](../features/music.md) |
-| The `aurora/*.aur` scripts and their sprites | [Particles](../features/particles.md), with [`env_particle`](../entities/env_particle.md) |
+| The `aurora/*.aur` scripts and their sprites | [Particles](../features/particles.md), with [`env_particle`](../entities/env_particle.md) and [`func_particlevolume`](../entities/func_particlevolume.md) |
 | The `.mdl` of an [`env_static`](../entities/env_static.md), with its texture file and sequence group files | [Props and fades](../features/props-and-fades.md) |
 | The custom icon `.tga` and the custom sound of an [`env_tutor`](../entities/env_tutor.md) | [Tutor messages](../features/tutor.md) |
 | The `ui/scripts/screens/<name>.res` and `<name>_anims.txt` of a [`vgui_screen`](../entities/vgui_screen.md), if the server has them | [World screens](../features/world-screens.md) |

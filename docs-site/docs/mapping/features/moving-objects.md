@@ -418,4 +418,5 @@ these differences:
 - [`trigger_changeparent`](../entities/trigger_changeparent.md) - gives entities a new parent
 - [Changing keys](../guide/changing-keys.md) - `trigger_changevalue` on the Move With keys
 - [World screens](world-screens.md) and [World text](world-text.md) - screens and signs that can ride along
-- [Particles](particles.md) - an `env_particle` follows an entity with its own **Move with entity** key
+- [Particles](particles.md) - an `env_particle` follows an entity with its own **Move with entity** key, and a
+  `func_particlevolume` with **Move with**
