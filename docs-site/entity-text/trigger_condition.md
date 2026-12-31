@@ -40,7 +40,6 @@ values](../../guides/value-triggers.md) guide for a setup with it.
 ## Notes
 
 - Without **Start Off** or **Cyclic**, it is on from the start and checks every **Check interval**
-- A trigger with On turns it on, a trigger with Off turns it off, and a trigger with Toggle switches it
 - A target that triggers the same `trigger_condition` while it fires is ignored
 - For vectors, "Equal" and "Not equal" compare all three numbers when the compare value is a vector. The other
   comparisons use the vector's length
