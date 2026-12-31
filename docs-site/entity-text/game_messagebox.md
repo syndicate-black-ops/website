@@ -15,11 +15,11 @@ scroll bar, which the mouse wheel, ++page-up++ and ++page-down++ also scroll.
 ## Attributes
 
 - **Name** (`targetname`) - Triggering the entity opens the box. See [Common keys](common-keys.md#targetname)
-- **Title** (`title`) - Sets one line in a title bar at the top of the box, and `#Token` is a text from the game's
-  language files
+- **Title** (`title`) - Sets a single line of text above the message. Use `#Token` to look up a title in
+  the game's language files
     - If you leave this key empty, the box has no title bar
-- **Text** (`message`) - Sets the text, where `\n` starts a new line and `#Token` is the text of an entry of
-  `titles.txt`, and the text can be at most 1023 bytes long
+- **Text** (`message`) - Sets the message, up to 1023 bytes. Use `\n` to start a new line or `#Token` to look up
+  a message in `titles.txt`
     - If you leave this key empty, nothing is shown
 - **Autoclose distance** (`distance`) - Sets how far from **Autoclose position** a player can be. Players farther
   away when you trigger the entity don't get the box, and the box closes when a player moves farther away. With 0,
@@ -45,7 +45,7 @@ scroll bar, which the mouse wheel, ++page-up++ and ++page-down++ also scroll.
 
 - [Message boxes](../features/message-boxes.md) - how the boxes look and work
 - [`env_tutor`](env_tutor.md) - a small message window that doesn't take the mouse
-- [`game_text`](game_text.md) - a text on the HUD
+- [`game_text`](game_text.md) - a message on the HUD
 
 ## Changes since 1.38
 
